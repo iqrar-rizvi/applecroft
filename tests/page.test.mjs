@@ -179,6 +179,35 @@ test("the page measures like the portfolio: 1160 wide, the list 35px apart, the 
   }
 });
 
+test("a Top button appears at the bottom of the dashboard and the SOP page, lines up with the last icon, and returns to the top", async () => {
+  for (const url of ["", "sops/#sop-revenue-leak"]) {
+    const { page, ctx } = await open("", 1280);
+    await page.goto(base + url);
+    await page.waitForSelector("#app:not([hidden]), article.sop:not([hidden])");
+    const btn = page.locator("button.totop");
+    assert.equal(await btn.count(), 1, url);
+    assert.equal(await btn.evaluate((b) => getComputedStyle(b).visibility), "hidden", "hidden at the top of the page");
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await page.waitForFunction(() => document.querySelector("button.totop").classList.contains("on"));
+    await btn.waitFor({ state: "visible" });
+    await page.waitForTimeout(300); // the fade is 0.2s; measure after it
+    assert.equal((await btn.innerText()).replace(/\s+/g, " ").trim(), "\u2191 Top");
+    const a = await btn.boundingBox(), t = await page.locator("#theme").boundingBox();
+    assert.ok(Math.abs((a.x + a.width) - (t.x + t.width)) <= 1, `right edges line up: ${a.x + a.width} vs ${t.x + t.width}`);
+    const text = await page.locator("footer.site span").boundingBox();
+    assert.ok(a.y + a.height <= text.y, "sits above the footer text, as on the portfolio");
+    await btn.click();
+    await page.waitForFunction(() => scrollY === 0, null, { timeout: 4000 });
+    await ctx.close();
+  }
+});
+
+test("the page always has a vertical scrollbar, so it never shifts sideways against the portfolio", async () => {
+  const { page, ctx } = await open("", 1280);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "scroll");
+  await ctx.close();
+});
+
 test("the theme button uses the portfolio's key, so one choice covers both sites", async () => {
   const { page, ctx } = await open("#ceo&dark");
   await page.click("#theme");

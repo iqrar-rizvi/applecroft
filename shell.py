@@ -115,6 +115,12 @@ header.site{position:sticky;top:0;z-index:50;background:var(--bg)}
 .maddr{font:15px ui-monospace,Consolas,monospace;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 @media(max-width:480px){.mailbox{padding:0 16px 14px}}
+html{overflow-y:scroll}  /* always show the scrollbar, as the tall portfolio does, so the page never shifts sideways between the two sites */
+.totop{position:fixed;right:24px;bottom:90px;z-index:50;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.totop.on{opacity:1;visibility:visible}.totop:hover{background:var(--surface-2)}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{.totop{display:none}.hicons{display:none}}
+#main:focus{outline:none}
 footer.site{display:flex;justify-content:flex-end;max-width:1160px;margin:0 auto;padding:24px;font-size:13px;color:var(--text-3)}
 """
 
@@ -138,4 +144,31 @@ document.addEventListener('DOMContentLoaded',function(){
  document.getElementById('theme').onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};
 });
 })();
+/* A small button back to the top, shown once the bottom of the page is reached; the same as the portfolio's. */
+document.addEventListener('DOMContentLoaded', function () {
+  var footer = document.querySelector('footer.site'), main = document.getElementById('main'), last = document.getElementById('theme');
+  if (!footer || !main || !last) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'totop';
+  b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<span aria-hidden="true">\\u2191</span> Top';
+  document.body.insertBefore(b, footer);
+  function check() {
+    var page = document.documentElement;
+    var on = scrollY > 0 && innerHeight + scrollY >= page.scrollHeight - 6;
+    b.style.bottom = footer.offsetHeight - parseFloat(getComputedStyle(footer).paddingTop) + 8 + 'px';
+    b.style.right = page.clientWidth - last.getBoundingClientRect().right + 'px';
+    b.classList.toggle('on', on);
+  }
+  b.addEventListener('click', function () {
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  if (window.ResizeObserver) new ResizeObserver(check).observe(document.body);
+  check();
+});
 """

@@ -18,3 +18,30 @@ document.addEventListener('DOMContentLoaded',function(){
  document.getElementById('theme').onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};
 });
 })();
+/* A small button back to the top, shown once the bottom of the page is reached; the same as the portfolio's. */
+document.addEventListener('DOMContentLoaded', function () {
+  var footer = document.querySelector('footer.site'), main = document.getElementById('main'), last = document.getElementById('theme');
+  if (!footer || !main || !last) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'totop';
+  b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<span aria-hidden="true">\u2191</span> Top';
+  document.body.insertBefore(b, footer);
+  function check() {
+    var page = document.documentElement;
+    var on = scrollY > 0 && innerHeight + scrollY >= page.scrollHeight - 6;
+    b.style.bottom = footer.offsetHeight - parseFloat(getComputedStyle(footer).paddingTop) + 8 + 'px';
+    b.style.right = page.clientWidth - last.getBoundingClientRect().right + 'px';
+    b.classList.toggle('on', on);
+  }
+  b.addEventListener('click', function () {
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  if (window.ResizeObserver) new ResizeObserver(check).observe(document.body);
+  check();
+});
