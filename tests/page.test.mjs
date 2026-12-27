@@ -179,6 +179,26 @@ test("the page measures like the portfolio: 1160 wide, the list 35px apart, the 
   }
 });
 
+test("the tie-out rows never overlap: the green change sits under the label, the value on the right, and each row is the same height in both datasets", async () => {
+  for (const w of [1280, 1440]) {
+    const heights = [];
+    for (const hash of ["#ceo&dark", "#ceo&dark&after"]) {
+      const { page, ctx } = await open(hash, w);
+      const rows = await page.locator(".rows > div").evaluateAll((els) => els.map((row) => {
+        const [lab, ...rest] = [...row.children]; const val = rest[rest.length - 1], dl = rest[0];
+        const box = (e) => e.getBoundingClientRect();
+        const hit = (a, b) => a.width && a.height && b.width && b.height && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        return { h: Math.round(box(row).height), overlap: [hit(box(lab), box(val)), hit(box(lab), box(dl)), hit(box(dl), box(val))].some(Boolean), clipped: [lab, val, dl].some((e) => e.scrollWidth > e.clientWidth + 1) };
+      }));
+      assert.ok(rows.length >= 4);
+      for (const r of rows) { assert.equal(r.overlap, false, `${w} ${hash}: parts of a row overlap`); assert.equal(r.clipped, false, `${w} ${hash}: a part is clipped`); }
+      heights.push(rows.map((r) => r.h).join());
+      await ctx.close();
+    }
+    assert.equal(heights[0], heights[1], `row heights differ between raw and after at ${w}`);
+  }
+});
+
 test("a Top button appears at the bottom of the dashboard and the SOP page, lines up with the last icon, and returns to the top", async () => {
   for (const url of ["", "sops/#sop-revenue-leak"]) {
     const { page, ctx } = await open("", 1280);
