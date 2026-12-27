@@ -1,0 +1,138 @@
+# Applecroft Heating and Cooling
+
+A made-up heating and cooling company with a year of made-up data, five seeded problems, and a script that finds them.
+
+Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
+
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Workbench →](https://iqrar-rizvi.github.io/workbench/)**
+
+The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
+
+Built with Claude (an AI assistant) and reviewed by me. All rights reserved.
+
+## What is in the data
+
+About 12 months (2025-01-01 to 2025-12-31). The data builds the same way every time (fixed random seed).
+
+| Table | What it holds | Rows |
+|---|---|---:|
+| customers | 100 homes and 50 businesses | 150 |
+| service_items | equipment at a customer: furnaces, rooftop units, boilers | 296 |
+| technicians | field staff | 12 |
+| service_contracts | yearly maintenance plans, billed monthly | 55 |
+| work_orders | jobs: status, technician, equipment, dates | 2,449 |
+| wo_labour | hours on each job, with cost and billing rate | 2,456 |
+| wo_materials | parts and equipment on each job, with cost and price | 5,775 |
+| invoices | job invoices and monthly contract invoices (13 percent tax) | 2,872 |
+| payments | money received, some in two parts | 2,927 |
+| payroll_pays | pay twice a month, hours and gross pay | 273 |
+| time_records | job time and travel time, per technician per day | 4,912 |
+
+Two versions of the same business:
+
+- **problem** has the five problems seeded in it.
+- **fixed** has them repaired. Every check passes here.
+
+## How to run
+
+You need Python 3.12. Nothing else to install.
+
+```
+python generate.py                                   # builds data/problem and data/fixed (SQLite and CSV)
+python check.py data/problem/applecroft_problem.sqlite --json output/checks_problem.json
+python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
+python -m unittest discover -s tests                 # 50 tests, about 15 seconds
+python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
+python serve.py                                      # then open http://localhost:8000
+python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
+```
+
+Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
+
+```
+node --test tests/page.test.mjs     # 20 tests
+```
+
+`check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
+
+## The five problems
+
+Each one is seeded a known number of times, so a check can be proven right.
+
+| # | Problem | The check | Seeded | What the check finds on the problem data |
+|---|---|---|---:|---|
+| 1 | **Revenue leak**: jobs finished but never invoiced | `completed_wo_without_invoice == 0` | 14 | 14 completed jobs, $13,844.06 before tax |
+| 2 | **Losing contract**: costs more to serve than it earns | `contracts_cost_over_revenue == 0` | 1 | SC047: cost $5,769.58, revenue $3,600.00 |
+| 3 | **Aging receivables**: invoices open after 60 days | `invoices_open_over_60_days == 0` | 23 | 23 invoices (8 part-paid), $25,151.22 owed. A list of unpaid invoices shows only $21,705.83 |
+| 4 | **Hours mismatch**: paid for more hours than the jobs show | `payroll_hours_vs_labour_hours == 0` | 1 | T07: 18.0 percent more. Everyone else is within 5 percent (travel time) |
+| 5 | **Data entry gap**: jobs closed with no technician or no service item | `completed_wo_missing_technician_or_item == 0` | 11 | 6 with no technician, 5 with no service item |
+
+The illustrative cause and the enablement fix for each are in [data/problems.json](data/problems.json):
+
+| # | Illustrative root cause | Enablement fix |
+|---|---|---|
+| 1 | Dispatch closes the job on the tablet, but nothing tells billing. Invoices are raised by hand from a weekly list. | Closing a job creates a draft invoice. Billing works a daily list of completed jobs with no invoice. |
+| 2 | The plan was priced for four visits a year, but the building has three rooftop units and needed monthly visits and emergency calls. Nobody compared cost with revenue. | A contract margin report runs every quarter. Visits over the plan are billed, and the contract is repriced at renewal. |
+| 3 | Part payments were entered but nobody followed up on the balance. The overdue report only listed invoices with no payment at all. | The overdue report uses the open balance (billed minus collected). Reminders go out at 30, 45 and 60 days. |
+| 4 | The technician kept paper tickets for some jobs and gave the hours to payroll, but the jobs were never entered on a work order. | Time is entered on the work order from the tablet. Payroll hours come from that time, and a supervisor reviews any gap each pay period. |
+| 5 | The close-out screen lets the job be saved with those two fields blank, and they are not marked as required. | The two fields become required to close a job. A short training note shows how to pick the equipment from the customer's list. |
+
+## The tie-out checks
+
+These pass on both versions. They prove the totals can be trusted before anyone reads the problems.
+
+| Check | What it proves |
+|---|---|
+| `billed_ties_out` | A customer-by-customer report adds up to the database total for billed |
+| `collected_ties_out` | The same for collected |
+| `open_balance_ties_out` | The same for the open balance (billed minus collected) |
+| `payroll_hours_tie_to_time_records` | Hours paid equal hours recorded |
+| `payments_match_invoices` | No payment without an invoice, no invoice paid twice over |
+
+A quick calculation can go wrong here. If invoices are joined straight to payments, an invoice with two payments is counted twice. The billed tie-out shows how far off that would be.
+
+## How the proof works
+
+- The expected counts (14, 1, 23, 1, 11) are written into the tests by hand, not read from the generator. Change the generator and the tests still expect the right answer.
+- Each check has a test that it fails on the problem data with exactly the seeded count, and passes on the fixed data.
+- Each check also has a test that repairs or breaks one seeded item on purpose (invoice one leaked job, reprice the contract, pay one old invoice, and so on) and sees the count move by one.
+- The tests also prove the data builds identically twice, both versions differ only where problems were seeded, and the JSON has what the page needs.
+
+## Files
+
+```
+generate.py            builds the data (seeded), seeds the problems
+check.py               the checks, console summary, JSON output
+view_model.py          turns the two check files into one model for the page (output/view_model.json)
+build_site.py          copies that model to site/ and builds the SOP pages
+build_reports.py       writes output/applecroft_results.xlsx, applecroft_report.html and applecroft_report.pdf from the same model
+tools/make_pdf.mjs     prints the report to PDF with Chromium (Playwright)
+serve.py               serves site/ on this computer only
+sops/                  five SOP notes in Markdown, one per fault (the source)
+site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page)
+tests/test_checks.py   25 tests: each check, with a deliberate break for each
+tests/test_view_model.py  16 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
+tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
+tests/page.test.mjs    20 browser tests: cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
+mockup/                the design history (template.html and build.py); the page lives in site/
+data/problem/          applecroft_problem.sqlite and csv/
+data/fixed/            applecroft_fixed.sqlite and csv/
+data/problems.json     the five problems, with illustrative causes and fixes, and the seeded ids
+output/                checks_problem.json, checks_fixed.json
+```
+
+## SOP notes
+
+Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and what to do if it fails. `build_site.py` turns them into one runbook page, `site/sops/index.html`, in the Workbench shell (same top bar, theme switch and About drawer as the dashboard, a left list with a Dashboard link, and the command in a terminal window with a Copy button). Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+
+## Excel and PDF
+
+`python build_reports.py` writes the results as an Excel workbook (Summary, Checks, Totals and Faults sheets, with live formulas for the totals and the change column, and red and green status cells) and as a three-page PDF. Both are built from the same `view_model.json` as the page.
+
+## The page
+
+`site/index.html` has five role tabs (CEO, Controller, Service Manager, Operations and Dispatch Lead, Data Quality and Enablement Lead), a Raw records / After cleanup switch, and a Proof panel that shows the check, its illustrative cause and fix, the five tie-out totals and the command to run it yourself. Every number on it is read from `view_model.json`, so a card, its strike-through and its Proof cannot disagree.
+
+## Next
+
+All five planned roles are built.

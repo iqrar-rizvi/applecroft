@@ -1,0 +1,151 @@
+customer_id,name,customer_type,city,customer_since
+C001,Ibrahim Santos,residential,Pinehurst,2014-11-24
+C002,Yara Ionescu,residential,Pinehurst,2015-04-05
+C003,Birch Apartments,commercial,Millbrook,2021-05-23
+C004,Dana Santos,residential,Lakeshore Heights,2018-05-12
+C005,Noel Jansen,residential,Millbrook,2023-09-08
+C006,Birch Hardware Store,commercial,Applecroft,2013-12-21
+C007,Jules Voss,residential,Harbourton,2017-12-12
+C008,Liam Ellison,residential,Lakeshore Heights,2018-06-24
+C009,Pine Restaurant,commercial,Stonefield,2014-03-27
+C010,Kayla Kowalski,residential,Millbrook,2022-11-10
+C011,Zane Dubois,residential,Pinehurst,2016-09-20
+C012,Bayview Apartments,commercial,Applecroft,2024-04-12
+C013,Yara Dubois,residential,Stonefield,2014-01-21
+C014,Hannah Rowe,residential,Stonefield,2020-06-20
+C015,Bayview Seniors Residence,commercial,Pinehurst,2015-02-20
+C016,Umar Ellison,residential,Lakeshore Heights,2013-02-01
+C017,Yara Fraser,residential,Stonefield,2023-09-06
+C018,Birch School Annex,commercial,Harbourton,2015-05-02
+C019,Ibrahim Grant,residential,Lakeshore Heights,2022-04-21
+C020,Vera Abbott,residential,Harbourton,2012-11-03
+C021,Quarry School Annex,commercial,Applecroft,2012-07-04
+C022,Elias Walsh,residential,Millbrook,2017-11-17
+C023,Noel Voss,residential,Applecroft,2014-10-18
+C024,Pine Apartments,commercial,Pinehurst,2017-10-04
+C025,Hannah Voss,residential,Millbrook,2020-03-05
+C026,Sam Quigley,residential,Applecroft,2016-06-28
+C027,Cedar Office Block,commercial,Applecroft,2020-04-07
+C028,Jules Ellison,residential,Applecroft,2016-03-28
+C029,Dana Underhill,residential,Applecroft,2023-08-12
+C030,Fairway Warehouse,commercial,Lakeshore Heights,2018-05-13
+C031,Yara Kowalski,residential,Applecroft,2023-12-07
+C032,Jules Grant,residential,Stonefield,2023-12-11
+C033,Mill School Annex,commercial,Applecroft,2017-10-21
+C034,Quinn Tremblay,residential,Millbrook,2022-01-26
+C035,Olivia Jansen,residential,Pinehurst,2014-11-27
+C036,Ridge Warehouse,commercial,Applecroft,2015-12-15
+C037,Wes Hughes,residential,Applecroft,2024-09-08
+C038,Farah Voss,residential,Stonefield,2014-03-21
+C039,Pine Seniors Residence,commercial,Pinehurst,2016-04-07
+C040,Vera Rowe,residential,Stonefield,2019-04-11
+C041,Carlos Tremblay,residential,Harbourton,2021-09-09
+C042,Ridge Office Block,commercial,Millbrook,2018-01-03
+C043,Liam Nolan,residential,Applecroft,2022-12-01
+C044,Elias Ionescu,residential,Harbourton,2013-07-17
+C045,Cedar Medical Clinic,commercial,Millbrook,2018-04-17
+C046,Aiden Tremblay,residential,Applecroft,2013-08-18
+C047,Pedro Walsh,residential,Harbourton,2013-06-20
+C048,Mill Church Hall,commercial,Harbourton,2013-12-19
+C049,Farah Santos,residential,Stonefield,2016-12-25
+C050,Farah Ionescu,residential,Harbourton,2018-03-24
+C051,Lakeview Dental Office,commercial,Millbrook,2018-03-24
+C052,Vera Jansen,residential,Pinehurst,2021-12-08
+C053,Yara Nolan,residential,Pinehurst,2015-05-08
+C054,Heron Office Block,commercial,Lakeshore Heights,2016-05-10
+C055,Carlos Ellison,residential,Harbourton,2021-12-13
+C056,Olivia Abbott,residential,Applecroft,2023-04-22
+C057,Orchard Restaurant,commercial,Stonefield,2024-04-26
+C058,Wes Ionescu,residential,Applecroft,2018-01-28
+C059,Jules Underhill,residential,Millbrook,2023-06-16
+C060,Station Daycare,commercial,Pinehurst,2021-03-20
+C061,Pedro Mercer,residential,Pinehurst,2019-03-09
+C062,Tara Mercer,residential,Lakeshore Heights,2024-06-24
+C063,Mill Hardware Store,commercial,Lakeshore Heights,2021-07-15
+C064,Olivia Bishop,residential,Applecroft,2015-02-15
+C065,Rosa Underhill,residential,Pinehurst,2021-01-18
+C066,Elm Apartments,commercial,Pinehurst,2013-01-01
+C067,Farah Tremblay,residential,Applecroft,2014-11-14
+C068,Aiden Mercer,residential,Lakeshore Heights,2020-04-11
+C069,Cedar Hardware Store,commercial,Millbrook,2014-08-22
+C070,Elias Santos,residential,Pinehurst,2024-02-25
+C071,Ibrahim Patel,residential,Pinehurst,2019-07-13
+C072,Ridge Hardware Store,commercial,Lakeshore Heights,2015-03-05
+C073,Wes Cardinal,residential,Pinehurst,2018-10-21
+C074,Vera Santos,residential,Applecroft,2013-02-01
+C075,Pine Warehouse,commercial,Pinehurst,2021-08-07
+C076,Hannah Walsh,residential,Harbourton,2016-09-06
+C077,Farah Okafor,residential,Stonefield,2015-09-20
+C078,Orchard Daycare,commercial,Lakeshore Heights,2018-02-10
+C079,Quinn Okafor,residential,Applecroft,2024-01-07
+C080,Rosa Fraser,residential,Lakeshore Heights,2018-08-05
+C081,Harbour Warehouse,commercial,Millbrook,2019-02-16
+C082,Liam Underhill,residential,Stonefield,2016-09-12
+C083,Liam Fraser,residential,Millbrook,2024-09-16
+C084,Quarry Seniors Residence,commercial,Millbrook,2012-04-20
+C085,Tara Voss,residential,Pinehurst,2015-12-03
+C086,Jules Dubois,residential,Pinehurst,2022-10-05
+C087,Birch Seniors Residence,commercial,Pinehurst,2017-02-06
+C088,Rosa Rowe,residential,Harbourton,2022-04-21
+C089,Beth Quigley,residential,Applecroft,2018-03-04
+C090,Mill Dental Office,commercial,Stonefield,2015-09-27
+C091,Quinn Patel,residential,Stonefield,2022-10-27
+C092,Elias Bishop,residential,Harbourton,2017-06-23
+C093,Harbour Hardware Store,commercial,Stonefield,2020-03-18
+C094,Kayla Mercer,residential,Pinehurst,2024-05-21
+C095,Gordon Rowe,residential,Lakeshore Heights,2023-10-23
+C096,Heron Restaurant,commercial,Harbourton,2021-11-28
+C097,Aiden Jansen,residential,Lakeshore Heights,2022-02-07
+C098,Elias Dubois,residential,Lakeshore Heights,2019-06-28
+C099,Pine Daycare,commercial,Applecroft,2017-12-21
+C100,Dana Rowe,residential,Lakeshore Heights,2015-06-21
+C101,Noel Lavoie,residential,Harbourton,2015-04-22
+C102,Orchard Hardware Store,commercial,Pinehurst,2018-01-25
+C103,Vera Bishop,residential,Lakeshore Heights,2024-08-10
+C104,Liam Walsh,residential,Harbourton,2017-08-10
+C105,Heron Bakery,commercial,Stonefield,2015-04-12
+C106,Dana Fraser,residential,Stonefield,2022-06-14
+C107,Jules Kowalski,residential,Lakeshore Heights,2015-06-18
+C108,Granite Dental Office,commercial,Lakeshore Heights,2016-06-27
+C109,Olivia Voss,residential,Millbrook,2012-03-09
+C110,Rosa Voss,residential,Lakeshore Heights,2015-12-14
+C111,Elm Seniors Residence,commercial,Harbourton,2021-06-04
+C112,Aiden Kowalski,residential,Applecroft,2013-02-03
+C113,Tara Kowalski,residential,Millbrook,2019-11-10
+C114,Cedar Seniors Residence,commercial,Pinehurst,2019-07-28
+C115,Vera Yamada,residential,Applecroft,2023-02-13
+C116,Tara Cardinal,residential,Lakeshore Heights,2013-07-20
+C117,Ridge Medical Clinic,commercial,Lakeshore Heights,2012-09-05
+C118,Farah Fraser,residential,Millbrook,2019-07-20
+C119,Olivia Ellison,residential,Millbrook,2018-12-27
+C120,Cedar Daycare,commercial,Applecroft,2016-11-01
+C121,Farah Ellison,residential,Harbourton,2016-01-10
+C122,Kayla Santos,residential,Harbourton,2012-02-14
+C123,Quarry Warehouse,commercial,Applecroft,2022-05-17
+C124,Tara Abbott,residential,Lakeshore Heights,2013-06-02
+C125,Quinn Dubois,residential,Lakeshore Heights,2014-06-05
+C126,Granite Hardware Store,commercial,Millbrook,2023-05-02
+C127,Rosa Lavoie,residential,Applecroft,2022-09-18
+C128,Vera Mercer,residential,Stonefield,2024-03-19
+C129,Station School Annex,commercial,Lakeshore Heights,2024-04-09
+C130,Tara Santos,residential,Applecroft,2018-12-12
+C131,Elias Yamada,residential,Pinehurst,2021-03-04
+C132,Pine School Annex,commercial,Millbrook,2018-02-23
+C133,Sam Lavoie,residential,Lakeshore Heights,2017-12-15
+C134,Hannah Tremblay,residential,Pinehurst,2015-10-01
+C135,Birch Office Block,commercial,Applecroft,2012-05-27
+C136,Beth Kowalski,residential,Harbourton,2012-04-09
+C137,Sam Kowalski,residential,Millbrook,2023-04-05
+C138,Fairway Hardware Store,commercial,Millbrook,2023-06-07
+C139,Aiden Nolan,residential,Lakeshore Heights,2016-03-16
+C140,Mina Cardinal,residential,Applecroft,2019-04-07
+C141,Bayview Church Hall,commercial,Lakeshore Heights,2019-05-12
+C142,Tara Nolan,residential,Pinehurst,2014-03-28
+C143,Beth Ellison,residential,Applecroft,2015-01-15
+C144,Maple Seniors Residence,commercial,Stonefield,2023-06-22
+C145,Umar Hughes,residential,Harbourton,2021-08-14
+C146,Sam Bishop,residential,Applecroft,2024-04-13
+C147,Ridge Dental Office,commercial,Lakeshore Heights,2017-04-05
+C148,Aiden Okafor,residential,Lakeshore Heights,2015-02-10
+C149,Aiden Walsh,residential,Stonefield,2017-10-11
+C150,Heron Hardware Store,commercial,Stonefield,2020-04-09

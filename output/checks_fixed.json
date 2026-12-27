@@ -1,0 +1,127 @@
+{
+  "database": "applecroft_fixed.sqlite",
+  "as_of": "2025-12-31",
+  "summary": {
+    "checks": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "completed_wo_without_invoice",
+      "kind": "problem",
+      "problem_no": 1,
+      "title": "Revenue leak",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "0 completed jobs have no invoice, worth $0.00 before tax"
+    },
+    {
+      "name": "contracts_cost_over_revenue",
+      "kind": "problem",
+      "problem_no": 2,
+      "title": "Losing contract",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "all 55 contracts earn more than they cost"
+    },
+    {
+      "name": "invoices_open_over_60_days",
+      "kind": "problem",
+      "problem_no": 3,
+      "title": "Aging receivables",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "no invoice is open after 60 days"
+    },
+    {
+      "name": "payroll_hours_vs_labour_hours",
+      "kind": "problem",
+      "problem_no": 4,
+      "title": "Hours mismatch",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "every technician is within 10 percent (highest 5.0 percent, which is travel time)"
+    },
+    {
+      "name": "completed_wo_missing_technician_or_item",
+      "kind": "problem",
+      "problem_no": 5,
+      "title": "Data entry gap",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "0 completed jobs are incomplete: 0 with no technician, 0 with no service item"
+    },
+    {
+      "name": "billed_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Billed total",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Billed: report $3,133,718.34, database $3,133,718.34. A direct join of invoices to payments would report $3,151,376.57, off by $17,658.23",
+      "values": {
+        "report": 3133718.34,
+        "database": 3133718.34
+      }
+    },
+    {
+      "name": "collected_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Collected total",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Collected: report $2,929,543.09, database $2,929,543.09",
+      "values": {
+        "report": 2929543.09,
+        "database": 2929543.09
+      }
+    },
+    {
+      "name": "open_balance_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Open balance",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Open balance: report $204,175.25, database $204,175.25",
+      "values": {
+        "report": 204175.25,
+        "database": 204175.25
+      }
+    },
+    {
+      "name": "payroll_hours_tie_to_time_records",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Payroll hours",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Payroll hours against time records: report 11,206.27 hours, database 11,206.27 hours",
+      "values": {
+        "report": 11206.27,
+        "database": 11206.27
+      }
+    },
+    {
+      "name": "payments_match_invoices",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Payments match invoices",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "0 invoices are paid more than their total, 0 payments belong to no invoice"
+    }
+  ]
+}

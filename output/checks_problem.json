@@ -1,0 +1,127 @@
+{
+  "database": "applecroft_problem.sqlite",
+  "as_of": "2025-12-31",
+  "summary": {
+    "checks": 10,
+    "passed": 5,
+    "failed": 5
+  },
+  "checks": [
+    {
+      "name": "completed_wo_without_invoice",
+      "kind": "problem",
+      "problem_no": 1,
+      "title": "Revenue leak",
+      "status": "FAILED",
+      "found": 14,
+      "expected": 0,
+      "detail": "14 completed jobs have no invoice, worth $13,844.06 before tax. First: WO00017, WO00182, WO00207, WO00226, WO00267"
+    },
+    {
+      "name": "contracts_cost_over_revenue",
+      "kind": "problem",
+      "problem_no": 2,
+      "title": "Losing contract",
+      "status": "FAILED",
+      "found": 1,
+      "expected": 0,
+      "detail": "SC047 (Commercial Plus, priced at $3,600.00 a year): cost $5,769.58, revenue $3,600.00, loss $2,169.58"
+    },
+    {
+      "name": "invoices_open_over_60_days",
+      "kind": "problem",
+      "problem_no": 3,
+      "title": "Aging receivables",
+      "status": "FAILED",
+      "found": 23,
+      "expected": 0,
+      "detail": "23 invoices are open after 60 days (8 with a part payment), $25,151.22 still owed. A list of unpaid invoices only shows $21,705.83, so it misses $3,445.39"
+    },
+    {
+      "name": "payroll_hours_vs_labour_hours",
+      "kind": "problem",
+      "problem_no": 4,
+      "title": "Hours mismatch",
+      "status": "FAILED",
+      "found": 1,
+      "expected": 0,
+      "detail": "T07 Beth Kowalski: paid 1,095.5 hours, work orders show 928.2 (18.0 percent more)"
+    },
+    {
+      "name": "completed_wo_missing_technician_or_item",
+      "kind": "problem",
+      "problem_no": 5,
+      "title": "Data entry gap",
+      "status": "FAILED",
+      "found": 11,
+      "expected": 0,
+      "detail": "11 completed jobs are incomplete: 6 with no technician, 5 with no service item. First: WO00194, WO01026, WO01269, WO01554, WO01608"
+    },
+    {
+      "name": "billed_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Billed total",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Billed: report $3,111,294.56, database $3,111,294.56. A direct join of invoices to payments would report $3,105,060.59, off by $6,233.97",
+      "values": {
+        "report": 3111294.56,
+        "database": 3111294.56
+      }
+    },
+    {
+      "name": "collected_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Collected total",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Collected: report $2,882,533.09, database $2,882,533.09",
+      "values": {
+        "report": 2882533.09,
+        "database": 2882533.09
+      }
+    },
+    {
+      "name": "open_balance_ties_out",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Open balance",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Open balance: report $228,761.47, database $228,761.47",
+      "values": {
+        "report": 228761.47,
+        "database": 228761.47
+      }
+    },
+    {
+      "name": "payroll_hours_tie_to_time_records",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Payroll hours",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "Payroll hours against time records: report 11,334.67 hours, database 11,334.67 hours",
+      "values": {
+        "report": 11334.67,
+        "database": 11334.67
+      }
+    },
+    {
+      "name": "payments_match_invoices",
+      "kind": "tie-out",
+      "problem_no": null,
+      "title": "Payments match invoices",
+      "status": "PASSED",
+      "found": 0,
+      "expected": 0,
+      "detail": "0 invoices are paid more than their total, 0 payments belong to no invoice"
+    }
+  ]
+}

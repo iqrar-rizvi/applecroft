@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python -I -m unittest discover -s tests
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install openpyxl
+      - run: python check.py data/problem/applecroft_problem.sqlite --json output/checks_problem.json || [ $? -eq 1 ]
+      - run: python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
+      - run: python build_site.py
+      - run: git diff --exit-code -- site/ output/
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOPs · Applecroft</title>
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/roboto.woff2) format("woff2")}
+:root{--bg:#fff;--card:#fff;--surface-2:#f4f2ee;--line:#d3cfc8;--line-2:#aaa59b;--text:#14161a;--text-2:#2a2f37;--text-3:#444b56;--accent:#A94D2B;--accent-soft:rgba(169,77,43,.07);--accent-tint:rgba(169,77,43,.13);--pass:#14663a;--pass-soft:rgba(20,102,58,.10);--pass-line:rgba(20,102,58,.45);--fail:#a3200f;--fail-soft:rgba(163,32,15,.09);--fail-line:rgba(163,32,15,.45);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#1d4ed8;--info:#1b4fb8;--info-soft:rgba(27,79,184,.10);--info-line:rgba(27,79,184,.45);--overlay:rgba(14,16,19,.45);--hh:56px;--r:12px;--font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0e1013;--card:#15181d;--surface-2:#1b1f26;--line:#232832;--line-2:#4a515e;--text:#eceef2;--text-2:#e1e5ea;--text-3:#cdd2da;--accent:#d97757;--accent-soft:rgba(217,119,87,.08);--accent-tint:rgba(217,119,87,.18);--pass:#4ade80;--pass-soft:rgba(74,222,128,.11);--pass-line:rgba(74,222,128,.4);--fail:#ff8a80;--fail-soft:rgba(255,138,128,.11);--fail-line:rgba(255,138,128,.4);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#9dbcff;--info:#8db8ff;--info-soft:rgba(141,184,255,.12);--info-line:rgba(141,184,255,.45);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body,button,code,pre{font-family:var(--font)}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+.col{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+@media(max-width:480px){.col{padding:0 16px}}
+.bar{position:sticky;top:0;z-index:50;height:var(--hh);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .col{height:100%;display:flex;align-items:center;gap:12px}
+.brand{margin:0 auto 0 0;display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:1.2;white-space:nowrap;min-width:0}
+.brand a{text-decoration:none;color:var(--text-2)}.brand a:hover{color:var(--text)}
+.brand .first{font-weight:600;color:var(--text)}
+.brand .sep{color:var(--text-3);font-weight:300}.brand .here{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.util{display:flex;align-items:center;gap:8px;flex:none}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
+@media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}.hide-sm{display:none}}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0 56px}
+@media(min-width:900px){.shell{grid-template-columns:230px minmax(0,1fr);gap:40px}}
+/* sidebar */
+.side{font-size:14.5px}
+@media(min-width:900px){.side{position:sticky;top:calc(var(--hh) + 20px);align-self:start}}
+.side .dash{display:inline-flex;align-items:center;gap:6px;color:var(--text-2);text-decoration:none;font-weight:500;padding:4px 0 10px}
+.side .dash:hover{color:var(--text)}
+.side h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:600;margin:6px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:grid;grid-template-columns:18px 1fr;gap:6px;padding:5px 0;line-height:1.3;color:var(--text-2);text-decoration:none}
+.side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.side li a:hover{color:var(--text)}
+.side li a[aria-current=true]{color:var(--text);font-weight:700}.side li a[aria-current=true] b{color:var(--text)}
+@media(max-width:899px){.side ul{display:flex;flex-wrap:wrap;gap:2px 18px}.side li a{grid-template-columns:auto auto}}
+/* runbook */
+.sop[hidden]{display:none}
+.sophead h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:700}
+@media(max-width:480px){.sophead h1{font-size:24px}}
+.sophead p.sum{margin:0;color:var(--text-2);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--text-3);white-space:nowrap}
+.pl.prov{background:var(--surface-2)}
+.pl.delta b{font-weight:600}.pl.delta .r{color:var(--fail)}.pl.delta .g{color:var(--pass)}
+.pl.delta{background:var(--surface-2)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0}
+.meta div:first-child{border-left:0}
+.meta dt{font-size:12px;color:var(--text-3);margin:0}
+.meta dd{margin:0;font-weight:500;font-size:14.5px}
+.meta code{font-size:13px}
+@media(max-width:899px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){grid-column:1/-1;border-left:0}.meta div:nth-child(4){grid-column:1/-1;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.meta code{overflow-wrap:anywhere}}
+.sop h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text)}
+.sop section{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:16px}
+.sop section p,.sop section li{color:var(--text-2);font-size:15px;line-height:1.6;margin:0 0 6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>div+div{border-left:1px solid var(--line);padding-left:24px;margin-left:24px}}
+@media(max-width:759px){.split>div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}}
+.split section,.foot section{padding:0;border:0;margin:0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:10px}
+.checklist li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:1.5px solid var(--line-2);border-radius:4px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 8px}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.sop ul.plain{margin:0;padding-left:20px}.sop ul.plain li::marker{color:var(--text-3)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+@media(min-width:760px){.foot{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}.foot>div+div{border-left:1px solid var(--line);padding-left:24px}}
+code.chk{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:.9em;font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.term{border:1px solid #3c3c3c;border-radius:10px;overflow:hidden;background:#1e1e1e;margin:8px 0 10px}
+.termbar{display:flex;align-items:center;gap:6px;background:#252526;border-bottom:1px solid #3c3c3c;padding:6px 8px 6px 12px;color:#9da0a6;font-size:13px}
+.termbar i{width:10px;height:10px;border-radius:50%;flex:none}
+.termbar i:nth-child(1){background:#ff5f57}.termbar i:nth-child(2){background:#febc2e}.termbar i:nth-child(3){background:#28c840}
+.termbar span{margin-left:8px;flex:1;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre.cmd{margin:0;padding:12px 14px;font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:14px;line-height:1.6;color:#d4d4d4;white-space:pre-wrap;overflow-wrap:anywhere;background:#1e1e1e}
+pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
+.copy{flex:none;border:1px solid #4a4a4a;background:#2d2d2d;color:#d4d4d4;border-radius:6px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:#3a3a3a}
+footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
+/* About drawer, same as the dashboard */
+.ov{position:fixed;inset:0;background:var(--overlay);z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);min-height:var(--hh)}
+.dhead h2{margin:0;font-size:18px;font-weight:600}
+.dbody{padding:4px 20px 28px;overflow:auto}
+.dbody p,.dbody li{font-size:15px;color:var(--text-2);margin:12px 0 0}
+.dbody ul{padding-left:20px;margin:0}.dbody b{color:var(--text)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="bar"><div class="col">
+ <p class="brand"><a class="first" href="https://iqrar-rizvi.github.io/">Iqrar Rizvi</a><span class="sep hide-sm" aria-hidden="true">/</span><a class="hide-sm" href="https://iqrar-rizvi.github.io/workbench/">Workbench</a><span class="sep" aria-hidden="true">/</span><a href="../index.html">Applecroft</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">SOPs</span></p>
+ <div class="util"><button class="tool sq" id="theme" aria-label="Switch to light theme"></button>
+ <button class="tool" id="aboutBtn" aria-haspopup="dialog" aria-controls="drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="lbl">About</span></button></div>
+</div></header>
+<div class="col">
+<div class="shell">
+<nav class="side" aria-label="SOP notes">
+ <a class="dash" href="../index.html"><span aria-hidden="true">←</span> Dashboard</a>
+ <h2>Five seeded faults</h2>
+ <ul>
+  <li><a href="#sop-revenue-leak"><b>1</b><span>Invoice every completed job</span></a></li>
+  <li><a href="#sop-losing-contract"><b>2</b><span>Review contract margins every quarter</span></a></li>
+  <li><a href="#sop-aging-receivables"><b>3</b><span>Follow up every open balance</span></a></li>
+  <li><a href="#sop-hours-mismatch"><b>4</b><span>Enter time on the work order</span></a></li>
+  <li><a href="#sop-data-entry-gap"><b>5</b><span>Close a job with every field filled in</span></a></li>
+ </ul>
+</nav>
+<main>
+<noscript><p>All five runbooks are shown below. Turn on JavaScript to see one at a time.</p></noscript>
+<article class="sop" id="sop-revenue-leak">
+<div class="sophead"><h1>Invoice every completed job</h1>
+<p class="sum">Completed jobs that were never invoiced.</p>
+<div class="chips"><span class="pl prov">Illustrative workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">14 found</b> <span aria-hidden="true">→</span> <b class="g">0 after cleanup</b></span></div></div>
+<dl class="meta"><div><dt>Owner</dt><dd>Billing</dd></div><div><dt>Cadence</dt><dd>Every working day</dd></div><div><dt>Check code</dt><dd><code class="chk">completed_wo_without_invoice</code></dd></div><div><dt>Read time</dt><dd>About 1 minute</dd></div></dl>
+<section><div class="split"><div><h2>Problem</h2><p>Illustrative cause: dispatch closes the job on the tablet, but nothing tells billing.</p></div><div><h2>Purpose</h2><p>Make sure no job is finished without an invoice, so work that is done is work that is billed.</p></div></div></section>
+<section><h2>Before you start</h2><ul class="checklist"><li><span>You can see the list of completed jobs with no invoice (the report behind the check <code class="chk">completed_wo_without_invoice</code>).</span></li><li><span>Closing a job already creates a draft invoice. If a draft is missing, that is the fault, so note the job number.</span></li></ul></section>
+<section><h2>Steps</h2><ol class="steps"><li><span>Open the daily list of completed jobs with no invoice.</span></li><li><span>For each job, open the draft invoice. If there is no draft, create one from the work order.</span></li><li><span>Check the lines against the work order: labour hours, parts and the service item.</span></li><li><span>If hours or parts are missing, ask Dispatch to correct the work order. Do not invoice a guess.</span></li><li><span>Issue the invoice and mark the job as billed.</span></li><li><span>When the list is empty, record the date and your initials in the billing log.</span></li></ol></section>
+<section><h2>How to know it worked</h2><p>Run the check on the live database. The count must be 0.</p>
+<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" data-cmd="python check.py &lt;database&gt;">Copy</button></div><pre class="cmd"><span class="pr">$ </span><span class="py">python</span> <span class="fn">check.py</span> <span class="st">&lt;database&gt;</span></pre></div>
+<p>The line <code class="chk">completed_wo_without_invoice</code> should read PASSED. A count above 0 means a job was closed and never reached billing.</p></section>
+<div class="foot"><div><h2>If it fails</h2><ul class="plain"><li><span>A job on the list for more than two days goes to the Service Manager.</span></li><li><span>Three or more missing drafts in one week means the close-job step is not creating them. Raise it with whoever looks after the system.</span></li></ul></div><div><h2>Related</h2><p>Fault 5, Data entry gap: a job with no technician or service item often cannot be invoiced cleanly.</p></div></div>
+</article>
+<article class="sop" id="sop-losing-contract">
+<div class="sophead"><h1>Review contract margins every quarter</h1>
+<p class="sum">One service contract costs more to serve than it brings in.</p>
+<div class="chips"><span class="pl prov">Illustrative workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">1 found</b> <span aria-hidden="true">→</span> <b class="g">0 after cleanup</b></span></div></div>
+<dl class="meta"><div><dt>Owner</dt><dd>Service Manager, with the Controller</dd></div><div><dt>Cadence</dt><dd>Once a quarter</dd></div><div><dt>Check code</dt><dd><code class="chk">contracts_cost_over_revenue</code></dd></div><div><dt>Read time</dt><dd>About 1 minute</dd></div></dl>
+<section><div class="split"><div><h2>Problem</h2><p>Illustrative cause: the plan was priced for four visits a year, but the building needed monthly visits and emergency calls, and nobody compared cost with revenue.</p></div><div><h2>Purpose</h2><p>Catch a contract that loses money while there is still time to bill the extra visits or reprice it.</p></div></div></section>
+<section><h2>Before you start</h2><ul class="checklist"><li><span>Labour and material cost to date for each contract.</span></li><li><span>Contract revenue to date, before tax.</span></li><li><span>The visits the plan allows and the visits actually made.</span></li></ul></section>
+<section><h2>Steps</h2><ol class="steps"><li><span>Run the contract margin report for the quarter.</span></li><li><span>List every contract whose cost to date is above its revenue.</span></li><li><span>For each one, compare the visits made with the visits in the plan.</span></li><li><span>Bill visits over the plan where the contract allows it.</span></li><li><span>If the contract still loses money, add it to the renewal list with a new price that covers its cost.</span></li><li><span>The Service Manager and the Controller sign off the list and file it.</span></li></ol></section>
+<section><h2>How to know it worked</h2><p>Run the check. The count must be 0.</p>
+<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" data-cmd="python check.py &lt;database&gt;">Copy</button></div><pre class="cmd"><span class="pr">$ </span><span class="py">python</span> <span class="fn">check.py</span> <span class="st">&lt;database&gt;</span></pre></div>
+<p><code class="chk">contracts_cost_over_revenue</code> should read PASSED. A contract that appears is one whose cost is above what it earns.</p></section>
+<div class="foot"><div><h2>If it fails</h2><ul class="plain"><li><span>A contract losing money for two quarters in a row is repriced at the next renewal, or the plan is changed.</span></li><li><span>If the customer will not accept a new price, the Service Manager decides whether to keep serving it.</span></li></ul></div><div><h2>Related</h2><p>Fault 1, Revenue leak: unbilled visits make a contract look worse than it is, so clear those first.</p></div></div>
+</article>
+<article class="sop" id="sop-aging-receivables">
+<div class="sophead"><h1>Follow up every open balance</h1>
+<p class="sum">Invoices open for more than 60 days.</p>
+<div class="chips"><span class="pl prov">Illustrative workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">23 found</b> <span aria-hidden="true">→</span> <b class="g">0 after cleanup</b></span></div></div>
+<dl class="meta"><div><dt>Owner</dt><dd>Billing</dd></div><div><dt>Cadence</dt><dd>Weekly</dd></div><div><dt>Check code</dt><dd><code class="chk">invoices_open_over_60_days</code></dd></div><div><dt>Read time</dt><dd>About 1 minute</dd></div></dl>
+<section><div class="split"><div><h2>Problem</h2><p>Illustrative cause: part payments were entered against the invoice, but nobody followed up on the balance, and the overdue report only listed invoices with no payment at all.</p></div><div><h2>Purpose</h2><p>Collect what customers owe, including invoices that have been partly paid.</p></div></div></section>
+<section><h2>Before you start</h2><ul class="checklist"><li><span>The overdue report must use the open balance: billed minus collected. A report that only lists invoices with no payment hides part-paid invoices.</span></li></ul></section>
+<section><h2>Steps</h2><ol class="steps"><li><span>Run the overdue report and sort it by days open.</span></li><li><span>Send the first reminder at 30 days, the second at 45 days and the third at 60 days.</span></li><li><span>For a part-paid invoice, quote the amount still owed, not the original total.</span></li><li><span>Record every contact (date, who, what was promised) on the invoice.</span></li><li><span>At 60 days, call the customer. If no payment date is promised, pass it to the Controller.</span></li><li><span>When a payment arrives, record it against the invoice the same day.</span></li></ol></section>
+<section><h2>How to know it worked</h2><p>Run the check. The count must be 0.</p>
+<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" data-cmd="python check.py &lt;database&gt;">Copy</button></div><pre class="cmd"><span class="pr">$ </span><span class="py">python</span> <span class="fn">check.py</span> <span class="st">&lt;database&gt;</span></pre></div>
+<p><code class="chk">invoices_open_over_60_days</code> should read PASSED. If it fails, the detail line shows how many invoices are open and how much a list of unpaid invoices alone would miss.</p></section>
+<div class="foot"><div><h2>If it fails</h2><ul class="plain"><li><span>An invoice open past 60 days with no promised date goes to the Controller.</span></li><li><span>If the report total and the database total differ, stop and fix the report before sending reminders.</span></li></ul></div><div><h2>Related</h2><p>The tie-out Open balance: the report and the database must agree on what is owed.</p></div></div>
+</article>
+<article class="sop" id="sop-hours-mismatch">
+<div class="sophead"><h1>Enter time on the work order</h1>
+<p class="sum">Hours paid to a technician do not match the hours on their work orders.</p>
+<div class="chips"><span class="pl prov">Illustrative workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">1 found</b> <span aria-hidden="true">→</span> <b class="g">0 after cleanup</b></span></div></div>
+<dl class="meta"><div><dt>Owner</dt><dd>Dispatch, with a supervisor</dd></div><div><dt>Cadence</dt><dd>Time is entered the same day</dd></div><div><dt>Check code</dt><dd><code class="chk">payroll_hours_vs_labour_hours</code></dd></div><div><dt>Read time</dt><dd>About 1 minute</dd></div></dl>
+<section><div class="split"><div><h2>Problem</h2><p>Illustrative cause: the technician kept paper tickets for some jobs and gave the hours to payroll, but the jobs were never entered on a work order.</p></div><div><h2>Purpose</h2><p>Pay only the hours that are on a work order, so labour cost and payroll agree.</p></div></div></section>
+<section><h2>Before you start</h2><ul class="checklist"><li><span>The tablet is the only place time is entered. Payroll hours come from that time.</span></li></ul></section>
+<section><h2>Steps</h2><ol class="steps"><li><span>Technicians enter start and finish time on the work order from the tablet, on the same day.</span></li><li><span>If a paper ticket is used (no signal, tablet broken), the technician hands it to Dispatch that day.</span></li><li><span>Dispatch enters the paper ticket on the work order and files the ticket.</span></li><li><span>Before each payroll run, the supervisor compares paid hours with work-order hours for each technician.</span></li><li><span>Any gap above zero is explained on the work order or corrected before payroll is released.</span></li><li><span>Payroll is released only when every gap is explained.</span></li></ol></section>
+<section><h2>How to know it worked</h2><p>Run the check. The count must be 0.</p>
+<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" data-cmd="python check.py &lt;database&gt;">Copy</button></div><pre class="cmd"><span class="pr">$ </span><span class="py">python</span> <span class="fn">check.py</span> <span class="st">&lt;database&gt;</span></pre></div>
+<p><code class="chk">payroll_hours_vs_labour_hours</code> should read PASSED. If it fails, the detail line names the technician, the hours paid, and the hours on work orders.</p></section>
+<div class="foot"><div><h2>If it fails</h2><ul class="plain"><li><span>A gap is never paid on a verbal promise. Ask for the ticket first.</span></li><li><span>Repeated gaps for the same technician go to the Service Manager.</span></li></ul></div><div><h2>Related</h2><p>The tie-out Payroll hours: the total paid must equal the total on the time records.</p></div></div>
+</article>
+<article class="sop" id="sop-data-entry-gap">
+<div class="sophead"><h1>Close a job with every field filled in</h1>
+<p class="sum">Completed jobs with no technician or no service item.</p>
+<div class="chips"><span class="pl prov">Illustrative workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">11 found</b> <span aria-hidden="true">→</span> <b class="g">0 after cleanup</b></span></div></div>
+<dl class="meta"><div><dt>Owner</dt><dd>Dispatch</dd></div><div><dt>Cadence</dt><dd>Every time a job is closed</dd></div><div><dt>Check code</dt><dd><code class="chk">completed_wo_missing_technician_or_item</code></dd></div><div><dt>Read time</dt><dd>About 1 minute</dd></div></dl>
+<section><div class="split"><div><h2>Problem</h2><p>Illustrative cause: the close-out screen lets the job be saved with those two fields blank, and they are not marked as required.</p></div><div><h2>Purpose</h2><p>Keep every finished job complete, so it can be billed, costed and reported on without chasing missing details.</p></div></div></section>
+<section><h2>Before you start</h2><ul class="checklist"><li><span>Both fields (technician and service item) are required to close a job. If the screen still lets you save without them, tell whoever looks after the system.</span></li></ul></section>
+<section><h2>Steps</h2><ol class="steps"><li><span>Before closing a job, pick the technician who did the work.</span></li><li><span>Pick the service item (the equipment) from the customer's list. Do not type it free-hand.</span></li><li><span>If the equipment is not on the list, add it to the customer first, then pick it.</span></li><li><span>Close the job.</span></li><li><span>Each week, open the list of completed jobs with no technician or no service item and correct them.</span></li></ol></section>
+<section><h2>How to know it worked</h2><p>Run the check. The count must be 0.</p>
+<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" data-cmd="python check.py &lt;database&gt;">Copy</button></div><pre class="cmd"><span class="pr">$ </span><span class="py">python</span> <span class="fn">check.py</span> <span class="st">&lt;database&gt;</span></pre></div>
+<p><code class="chk">completed_wo_missing_technician_or_item</code> should read PASSED. If it fails, the detail line says how many jobs have no technician and how many have no service item, with the first few job numbers.</p></section>
+<div class="foot"><div><h2>If it fails</h2><ul class="plain"><li><span>Jobs that cannot be completed because the technician is unknown go to the Service Manager.</span></li><li><span>A new blank appearing after the fields became required means the rule is being bypassed. Raise it straight away.</span></li></ul></div><div><h2>Related</h2><p>Fault 1, Revenue leak: an incomplete job is harder to invoice.</p></div></div>
+</article>
+<footer class="note">Sample company with generated records, made for a portfolio. Causes and workflows are illustrative. <a href="https://github.com/iqrar-rizvi/applecroft">Code, data and tests on GitHub</a>.</footer>
+</main>
+</div>
+</div>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the SOPs</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">✕</span></button></div>
+ <div class="dbody">
+  <p>Each seeded fault has one short runbook: who does it, when, the steps, and the check that proves it worked.</p>
+  <ul>
+   <li><b>Illustrative:</b> the workflows and causes show how a team would work, not verified findings.</li>
+   <li><b>Provable:</b> every runbook names a check you can run yourself. The raw and after-cleanup counts come from those checks.</li>
+   <li><b>Sample data:</b> one fictional company and one year, with the faults seeded on purpose.</li>
+  </ul>
+ </div>
+</aside>
+<script>
+(function(){
+var SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+var $=function(s){return document.querySelector(s)};
+var b=$('#theme');
+function setTheme(t,save){document.documentElement.dataset.theme=t;var to=t==='dark'?'light':'dark';b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label','Switch to '+to+' theme');b.title='Switch to '+to+' theme';if(save)try{localStorage.setItem('ar-theme',t)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem('ar-theme')}catch(e){}
+var h=(location.hash||'').replace('#','').split('&');
+setTheme(h.indexOf('light')>-1?'light':h.indexOf('dark')>-1?'dark':saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),false);
+b.onclick=function(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true)};
+// choose which runbook shows from #sop-<slug>
+var arts=[].slice.call(document.querySelectorAll('article.sop')),links=[].slice.call(document.querySelectorAll('.side li a'));
+function pick(scroll){
+  var id=(location.hash.match(/sop-[a-z0-9-]+/)||[arts[0].id])[0];
+  if(!arts.some(function(a){return a.id===id}))id=arts[0].id;
+  arts.forEach(function(a){a.hidden=a.id!==id});
+  links.forEach(function(l){if(l.getAttribute('href')==='#'+id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+  document.title=$('#'+id+' h1').textContent+' · SOPs · Applecroft';
+  if(scroll)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){pick(true)});pick(false);
+// copy buttons
+[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;function done(){c.textContent='Copied \u2713';setTimeout(function(){c.textContent='Copy'},1500)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done()}}});
+// About drawer
+var last;
+function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
+$('#aboutBtn').onclick=openD;$('#dclose').onclick=closeD;$('#ov').onclick=closeD;
+document.addEventListener('keydown',function(e){if($('#drawer').hidden)return;if(e.key==='Escape'){closeD();return}
+ if(e.key==='Tab'){var f=$('#drawer').querySelectorAll('button,a[href]');var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+</script>
+</body>
+</html>

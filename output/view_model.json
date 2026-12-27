@@ -1,0 +1,656 @@
+{
+  "company": "Applecroft Heating and Cooling",
+  "as_of": "2025-12-31",
+  "period": "January to December 2025",
+  "summary": {
+    "before": {
+      "checks": 10,
+      "passed": 5,
+      "failed": 5
+    },
+    "after": {
+      "checks": 10,
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "views": {
+    "ceo": {
+      "heading": "What the CEO sees",
+      "sub": "Money billed, money collected, and where it is slipping away.",
+      "cards": [
+        "revenue_leak",
+        "aging_receivables",
+        "losing_contract",
+        "billed_total",
+        "collected_total",
+        "open_balance"
+      ]
+    },
+    "sm": {
+      "heading": "What the Service Manager sees",
+      "sub": "Who did the work, and whether the records match the pay.",
+      "cards": [
+        "hours_mismatch",
+        "data_entry_gap",
+        "revenue_leak",
+        "losing_contract",
+        "payroll_hours",
+        "payments_match"
+      ]
+    },
+    "controller": {
+      "heading": "What the Controller sees",
+      "sub": "Whether the books agree with the database, and where cash is stuck.",
+      "cards": [
+        "billed_total",
+        "collected_total",
+        "open_balance",
+        "payments_match",
+        "aging_receivables",
+        "revenue_leak"
+      ]
+    },
+    "ops": {
+      "heading": "What the Operations and Dispatch Lead sees",
+      "sub": "Whether the work, the hours and the pay line up.",
+      "cards": [
+        "hours_mismatch",
+        "payroll_hours",
+        "data_entry_gap",
+        "revenue_leak",
+        "losing_contract",
+        "billed_total"
+      ]
+    },
+    "dq": {
+      "heading": "What the Data Quality and Enablement Lead sees",
+      "sub": "Each fault, its illustrative cause, and the fix.",
+      "cards": [
+        "revenue_leak",
+        "losing_contract",
+        "aging_receivables",
+        "hours_mismatch",
+        "data_entry_gap",
+        "tie_outs_all"
+      ]
+    }
+  },
+  "role_order": [
+    "ceo",
+    "controller",
+    "sm",
+    "ops",
+    "dq"
+  ],
+  "tie_out_ids": [
+    "billed_total",
+    "collected_total",
+    "open_balance",
+    "payroll_hours",
+    "payments_match"
+  ],
+  "fault_ids": [
+    "revenue_leak",
+    "losing_contract",
+    "aging_receivables",
+    "hours_mismatch",
+    "data_entry_gap"
+  ],
+  "checks": [
+    {
+      "id": "revenue_leak",
+      "kind": "fault",
+      "check_name": "completed_wo_without_invoice",
+      "title": "Revenue leak",
+      "unit": "currency",
+      "roles": {
+        "ceo": {
+          "label": "Unbilled work",
+          "caption": "Jobs never invoiced"
+        },
+        "sm": {
+          "label": "Done but not billed",
+          "caption": "Completed, no invoice"
+        },
+        "dq": {
+          "label": "Revenue leak",
+          "caption": "Fault 1 · missed at billing"
+        },
+        "controller": {
+          "label": "Unbilled work",
+          "caption": "Completed, no invoice"
+        },
+        "ops": {
+          "label": "Done but not billed",
+          "caption": "Closed jobs awaiting an invoice"
+        }
+      },
+      "before": {
+        "status": "failed",
+        "count": 14,
+        "value": 13844.06,
+        "summary": "14 completed jobs have no invoice, worth $13,844.06 before tax. First: WO00017, WO00182, WO00207, WO00226, WO00267",
+        "caption": "Jobs never invoiced"
+      },
+      "after": {
+        "status": "passed",
+        "count": 0,
+        "value": 0.0,
+        "summary": "0 completed jobs have no invoice, worth $0.00 before tax",
+        "caption": "All completed jobs invoiced"
+      },
+      "delta": {
+        "summary": "$13,844 now invoiced",
+        "reason": "Every completed job now has an invoice."
+      },
+      "evidence": {
+        "samples": [
+          "WO00017",
+          "WO00182",
+          "WO00207",
+          "WO00226",
+          "WO00267"
+        ],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": "Closing a job on the tablet does not tell billing.",
+        "fix_illustrative": "Closing a job creates a draft invoice.",
+        "sop_status": "written",
+        "sop_title": "Invoice every completed job",
+        "sop_path": "sops/#sop-revenue-leak"
+      },
+      "problem_no": 1
+    },
+    {
+      "id": "losing_contract",
+      "kind": "fault",
+      "check_name": "contracts_cost_over_revenue",
+      "title": "Losing contract",
+      "unit": "count",
+      "roles": {
+        "ceo": {
+          "label": "Contracts losing money",
+          "caption": "Cost above what it earns"
+        },
+        "sm": {
+          "label": "Contracts over the plan",
+          "caption": "Cost above what it earns"
+        },
+        "dq": {
+          "label": "Losing contract",
+          "caption": "Fault 2 · cost never compared"
+        },
+        "ops": {
+          "label": "Contracts over the plan",
+          "caption": "Visits cost more than planned"
+        }
+      },
+      "before": {
+        "status": "failed",
+        "count": 1,
+        "value": 1.0,
+        "summary": "SC047 (Commercial Plus, priced at $3,600.00 a year): cost $5,769.58, revenue $3,600.00, loss $2,169.58",
+        "caption": "Cost above what it earns"
+      },
+      "after": {
+        "status": "passed",
+        "count": 0,
+        "value": 0.0,
+        "summary": "all 55 contracts earn more than they cost",
+        "caption": "Every contract covers its cost"
+      },
+      "delta": {
+        "summary": "1 contract repriced",
+        "reason": "The contract is repriced to cover its cost."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": "Priced for four visits; the building needed monthly ones.",
+        "fix_illustrative": "Quarterly margin report, and reprice at renewal.",
+        "sop_status": "written",
+        "sop_title": "Review contract margins every quarter",
+        "sop_path": "sops/#sop-losing-contract"
+      },
+      "problem_no": 2
+    },
+    {
+      "id": "aging_receivables",
+      "kind": "fault",
+      "check_name": "invoices_open_over_60_days",
+      "title": "Aging receivables",
+      "unit": "currency",
+      "roles": {
+        "ceo": {
+          "label": "Owed over 60 days",
+          "caption": "Invoices open past 60 days"
+        },
+        "dq": {
+          "label": "Aging receivables",
+          "caption": "Fault 3 · balance hidden"
+        },
+        "controller": {
+          "label": "Owed over 60 days",
+          "caption": "Invoices open past 60 days"
+        }
+      },
+      "before": {
+        "status": "failed",
+        "count": 23,
+        "value": 25151.22,
+        "summary": "23 invoices are open after 60 days (8 with a part payment), $25,151.22 still owed. A list of unpaid invoices only shows $21,705.83, so it misses $3,445.39",
+        "caption": "Invoices open past 60 days"
+      },
+      "after": {
+        "status": "passed",
+        "count": 0,
+        "value": 0.0,
+        "summary": "no invoice is open after 60 days",
+        "caption": "No invoice open past 60 days"
+      },
+      "delta": {
+        "summary": "$25,151 cleared",
+        "reason": "Overdue invoices are paid."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": "Part payments hid the open balance in the overdue report.",
+        "fix_illustrative": "Report billed minus collected; remind at 30, 45 and 60 days.",
+        "sop_status": "written",
+        "sop_title": "Follow up every open balance",
+        "sop_path": "sops/#sop-aging-receivables"
+      },
+      "problem_no": 3
+    },
+    {
+      "id": "hours_mismatch",
+      "kind": "fault",
+      "check_name": "payroll_hours_vs_labour_hours",
+      "title": "Hours mismatch",
+      "unit": "percent",
+      "roles": {
+        "sm": {
+          "label": "Hours above work orders",
+          "caption": "Paid against work-order hours"
+        },
+        "dq": {
+          "label": "Hours mismatch",
+          "caption": "Fault 4 · paper tickets"
+        },
+        "ops": {
+          "label": "Hours above work orders",
+          "caption": "Paid against work-order hours"
+        }
+      },
+      "before": {
+        "status": "failed",
+        "count": 1,
+        "value": 18.0,
+        "summary": "T07 Beth Kowalski: paid 1,095.5 hours, work orders show 928.2 (18.0 percent more)",
+        "caption": "Paid against work-order hours"
+      },
+      "after": {
+        "status": "passed",
+        "count": 0,
+        "value": 0.0,
+        "summary": "every technician is within 10 percent (highest 5.0 percent, which is travel time)",
+        "caption": "Paid hours match work orders"
+      },
+      "delta": {
+        "summary": "18.0 points reconciled",
+        "reason": "Paid hours match work-order hours."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": "Paper-ticket hours reached payroll but no work order.",
+        "fix_illustrative": "Enter time on the work order; a supervisor reviews gaps.",
+        "sop_status": "written",
+        "sop_title": "Enter time on the work order",
+        "sop_path": "sops/#sop-hours-mismatch"
+      },
+      "problem_no": 4
+    },
+    {
+      "id": "data_entry_gap",
+      "kind": "fault",
+      "check_name": "completed_wo_missing_technician_or_item",
+      "title": "Data entry gap",
+      "unit": "count",
+      "roles": {
+        "sm": {
+          "label": "Jobs closed incomplete",
+          "caption": "No technician or no item"
+        },
+        "dq": {
+          "label": "Data entry gap",
+          "caption": "Fault 5 · fields left blank"
+        },
+        "ops": {
+          "label": "Jobs closed incomplete",
+          "caption": "No technician or no item"
+        }
+      },
+      "before": {
+        "status": "failed",
+        "count": 11,
+        "value": 11.0,
+        "summary": "11 completed jobs are incomplete: 6 with no technician, 5 with no service item. First: WO00194, WO01026, WO01269, WO01554, WO01608",
+        "caption": "No technician or no item"
+      },
+      "after": {
+        "status": "passed",
+        "count": 0,
+        "value": 0.0,
+        "summary": "0 completed jobs are incomplete: 0 with no technician, 0 with no service item",
+        "caption": "Every closed job is complete"
+      },
+      "delta": {
+        "summary": "11 records completed",
+        "reason": "Technician and service item are filled in."
+      },
+      "evidence": {
+        "samples": [
+          "WO00194",
+          "WO01026",
+          "WO01269",
+          "WO01554",
+          "WO01608"
+        ],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": "The close-out screen allowed two blank fields.",
+        "fix_illustrative": "The two fields become required to close a job.",
+        "sop_status": "written",
+        "sop_title": "Close a job with every field filled in",
+        "sop_path": "sops/#sop-data-entry-gap"
+      },
+      "problem_no": 5
+    },
+    {
+      "id": "billed_total",
+      "kind": "tie_out",
+      "check_name": "billed_ties_out",
+      "title": "Billed total",
+      "unit": "currency",
+      "roles": {
+        "ceo": {
+          "label": "Billed this year",
+          "caption": "Ties to the database"
+        },
+        "controller": {
+          "label": "Billed this year",
+          "caption": "Ties to the database"
+        },
+        "ops": {
+          "label": "Work billed this year",
+          "caption": "Ties to the database"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 0,
+        "value": 3111294.56,
+        "summary": "Billed: report $3,111,294.56, database $3,111,294.56. A direct join of invoices to payments would report $3,105,060.59, off by $6,233.97",
+        "caption": "Ties to the database"
+      },
+      "after": {
+        "status": "tied",
+        "count": 0,
+        "value": 3133718.34,
+        "summary": "Billed: report $3,133,718.34, database $3,133,718.34. A direct join of invoices to payments would report $3,151,376.57, off by $17,658.23",
+        "caption": "Ties to the database"
+      },
+      "delta": {
+        "summary": "$22,424 more billed",
+        "reason": "Missing invoices are recorded, so billed goes up."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    },
+    {
+      "id": "collected_total",
+      "kind": "tie_out",
+      "check_name": "collected_ties_out",
+      "title": "Collected total",
+      "unit": "currency",
+      "roles": {
+        "ceo": {
+          "label": "Collected this year",
+          "caption": "Ties to the database"
+        },
+        "controller": {
+          "label": "Collected this year",
+          "caption": "Ties to the database"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 0,
+        "value": 2882533.09,
+        "summary": "Collected: report $2,882,533.09, database $2,882,533.09",
+        "caption": "Ties to the database"
+      },
+      "after": {
+        "status": "tied",
+        "count": 0,
+        "value": 2929543.09,
+        "summary": "Collected: report $2,929,543.09, database $2,929,543.09",
+        "caption": "Ties to the database"
+      },
+      "delta": {
+        "summary": "$47,010 more collected",
+        "reason": "Overdue payments are recorded, so collected goes up."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    },
+    {
+      "id": "open_balance",
+      "kind": "tie_out",
+      "check_name": "open_balance_ties_out",
+      "title": "Open balance",
+      "unit": "currency",
+      "roles": {
+        "ceo": {
+          "label": "Open balance",
+          "caption": "Ties to the database"
+        },
+        "controller": {
+          "label": "Open balance",
+          "caption": "Ties to the database"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 0,
+        "value": 228761.47,
+        "summary": "Open balance: report $228,761.47, database $228,761.47",
+        "caption": "Ties to the database"
+      },
+      "after": {
+        "status": "tied",
+        "count": 0,
+        "value": 204175.25,
+        "summary": "Open balance: report $204,175.25, database $204,175.25",
+        "caption": "Ties to the database"
+      },
+      "delta": {
+        "summary": "$24,586 less owed",
+        "reason": "Overdue invoices were cleared, so less is owed. The totals still tie to the database."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    },
+    {
+      "id": "payroll_hours",
+      "kind": "tie_out",
+      "check_name": "payroll_hours_tie_to_time_records",
+      "title": "Payroll hours",
+      "unit": "hours",
+      "roles": {
+        "sm": {
+          "label": "Payroll hours",
+          "caption": "Ties to the time records"
+        },
+        "ops": {
+          "label": "Payroll hours",
+          "caption": "Ties to the time records"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 0,
+        "value": 11334.67,
+        "summary": "Payroll hours against time records: report 11,334.67 hours, database 11,334.67 hours",
+        "caption": "Ties to the time records"
+      },
+      "after": {
+        "status": "tied",
+        "count": 0,
+        "value": 11206.27,
+        "summary": "Payroll hours against time records: report 11,206.27 hours, database 11,206.27 hours",
+        "caption": "Ties to the time records"
+      },
+      "delta": {
+        "summary": "128 hours less paid",
+        "reason": "Paid hours without a work order are gone."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    },
+    {
+      "id": "payments_match",
+      "kind": "tie_out",
+      "check_name": "payments_match_invoices",
+      "title": "Payments match invoices",
+      "unit": "differences",
+      "roles": {
+        "sm": {
+          "label": "Payments match invoices",
+          "caption": "Every payment has an invoice"
+        },
+        "controller": {
+          "label": "Payments match invoices",
+          "caption": "Every payment has an invoice"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 0,
+        "value": 0.0,
+        "summary": "0 invoices are paid more than their total, 0 payments belong to no invoice",
+        "caption": "Every payment has an invoice"
+      },
+      "after": {
+        "status": "tied",
+        "count": 0,
+        "value": 0.0,
+        "summary": "0 invoices are paid more than their total, 0 payments belong to no invoice",
+        "caption": "Every payment has an invoice"
+      },
+      "delta": {
+        "summary": "Unchanged",
+        "reason": "Nothing paid is out of line with an invoice."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    },
+    {
+      "id": "tie_outs_all",
+      "kind": "tie_out_group",
+      "check_name": "all five tie-out checks",
+      "title": "Totals tie out",
+      "unit": "checks",
+      "roles": {
+        "dq": {
+          "label": "Totals that tie out",
+          "caption": "All five agree"
+        }
+      },
+      "before": {
+        "status": "tied",
+        "count": 5,
+        "value": 5,
+        "caption": "All five agree",
+        "summary": "Billed, collected, open balance, payroll hours and payments all agree with the database."
+      },
+      "after": {
+        "status": "tied",
+        "count": 5,
+        "value": 5,
+        "caption": "All five agree",
+        "summary": "Billed, collected, open balance, payroll hours and payments all agree with the database."
+      },
+      "delta": {
+        "summary": "Unchanged",
+        "reason": "The totals agree in both datasets."
+      },
+      "evidence": {
+        "samples": [],
+        "cli_db_before": "data/problem/applecroft_problem.sqlite",
+        "cli_db_after": "data/fixed/applecroft_fixed.sqlite"
+      },
+      "enablement": {
+        "cause_illustrative": null,
+        "fix_illustrative": "Keep the monthly tie-out in the close routine.",
+        "sop_status": "not_needed"
+      }
+    }
+  ]
+}

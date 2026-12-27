@@ -1,0 +1,249 @@
+// Page tests: the real page reads view_model.json and shows exactly what is in it.
+// Run from the project folder after `npm ci` (it installs Playwright):
+//   node --test tests/page.test.mjs
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const site = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "site");
+const MODEL = JSON.parse(fs.readFileSync(path.join(site, "view_model.json"), "utf8"));
+const TYPES = { ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2" };
+
+let server, base, browser;
+let override = null; // a changed copy of the model for the deliberate-break tests
+
+before(async () => {
+  server = http.createServer((req, res) => {
+    const url = req.url.split("?")[0];
+    if (url === "/view_model.json" && override) { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify(override)); }
+    let file = path.join(site, url === "/" ? "index.html" : url);
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+    if (!file.startsWith(site) || !fs.existsSync(file)) { res.statusCode = 404; return res.end("not found"); }
+    res.setHeader("content-type", TYPES[path.extname(file)] || "text/plain");
+    res.end(fs.readFileSync(file));
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  base = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser.close(); server.close(); });
+
+async function open(hash = "", w = 1280) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(base + hash);
+  await page.waitForSelector("#app:not([hidden]), #err:not([hidden])");
+  return { page, ctx, errors };
+}
+const byId = (id) => MODEL.checks.find((c) => c.id === id);
+
+test("five role tabs, in order, and the arrow keys move through all of them", async () => {
+  const { page, ctx } = await open("#ceo");
+  const names = await page.locator("nav[role=tablist] button").allInnerTexts();
+  assert.deepEqual(names, ["CEO", "Controller", "Service Manager", "Operations and Dispatch Lead", "Data Quality and Enablement Lead"]);
+  await page.locator("#t-ceo").focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+  assert.equal(await page.locator("[role=tab][aria-selected=true]").innerText(), "CEO");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.locator("[role=tab][aria-selected=true]").innerText(), "Data Quality and Enablement Lead");
+  await ctx.close();
+});
+
+test("the strip counts come from the model, in both datasets", async () => {
+  const { page, ctx, errors } = await open("#ceo");
+  const s = MODEL.summary;
+  assert.match(await page.locator("#strip").innerText(), new RegExp(`${s.before.failed} of ${s.before.checks} checks failed`));
+  await page.goto(base + "#ceo&after"); await page.reload();
+  assert.match(await page.locator("#strip").innerText(), new RegExp(`all ${s.after.checks} checks passed`));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+for (const role of ["ceo", "controller", "sm", "ops", "dq"]) {
+  test(`${role}: six cards, and every card selects its own proof`, async () => {
+    const { page, ctx, errors } = await open("#" + role);
+    const ids = MODEL.views[role].cards;
+    assert.equal(await page.locator(".kpi").count(), 6);
+    for (let i = 0; i < ids.length; i++) {
+      await page.locator(".kpi").nth(i).click();
+      const head = await page.locator("#proof h3").innerText();
+      assert.ok(head.includes(byId(ids[i]).title), `${ids[i]}: ${head}`);
+      assert.equal(await page.locator("code.chk").innerText(), byId(ids[i]).check_name);
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test("a fault card is red when it fails and green when it passes", async () => {
+  const { page, ctx } = await open("#ceo");
+  assert.ok(await page.locator(".kpi.bad").count() >= 3);
+  await page.goto(base + "#ceo&after"); await page.reload();
+  assert.equal(await page.locator(".kpi.bad").count(), 0);
+  assert.ok(await page.locator(".kpi.good").count() >= 3);
+  await ctx.close();
+});
+
+test("tie-out cards are green and their pill is green when the totals agree", async () => {
+  const { page, ctx } = await open("#ceo");
+  for (const name of ["Billed this year", "Collected this year", "Open balance"]) {
+    const card = page.locator(".kpi", { hasText: name });
+    assert.match(await card.getAttribute("class"), /good/);
+    assert.match(await card.locator(".pl").getAttribute("class"), /good/);
+  }
+  await ctx.close();
+});
+
+test("the card, the Proof panel and the tie-out table never move when you switch", async () => {
+  const boxes = [];
+  for (const h of ["#ceo", "#ceo&after", "#controller", "#sm&after", "#ops", "#dq&after"]) {
+    const { page, ctx } = await open(h, 1280);
+    boxes.push(await page.evaluate(() => ["#strip", ".grid", "#proof"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [s, Math.round(r.top), Math.round(r.height)].join(); }).join("|")));
+    await ctx.close();
+  }
+  assert.equal(new Set(boxes).size, 1, boxes.join("\n"));
+});
+
+test("Copy puts the command for the dataset on the clipboard", async () => {
+  const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"], viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + "#ceo");
+  await page.click("#copy");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python check.py " + byId("revenue_leak").evidence.cli_db_before);
+  await ctx.close();
+});
+
+test("About opens, traps focus, closes on Escape and returns focus", async () => {
+  const { page, ctx } = await open("#ceo");
+  await page.click("#aboutBtn");
+  assert.ok(await page.locator("#drawer").isVisible());
+  await page.keyboard.press("Escape");
+  assert.ok(!(await page.locator("#drawer").isVisible()));
+  assert.equal(await page.evaluate(() => document.activeElement.id), "aboutBtn");
+  await ctx.close();
+});
+
+test("no sideways scrolling at phone, laptop and desktop widths", async () => {
+  for (const w of [390, 1024, 1440]) {
+    for (const h of ["#ceo", "#controller&after", "#sm&after", "#ops", "#dq"]) {
+      const { page, ctx } = await open(h, w);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${w} ${h}`);
+      await ctx.close();
+    }
+  }
+});
+
+test("no card text is clipped, for any role, either dataset, at laptop and desktop widths", async () => {
+  for (const w of [1024, 1280, 1440]) {
+    for (const role of ["ceo", "controller", "sm", "ops", "dq"]) {
+      for (const after of ["", "&after"]) {
+        const { page, ctx } = await open("#" + role + after, w);
+        const clipped = await page.evaluate(() => [...document.querySelectorAll(".kpi, .kpi .num, .kpi .pl, .kpi .label")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 30)));
+        assert.deepEqual(clipped, [], `${w} ${role}${after}`);
+        await ctx.close();
+      }
+    }
+  }
+});
+
+test("if the results file is missing the page says so instead of staying blank", async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.route("**/view_model.json", (r) => r.fulfill({ status: 404, body: "no" }));
+  await page.goto(base);
+  await page.waitForSelector("#err:not([hidden])");
+  assert.match(await page.locator("#err").innerText(), /could not be loaded/);
+  assert.ok(await page.locator("#app").isHidden());
+  await ctx.close();
+});
+
+test("a fault links to its runbook, which opens selected; a tie-out says no SOP is needed", async () => {
+  const { page, ctx } = await open("#ceo");
+  const link = page.locator(".sop a");
+  assert.equal(await link.innerText(), byId("revenue_leak").enablement.sop_title);
+  await link.click();
+  await page.waitForURL("**/sops/#sop-revenue-leak");
+  assert.equal(await page.locator("article.sop:not([hidden]) h1").innerText(), byId("revenue_leak").enablement.sop_title);
+  assert.equal(await page.locator("article.sop:not([hidden])").count(), 1);
+  assert.equal(await page.locator(".side a[aria-current=true]").getAttribute("href"), "#sop-revenue-leak");
+  assert.match(await page.locator("article.sop:not([hidden])").innerText(), /completed_wo_without_invoice/);
+  await page.goto(base + "#ceo"); await page.locator(".kpi", { hasText: "Billed this year" }).click();
+  assert.match(await page.locator(".sop").innerText(), /No SOP needed/);
+  await ctx.close();
+});
+
+const SLUGS = ["revenue-leak", "losing-contract", "aging-receivables", "hours-mismatch", "data-entry-gap"];
+
+test("the SOP page: deep links select the right runbook, the sidebar switches, and a bad link falls back to the first", async () => {
+  for (const slug of SLUGS) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + "sops/#sop-" + slug);
+    assert.equal(await page.locator("article.sop:not([hidden])").getAttribute("id"), "sop-" + slug);
+    assert.equal(await page.locator(".side a[aria-current=true]").getAttribute("href"), "#sop-" + slug);
+    await ctx.close();
+  }
+  const { page, ctx } = await open("");
+  await page.goto(base + "sops/#sop-nonsense");
+  assert.equal(await page.locator("article.sop:not([hidden])").getAttribute("id"), "sop-revenue-leak");
+  await page.locator(".side a", { hasText: "Enter time on the work order" }).click();
+  await page.waitForFunction(() => !document.querySelector("#sop-hours-mismatch").hidden);
+  assert.equal(await page.locator("article.sop:not([hidden])").getAttribute("id"), "sop-hours-mismatch");
+  await ctx.close();
+});
+
+test("the SOP page matches the Workbench shell: crumbs, Dashboard link, theme, About, terminal with Copy, no sideways scroll", async () => {
+  for (const w of [390, 1280, 1440]) {
+    const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"], viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + "sops/#sop-aging-receivables");
+    assert.match(await page.locator(".brand").innerText(), /Applecroft\s*\/\s*SOPs/);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Roboto")), true);
+    assert.equal(await page.locator(".side .dash").getAttribute("href"), "../index.html");
+    const before = await page.evaluate(() => document.documentElement.dataset.theme);
+    await page.click("#theme");
+    assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), before);
+    await page.click("article.sop:not([hidden]) .copy");
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python check.py <database>");
+    await page.click("#aboutBtn");
+    assert.ok(await page.locator("#drawer").isVisible());
+    await page.keyboard.press("Escape");
+    assert.ok(!(await page.locator("#drawer").isVisible()));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `width ${w}`);
+    const text = (await page.locator("main").innerText()).toLowerCase();
+    assert.ok(!text.includes("planted") && !text.includes("real workflow"));
+    await ctx.close();
+  }
+});
+
+// Deliberate breaks: change the model on purpose and check the page follows it.
+test("break: a fault that passes in the raw data shows a green card and one fewer failure", async () => {
+  override = JSON.parse(JSON.stringify(MODEL));
+  const c = override.checks.find((x) => x.id === "revenue_leak");
+  c.before.status = "passed"; c.before.count = 0;
+  override.summary.before.failed -= 1; override.summary.before.passed += 1;
+  const { page, ctx } = await open("#ceo");
+  assert.match(await page.locator("#strip").innerText(), new RegExp(`${MODEL.summary.before.failed - 1} of 10 checks failed`));
+  assert.match(await page.locator(".kpi").first().getAttribute("class"), /good/);
+  override = null;
+  await ctx.close();
+});
+
+test("break: a tie-out that stops agreeing is shown as Unbalanced, never Balanced", async () => {
+  override = JSON.parse(JSON.stringify(MODEL));
+  override.checks.find((x) => x.id === "open_balance").before.status = "untied";
+  const { page, ctx } = await open("#ceo");
+  await page.locator(".kpi", { hasText: "Open balance" }).click();
+  const chip = await page.locator(".proofhead .pl").innerText();
+  assert.match(chip, /Unbalanced/);
+  override = null;
+  await ctx.close();
+});

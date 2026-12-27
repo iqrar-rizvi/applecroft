@@ -1,0 +1,150 @@
+{
+  "company": "Applecroft Heating and Cooling",
+  "erp": "ServiceLedger",
+  "data": "synthetic",
+  "root_causes": "illustrative",
+  "problems": [
+    {
+      "no": 1,
+      "name": "Revenue leak",
+      "check": "completed_wo_without_invoice",
+      "seeded_count": 14,
+      "anomaly": "Completed jobs that were never invoiced.",
+      "illustrative_root_cause": "Dispatch closes the job on the tablet, but nothing tells billing. Invoices are raised by hand from a weekly list.",
+      "enablement_fix": "Closing a job creates a draft invoice automatically. Billing works a daily list of completed jobs with no invoice."
+    },
+    {
+      "no": 2,
+      "name": "Losing contract",
+      "check": "contracts_cost_over_revenue",
+      "seeded_count": 1,
+      "anomaly": "One service contract costs more to serve than it brings in.",
+      "illustrative_root_cause": "The plan was priced for four visits a year, but the building has three rooftop units and needed monthly visits and emergency calls. Nobody compared cost with revenue.",
+      "enablement_fix": "A contract margin report runs every quarter. Visits over the plan are billed, and the contract is repriced at renewal."
+    },
+    {
+      "no": 3,
+      "name": "Aging receivables",
+      "check": "invoices_open_over_60_days",
+      "seeded_count": 23,
+      "anomaly": "Invoices still open after 60 days, some with a part payment.",
+      "illustrative_root_cause": "Part payments were entered against the invoice but nobody followed up on the balance. The overdue report only listed invoices with no payment at all.",
+      "enablement_fix": "The overdue report uses the open balance (billed minus collected), and reminders go out at 30, 45 and 60 days."
+    },
+    {
+      "no": 4,
+      "name": "Hours mismatch",
+      "check": "payroll_hours_vs_labour_hours",
+      "seeded_count": 1,
+      "anomaly": "One technician is paid for about 18 percent more hours than the work orders show.",
+      "illustrative_root_cause": "The technician kept paper tickets for some jobs and gave the hours to payroll, but the jobs were never entered on a work order.",
+      "enablement_fix": "Time is entered on the work order from the tablet. Payroll hours come from that time, and a supervisor reviews any gap each pay period."
+    },
+    {
+      "no": 5,
+      "name": "Data entry gap",
+      "check": "completed_wo_missing_technician_or_item",
+      "seeded_count": 11,
+      "anomaly": "Jobs were closed with no technician or no service item.",
+      "illustrative_root_cause": "The close-out screen lets the job be saved with those two fields blank, and the field is not marked as required.",
+      "enablement_fix": "The two fields become required to close a job, and a short training note shows how to pick the equipment from the customer's list."
+    }
+  ],
+  "seeded": {
+    "aged_receivables": [
+      "INV00180",
+      "INV00366",
+      "INV00386",
+      "INV00397",
+      "INV00586",
+      "INV00746",
+      "INV00843",
+      "INV00913",
+      "INV00948",
+      "INV01173",
+      "INV01205",
+      "INV01288",
+      "INV01327",
+      "INV01343",
+      "INV01515",
+      "INV01549",
+      "INV01576",
+      "INV01621",
+      "INV01892",
+      "INV01934",
+      "INV02080",
+      "INV02118",
+      "INV02163"
+    ],
+    "aged_partial": [
+      "INV00180",
+      "INV00366",
+      "INV00386",
+      "INV00397",
+      "INV00586",
+      "INV00746",
+      "INV00843",
+      "INV00913"
+    ],
+    "revenue_leak": [
+      "WO00017",
+      "WO00182",
+      "WO00207",
+      "WO00226",
+      "WO00267",
+      "WO00408",
+      "WO00518",
+      "WO00822",
+      "WO00885",
+      "WO01447",
+      "WO01567",
+      "WO01750",
+      "WO01899",
+      "WO01907"
+    ],
+    "data_entry_gap": [
+      "WO00194",
+      "WO01026",
+      "WO01269",
+      "WO01554",
+      "WO01608",
+      "WO01658",
+      "WO01827",
+      "WO01838",
+      "WO01970",
+      "WO02261",
+      "WO02402"
+    ],
+    "no_technician": [
+      "WO01554",
+      "WO01608",
+      "WO01658",
+      "WO01838",
+      "WO02261",
+      "WO02402"
+    ],
+    "no_service_item": [
+      "WO00194",
+      "WO01026",
+      "WO01269",
+      "WO01827",
+      "WO01970"
+    ],
+    "losing_contract": [
+      "SC047"
+    ],
+    "hours_mismatch": [
+      "T07"
+    ]
+  },
+  "seeded_counts": {
+    "revenue_leak": 14,
+    "losing_contract": 1,
+    "aged_receivables": 23,
+    "aged_partial": 8,
+    "hours_mismatch": 1,
+    "data_entry_gap": 11,
+    "no_technician": 6,
+    "no_service_item": 5
+  }
+}
