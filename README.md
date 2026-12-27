@@ -4,7 +4,7 @@ A made-up heating and cooling company with a year of made-up data, five seeded p
 
 Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
-**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Workbench →](https://iqrar-rizvi.github.io/workbench/)**
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
 The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
 
@@ -129,7 +129,7 @@ output/                checks_problem.json, checks_fixed.json
 
 ## SOP notes
 
-Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`, in the Workbench shell (same top bar, theme switch and About drawer as the dashboard, a left list with a Dashboard link, and the command in a terminal window with a Copy button). Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`. Both pages open inside the portfolio's page shell (`shell.py`: the same header with the name and icons, the same left list with QA Automation marked, and a row of buttons for Dashboard, SOPs, the code and About), so a visitor who clicks the portfolio card stays in the same site. The shell and the theme choice (the same `theme` key the portfolio uses) are written to `site/shell.css` and `site/shell.js`, and the dashboard's copy of the markup sits between its shell markers, so `python build_site.py` keeps the two pages identical. The command is shown in a terminal window with a Copy button. Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
 
 ## Excel and PDF
 

@@ -121,18 +121,37 @@ test("Copy puts the command for the dataset on the clipboard", async () => {
   await ctx.close();
 });
 
-test("a GitHub icon sits beside the theme button on the dashboard and the SOP page, and the footer has no link", async () => {
-  for (const url of ["#ceo", "sops/"]) {
-    const { page, ctx } = await open(url === "sops/" ? "" : url);
-    if (url === "sops/") await page.goto(base + "sops/");
+test("the dashboard and the SOP page open inside the portfolio's header and left list, the same markup on both", async () => {
+  const seen = [];
+  for (const url of ["", "sops/"]) {
+    const { page, ctx } = await open("");
+    await page.goto(base + url);
+    assert.equal(await page.locator("header.site a.brand").getAttribute("href"), "https://iqrar-rizvi.github.io/");
+    assert.equal(await page.locator("header.site a.brand").innerText(), "Iqrar Rizvi");
+    const icons = await page.locator(".hicons a").evaluateAll((els) => els.map((e) => e.getAttribute("title")));
+    assert.deepEqual(icons, ["LinkedIn", "Instagram", "X", "GitHub"]);
+    const items = await page.locator(".rail a.item").evaluateAll((els) => els.map((e) => [e.textContent, e.getAttribute("href"), e.getAttribute("aria-current")]));
+    assert.deepEqual(items.map((i) => i[0]), ["About Me", "Operations", "Enablement", "QA Automation", "Training", "Projects", "Art"]);
+    assert.ok(items.every((i) => i[1].startsWith("https://iqrar-rizvi.github.io/#")), "every item goes to the portfolio");
+    assert.deepEqual(items.filter((i) => i[2]).map((i) => i[0]), ["QA Automation"], "the card lives under QA Automation");
     const gh = page.locator("a#gh");
     assert.equal(await gh.getAttribute("href"), "https://github.com/iqrar-rizvi/applecroft");
-    assert.match(await gh.getAttribute("aria-label"), /GitHub/);
-    const a = await gh.boundingBox(), t = await page.locator("#theme").boundingBox();
-    assert.ok(a.x < t.x && Math.abs(a.y - t.y) < 2, "icon is left of the theme button on the same row");
     assert.equal(await page.locator("footer a").count(), 0);
+    seen.push(await page.evaluate(() => document.querySelector("header.site").outerHTML + document.querySelector(".rail").outerHTML));
     await ctx.close();
   }
+  assert.equal(seen[0], seen[1], "the header and the left list are identical on both pages");
+});
+
+test("the theme button uses the portfolio's key, so one choice covers both sites", async () => {
+  const { page, ctx } = await open("#ceo&dark");
+  await page.click("#theme");
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
+  assert.equal(await page.evaluate(() => localStorage.getItem("theme")), "light");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ar-theme")), null);
+  await page.goto(base + "sops/");
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light", "the other page follows");
+  await ctx.close();
 });
 
 test("About opens, traps focus, closes on Escape and returns focus", async () => {
@@ -214,14 +233,14 @@ test("the SOP page: deep links select the right runbook, the sidebar switches, a
   await ctx.close();
 });
 
-test("the SOP page matches the Workbench shell: crumbs, Dashboard link, theme, About, terminal with Copy, no sideways scroll", async () => {
+test("the SOP page sits in the portfolio shell: buttons, theme, About, terminal with Copy, no sideways scroll", async () => {
   for (const w of [390, 1280, 1440]) {
     const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"], viewport: { width: w, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(base + "sops/#sop-aging-receivables");
-    assert.match(await page.locator(".brand").innerText(), /Applecroft\s*\/\s*SOPs/);
+    assert.equal(await page.locator(".crumb .pb[aria-current=page]").innerText(), "SOPs");
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Roboto")), true);
-    assert.equal(await page.locator(".side .dash").getAttribute("href"), "../index.html");
+    assert.equal(await page.locator(".crumb .pb", { hasText: "Dashboard" }).getAttribute("href"), "../index.html");
     const before = await page.evaluate(() => document.documentElement.dataset.theme);
     await page.click("#theme");
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), before);
