@@ -302,7 +302,7 @@ function renderStrip(){
   var sum=M.summary[st.after?'after':'before'],bad=sum.failed>0,el=$('#strip');
   el.className='strip '+(bad?'bad':'good');
   el.innerHTML='<span class="period">'+M.period+'</span>'+
-   '<span class="stat"><span class="ic" aria-hidden="true">'+(bad?'✕':'✓')+'</span><span><b>'+(bad?sum.failed+' of '+sum.checks+' checks failed':'Healthy: all '+sum.checks+' checks passed')+'</b>'+(bad?', '+sum.passed+' passed':'')+'</span></span>'+
+   '<span class="stat"><span class="ic" aria-hidden="true">'+(bad?'✕':'✓')+'</span><span><b>'+(bad?sum.failed+' of '+sum.checks+' checks failed':'All '+sum.checks+' checks passed')+'</b>'+(bad?', '+sum.passed+' passed':'')+'</span></span>'+
    '<span><b>'+(st.after?AFTER:RAW)+'</b>: '+(st.after?'fixed <small class="par">(invoices issued, overdue cleared, hours reconciled)</small>':'the five seeded faults are in the records')+'</span>';
 }
 function renderView(){

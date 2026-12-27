@@ -63,6 +63,9 @@ test("the status strip never clips its text, in either dataset, and the brackete
       const { page, ctx } = await open(hash, w);
       const m = await page.locator("#strip").evaluate((el) => ({ over: el.scrollWidth - el.clientWidth, h: Math.round(el.getBoundingClientRect().height), par: el.querySelector(".par") && getComputedStyle(el.querySelector(".par")).fontSize, main: getComputedStyle(el).fontSize }));
       assert.ok(m.over <= 0, `${w} ${hash}: text runs ${m.over}px past the strip`);
+      // leave room for a different font renderer (CI runs on Linux): the text must fit with 40px to spare
+      const slack = await page.locator("#strip").evaluate((el) => { const last = el.lastElementChild.getBoundingClientRect(); const box = el.getBoundingClientRect(); return Math.round(box.right - 14 - last.right) + (last.top - box.top > 30 ? -999 : 0); });
+      assert.ok(slack >= 40, `${w} ${hash}: only ${slack}px to spare, so a wider font would wrap it`);
       assert.ok(m.h <= 60, `${w} ${hash}: strip is ${m.h}px tall`);
       if (hash.endsWith("after")) assert.ok(parseFloat(m.par) < parseFloat(m.main), "brackets are smaller than the strip text");
       await ctx.close();
@@ -75,7 +78,7 @@ test("the strip counts come from the model, in both datasets", async () => {
   const s = MODEL.summary;
   assert.match(await page.locator("#strip").innerText(), new RegExp(`${s.before.failed} of ${s.before.checks} checks failed`));
   await page.goto(base + "#ceo&after"); await page.reload();
-  assert.match(await page.locator("#strip").innerText(), new RegExp(`all ${s.after.checks} checks passed`));
+  assert.match(await page.locator("#strip").innerText(), new RegExp(`all ${s.after.checks} checks passed`, "i"));
   assert.deepEqual(errors, []);
   await ctx.close();
 });
