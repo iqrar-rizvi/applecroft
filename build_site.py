@@ -62,8 +62,8 @@ a{color:inherit}
 @media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
 /* runbook */
 .sop[hidden]{display:none}
-.sophead h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:700}
-@media(max-width:480px){.sophead h1{font-size:24px}}
+.sophead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+@media(max-width:560px){.sophead h1{font-size:30px}}
 .sophead p.sum{margin:0;color:var(--text-2);font-size:16px}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
 .pl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--text-3);white-space:nowrap}

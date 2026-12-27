@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "site");
 const MODEL = JSON.parse(fs.readFileSync(path.join(site, "view_model.json"), "utf8"));
-const TYPES = { ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css", ".js": "text/javascript" };
 
 let server, base, browser;
 let override = null; // a changed copy of the model for the deliberate-break tests
@@ -141,8 +141,9 @@ test("the dashboard and the SOP page open inside the portfolio's header and left
     await page.goto(base + url);
     assert.equal(await page.locator("header.site a.brand").getAttribute("href"), "https://iqrar-rizvi.github.io/");
     assert.equal(await page.locator("header.site a.brand").innerText(), "Iqrar Rizvi");
-    const icons = await page.locator(".hicons a").evaluateAll((els) => els.map((e) => e.getAttribute("title")));
-    assert.deepEqual(icons, ["LinkedIn", "Instagram", "X", "GitHub"]);
+    const icons = await page.locator(".hicons a, .hicons button#showmail").evaluateAll((els) => els.map((e) => e.getAttribute("title")));
+    assert.deepEqual(icons.slice(1), ["LinkedIn", "Instagram", "X", "GitHub"]);
+    assert.equal(await page.locator("#showmail").getAttribute("title"), "Email");
     const items = await page.locator(".rail a.item").evaluateAll((els) => els.map((e) => [e.textContent, e.getAttribute("href"), e.getAttribute("aria-current")]));
     assert.deepEqual(items.map((i) => i[0]), ["About Me", "Operations", "Enablement", "QA Automation", "Training", "Projects", "Art"]);
     assert.ok(items.every((i) => i[1].startsWith("https://iqrar-rizvi.github.io/#")), "every item goes to the portfolio");
@@ -154,6 +155,25 @@ test("the dashboard and the SOP page open inside the portfolio's header and left
     await ctx.close();
   }
   assert.equal(seen[0], seen[1], "the header and the left list are identical on both pages");
+});
+
+test("the page measures like the portfolio: 1160 wide, the list 35px apart, the first button at the same height, 38px buttons", async () => {
+  for (const url of ["", "sops/"]) {
+    const { page, ctx } = await open("", 1600);
+    await page.goto(base + url);
+    const m = await page.evaluate(() => {
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      const tops = [...document.querySelectorAll(".rail a.item")].map((e) => Math.round(e.getBoundingClientRect().top));
+      return { layout: Math.round(r(".layout").width), hr: Math.round(r(".hr").width), brand: Math.round(r(".brand").left), rail: Math.round(r(".rail").left), content: Math.round(r(".content").left), crumb: Math.round(r(".crumb").top), btn: Math.round(r(".pb").height), pitch: tops.slice(1).map((t, i) => t - tops[i]) };
+    });
+    assert.equal(m.layout, 1160); assert.equal(m.hr, 1160);
+    assert.equal(m.brand, m.rail, "the name and the list start at the same left edge, as on the portfolio");
+    assert.equal(m.content - m.rail, 230, "the list is 190 wide with a 40 gap");
+    assert.equal(m.crumb, 114, "the first row of buttons starts 114px from the top, like the portfolio's");
+    assert.equal(m.btn, 38);
+    assert.ok(m.pitch.every((p) => p >= 35 && p <= 36), m.pitch.join());
+    await ctx.close();
+  }
 });
 
 test("the theme button uses the portfolio's key, so one choice covers both sites", async () => {
@@ -192,7 +212,7 @@ test("no card text is clipped, for any role, either dataset, at laptop and deskt
     for (const role of ["ceo", "controller", "sm", "ops", "dq"]) {
       for (const after of ["", "&after"]) {
         const { page, ctx } = await open("#" + role + after, w);
-        const clipped = await page.evaluate(() => [...document.querySelectorAll(".kpi, .kpi .num, .kpi .pl, .kpi .label")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 30)));
+        const clipped = await page.evaluate(() => [...document.querySelectorAll(".kpi, .kpi .num, .kpi .pl, .kpi .label")].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 30) + " " + e.scrollWidth + ">" + e.clientWidth));
         assert.deepEqual(clipped, [], `${w} ${role}${after}`);
         await ctx.close();
       }
