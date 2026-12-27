@@ -50,7 +50,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-node --test tests/page.test.mjs     # 20 tests
+node --test tests/page.test.mjs     # 21 tests
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -113,7 +113,7 @@ site/                  index.html, view_model.json, fonts/, sops/index.html (the
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
 tests/test_view_model.py  16 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
-tests/page.test.mjs    20 browser tests: cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
+tests/page.test.mjs    21 browser tests: cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/
 data/problem/          applecroft_problem.sqlite and csv/
 data/fixed/            applecroft_fixed.sqlite and csv/

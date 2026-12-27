@@ -121,6 +121,20 @@ test("Copy puts the command for the dataset on the clipboard", async () => {
   await ctx.close();
 });
 
+test("a GitHub icon sits beside the theme button on the dashboard and the SOP page, and the footer has no link", async () => {
+  for (const url of ["#ceo", "sops/"]) {
+    const { page, ctx } = await open(url === "sops/" ? "" : url);
+    if (url === "sops/") await page.goto(base + "sops/");
+    const gh = page.locator("a#gh");
+    assert.equal(await gh.getAttribute("href"), "https://github.com/iqrar-rizvi/applecroft");
+    assert.match(await gh.getAttribute("aria-label"), /GitHub/);
+    const a = await gh.boundingBox(), t = await page.locator("#theme").boundingBox();
+    assert.ok(a.x < t.x && Math.abs(a.y - t.y) < 2, "icon is left of the theme button on the same row");
+    assert.equal(await page.locator("footer a").count(), 0);
+    await ctx.close();
+  }
+});
+
 test("About opens, traps focus, closes on Escape and returns focus", async () => {
   const { page, ctx } = await open("#ceo");
   await page.click("#aboutBtn");

@@ -172,7 +172,7 @@ PAGE = """<!DOCTYPE html>
 <body>
 <header class="bar"><div class="col">
  <p class="brand"><a class="first" href="https://iqrar-rizvi.github.io/">Iqrar Rizvi</a><span class="sep hide-sm" aria-hidden="true">/</span><a class="hide-sm" href="https://iqrar-rizvi.github.io/workbench/">Workbench</a><span class="sep" aria-hidden="true">/</span><a href="../index.html">Applecroft</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">SOPs</span></p>
- <div class="util"><button class="tool sq" id="theme" aria-label="Switch to light theme"></button>
+ <div class="util"><a class="tool sq" id="gh" href="https://github.com/iqrar-rizvi/applecroft" target="_blank" rel="noopener" aria-label="Code, data and tests on GitHub (opens in a new tab)" title="Code, data and tests on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><button class="tool sq" id="theme" aria-label="Switch to light theme"></button>
  <button class="tool" id="aboutBtn" aria-haspopup="dialog" aria-controls="drawer">{info}<span class="lbl">About</span></button></div>
 </div></header>
 <div class="col">
@@ -187,7 +187,7 @@ PAGE = """<!DOCTYPE html>
 <main>
 <noscript><p>All five runbooks are shown below. Turn on JavaScript to see one at a time.</p></noscript>
 {articles}
-<footer class="note">Sample company with generated records, made for a portfolio. Causes and workflows are illustrative. <a href="https://github.com/iqrar-rizvi/applecroft">Code, data and tests on GitHub</a>.</footer>
+<footer class="note">Sample company with generated records, made for a portfolio. Causes and workflows are illustrative.</footer>
 </main>
 </div>
 </div>
