@@ -57,6 +57,19 @@ test("five role tabs, in order, and the arrow keys move through all of them", as
   await ctx.close();
 });
 
+test("the status strip never clips its text, in either dataset, and the bracketed part is the smaller size", async () => {
+  for (const w of [1240, 1280, 1440]) {
+    for (const hash of ["#ceo&dark", "#ceo&dark&after"]) {
+      const { page, ctx } = await open(hash, w);
+      const m = await page.locator("#strip").evaluate((el) => ({ over: el.scrollWidth - el.clientWidth, h: Math.round(el.getBoundingClientRect().height), par: el.querySelector(".par") && getComputedStyle(el.querySelector(".par")).fontSize, main: getComputedStyle(el).fontSize }));
+      assert.ok(m.over <= 0, `${w} ${hash}: text runs ${m.over}px past the strip`);
+      assert.ok(m.h <= 60, `${w} ${hash}: strip is ${m.h}px tall`);
+      if (hash.endsWith("after")) assert.ok(parseFloat(m.par) < parseFloat(m.main), "brackets are smaller than the strip text");
+      await ctx.close();
+    }
+  }
+});
+
 test("the strip counts come from the model, in both datasets", async () => {
   const { page, ctx, errors } = await open("#ceo");
   const s = MODEL.summary;

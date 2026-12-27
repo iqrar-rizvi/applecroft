@@ -52,7 +52,7 @@ nav button[aria-selected="true"]{color:var(--accent);font-weight:600;text-decora
 .strip.bad .ic{background:var(--fail);color:var(--bg)}.strip.good .ic{background:var(--pass);color:var(--bg)}
 .strip.bad .stat b{color:var(--fail)}.strip.good .stat b{color:var(--pass)}
 .strip b{color:var(--text)}
-@media(min-width:1240px){.strip{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}}
+.strip .par{font-size:13px;color:var(--text-3)}
 /* one small visual per tab, in neutral tones */
 .viz{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:12px 16px 14px;margin:0 0 16px}
 .viz .vh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13.5px;color:var(--text-2);margin-bottom:7px}
@@ -295,7 +295,7 @@ function renderStrip(){
   el.className='strip '+(bad?'bad':'good');
   el.innerHTML='<span class="period">'+M.period+'</span>'+
    '<span class="stat"><span class="ic" aria-hidden="true">'+(bad?'✕':'✓')+'</span><span><b>'+(bad?sum.failed+' of '+sum.checks+' checks failed':'Healthy: all '+sum.checks+' checks passed')+'</b>'+(bad?', '+sum.passed+' passed':'')+'</span></span>'+
-   '<span><b>'+(st.after?AFTER:RAW)+'</b>: '+(st.after?'remediated records (invoices issued, overdue cleared, hours reconciled)':'the five seeded faults are in the records')+'</span>';
+   '<span><b>'+(st.after?AFTER:RAW)+'</b>: '+(st.after?'remediated records <small class="par">(invoices issued, overdue cleared, hours reconciled)</small>':'the five seeded faults are in the records')+'</span>';
 }
 function renderView(){
   var v=M.views[st.role],cards=viewCards();
