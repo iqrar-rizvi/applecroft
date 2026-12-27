@@ -10,6 +10,12 @@ The page has five role views over one set of checks, five SOP notes, and Excel a
 
 Built with Claude (an AI assistant) and reviewed by me. All rights reserved.
 
+## Start here
+
+- **What it is:** A made-up heating and cooling company with five seeded data faults, and the checks that find them.
+- **Open first:** [the live page](https://iqrar-rizvi.github.io/applecroft/)
+- **Run it:** `python serve.py`, then open http://localhost:8000
+
 ## What is in the data
 
 About 12 months (2025-01-01 to 2025-12-31). The data builds the same way every time (fixed random seed).
@@ -41,7 +47,7 @@ You need Python 3.12. Nothing else to install.
 python generate.py                                   # builds data/problem and data/fixed (SQLite and CSV)
 python check.py data/problem/applecroft_problem.sqlite --json output/checks_problem.json
 python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
-python -m unittest discover -s tests                 # 50 tests, about 15 seconds
+python -m unittest discover -s tests                 # 51 tests, about 15 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
