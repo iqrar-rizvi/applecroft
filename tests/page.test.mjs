@@ -261,3 +261,106 @@ test("break: a tie-out that stops agreeing is shown as Unbalanced, never Balance
   override = null;
   await ctx.close();
 });
+
+// ---- SOP polish pass (2026-12-27) ----
+const ACCENT = { dark: "rgb(217, 119, 87)", light: "rgb(169, 77, 43)" };
+
+test("the active SOP link is coral in both themes, and the other links are not", async () => {
+  for (const theme of ["dark", "light"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + `sops/#sop-aging-receivables&${theme}`);
+    const colour = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).color);
+    assert.equal(await colour(".side a[aria-current=true] span"), ACCENT[theme], theme);
+    assert.notEqual(await colour(".side li a:not([aria-current]) span"), ACCENT[theme], theme);
+    await ctx.close();
+  }
+});
+
+test("no sidebar title wraps to a lone short word, and the long titles are balanced", async () => {
+  for (const w of [1280, 1440]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + "sops/");
+    const bad = await page.locator(".side li a span").evaluateAll((els) => els.flatMap((el) => {
+      const r = document.createRange(); const words = []; const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = walker.nextNode())) for (const m of n.nodeValue.matchAll(/\S+/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); words.push([m[0], Math.round(r.getClientRects()[0].top)]); }
+      const last = words[words.length - 1]; const alone = words.filter((x) => x[1] === last[1]);
+      return words.length > 2 && alone.length === 1 && last[0].length <= 3 ? [el.textContent] : [];
+    }));
+    assert.deepEqual(bad, [], `width ${w}`);
+    assert.equal(await page.locator(".side li a span", { hasText: "Close a job with all fields" }).count(), 1);
+    await ctx.close();
+  }
+});
+
+test("the checklist uses plain dots, not form-like boxes, and the footer note is on every runbook", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  for (const slug of SLUGS) {
+    await page.goto(base + "sops/#sop-" + slug);
+    const dot = await page.locator("article.sop:not([hidden]) .checklist li").first().evaluate((e) => { const s = getComputedStyle(e, "::before"); return [s.width, s.height, s.borderTopWidth, s.borderRadius]; });
+    assert.deepEqual(dot, ["6px", "6px", "0px", "50%"], slug);
+    assert.equal(await page.locator("footer.note").isVisible(), true, slug);
+    assert.match(await page.locator("footer.note").innerText(), /Sample company with generated records, made for a portfolio\. Causes and workflows are illustrative\./, slug);
+  }
+  await ctx.close();
+});
+
+test("each runbook shows the expected result under the command, Copy still copies only the command, and the footer says what it is for", async () => {
+  const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"], viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  for (const slug of SLUGS) {
+    await page.goto(base + "sops/#sop-" + slug);
+    const art = page.locator("article.sop:not([hidden])");
+    assert.match(await art.locator("pre.cmd .ex").innerText(), /^# Expected: [a-z0-9_]+ == 0 -> PASSED$/, slug);
+    await art.locator(".copy").click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python check.py <database>", slug);
+    assert.equal(await art.locator(".copy").innerText(), "Copied ✓", slug);
+    await page.waitForFunction((s) => document.querySelector(`#sop-${s} .copy`).textContent === "Copy", slug, { timeout: 3000 });
+    assert.deepEqual(await art.locator(".foot h2").allInnerTexts(), ["Escalation & exceptions", "Related"], slug);
+  }
+  await ctx.close();
+});
+
+test("Related references are links to the other runbooks, and the owner wording names a role", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + "sops/#sop-data-entry-gap");
+  const link = page.locator("article.sop:not([hidden]) .foot a");
+  assert.equal(await link.innerText(), "Fault 1, Revenue leak");
+  assert.equal(await link.getAttribute("href"), "#sop-revenue-leak");
+  await link.click();
+  await page.waitForFunction(() => !document.querySelector("#sop-revenue-leak").hidden);
+  assert.equal(await page.locator(".side a[aria-current=true]").getAttribute("href"), "#sop-revenue-leak");
+  const all = await page.locator("main").evaluate((m) => m.textContent);
+  assert.doesNotMatch(all, /whoever looks after/i);
+  assert.match(all, /System Admin/);
+  // every Fault N reference in a Related block is a link that lands on a real runbook
+  for (const slug of SLUGS) {
+    await page.goto(base + "sops/#sop-" + slug);
+    const refs = await page.locator("article.sop:not([hidden]) .foot div:last-child").evaluate((d) => ({ text: (d.textContent.match(/Fault \d/g) || []).length, links: [...d.querySelectorAll("a")].map((a) => a.getAttribute("href")) }));
+    assert.equal(refs.links.length, refs.text, slug);
+    for (const href of refs.links) assert.equal(await page.locator(`article${href}`).count(), 1, slug + " -> " + href);
+  }
+  await ctx.close();
+});
+
+test("the header chips and the metadata strip: sample wording, a visible arrow, and the same row height when Owner wraps", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const tops = [];
+  for (const slug of SLUGS) {
+    await page.goto(base + "sops/#sop-" + slug);
+    assert.equal(await page.locator("article.sop:not([hidden]) .pl.prov").innerText(), "Sample workflow");
+    const arrow = await page.locator("article.sop:not([hidden]) .pl.delta .arrow").evaluate((e) => getComputedStyle(e).fontWeight);
+    assert.equal(arrow, "700");
+    // every label (dt) and every value (dd) starts at the same height inside the strip
+    tops.push(await page.locator("article.sop:not([hidden]) .meta").evaluate((m) => {
+      const rel = (e) => Math.round(e.getBoundingClientRect().top - m.getBoundingClientRect().top);
+      return { dt: new Set([...m.querySelectorAll("dt")].map(rel)).size, dd: new Set([...m.querySelectorAll("dd")].map(rel)).size, chip: m.querySelector("code.chk").className };
+    }));
+  }
+  for (const t of tops) { assert.equal(t.dt, 1); assert.equal(t.dd, 1); assert.equal(t.chip, "chk"); }
+  await ctx.close();
+});

@@ -129,7 +129,7 @@ output/                checks_problem.json, checks_fixed.json
 
 ## SOP notes
 
-Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and what to do if it fails. `build_site.py` turns them into one runbook page, `site/sops/index.html`, in the Workbench shell (same top bar, theme switch and About drawer as the dashboard, a left list with a Dashboard link, and the command in a terminal window with a Copy button). Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`, in the Workbench shell (same top bar, theme switch and About drawer as the dashboard, a left list with a Dashboard link, and the command in a terminal window with a Copy button). Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
 
 ## Excel and PDF
 

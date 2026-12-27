@@ -377,7 +377,7 @@
         "cause_illustrative": "The close-out screen allowed two blank fields.",
         "fix_illustrative": "The two fields become required to close a job.",
         "sop_status": "written",
-        "sop_title": "Close a job with every field filled in",
+        "sop_title": "Close a job with all fields",
         "sop_path": "sops/#sop-data-entry-gap"
       },
       "problem_no": 5

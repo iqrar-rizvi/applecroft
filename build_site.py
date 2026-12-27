@@ -69,7 +69,8 @@ a{color:inherit}
 .side li a{display:grid;grid-template-columns:18px 1fr;gap:6px;padding:5px 0;line-height:1.3;color:var(--text-2);text-decoration:none}
 .side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
 .side li a:hover{color:var(--text)}
-.side li a[aria-current=true]{color:var(--text);font-weight:700}.side li a[aria-current=true] b{color:var(--text)}
+.side li a span{text-wrap:balance}
+.side li a[aria-current=true]{color:var(--accent);font-weight:700}.side li a[aria-current=true] b{color:var(--accent)}
 @media(max-width:899px){.side ul{display:flex;flex-wrap:wrap;gap:2px 18px}.side li a{grid-template-columns:auto auto}}
 /* runbook */
 .sop[hidden]{display:none}
@@ -81,12 +82,13 @@ a{color:inherit}
 .pl.prov{background:var(--surface-2)}
 .pl.delta b{font-weight:600}.pl.delta .r{color:var(--fail)}.pl.delta .g{color:var(--pass)}
 .pl.delta{background:var(--surface-2)}
+.pl.delta .arrow{color:var(--text);font-weight:700;font-size:15px;line-height:1;padding:0 3px}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0}
+.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
 .meta div:first-child{border-left:0}
 .meta dt{font-size:12px;color:var(--text-3);margin:0}
-.meta dd{margin:0;font-weight:500;font-size:14.5px}
-.meta code{font-size:13px}
+.meta dd{margin:0;font-weight:500;font-size:14.5px;line-height:22px}
+.meta code{font-size:13px;line-height:1.3;display:inline-block;vertical-align:middle}
 @media(max-width:899px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){grid-column:1/-1;border-left:0}.meta div:nth-child(4){grid-column:1/-1;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.meta code{overflow-wrap:anywhere}}
 .sop h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text)}
 .sop section{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:16px}
@@ -97,9 +99,10 @@ a{color:inherit}
 .split section,.foot section{padding:0;border:0;margin:0}
 .checklist{list-style:none;margin:0;padding:0}
 .checklist li{display:flex;gap:10px}
-.checklist li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:1.5px solid var(--line-2);border-radius:4px}
+.checklist li::before{content:"";flex:none;width:6px;height:6px;margin:10px 7px 0 5px;border-radius:50%;background:var(--text-3)}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 8px}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.steps li>span{flex:1;min-width:0}
 .steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
 .sop ul.plain{margin:0;padding-left:20px}.sop ul.plain li::marker{color:var(--text-3)}
 .foot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
@@ -111,9 +114,10 @@ code.chk{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-siz
 .termbar i:nth-child(1){background:#ff5f57}.termbar i:nth-child(2){background:#febc2e}.termbar i:nth-child(3){background:#28c840}
 .termbar span{margin-left:8px;flex:1;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
 pre.cmd{margin:0;padding:12px 14px;font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:14px;line-height:1.6;color:#d4d4d4;white-space:pre-wrap;overflow-wrap:anywhere;background:#1e1e1e}
-pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
+pre.cmd .ex{color:#9da0a6;user-select:none}pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
 .copy{flex:none;border:1px solid #4a4a4a;background:#2d2d2d;color:#d4d4d4;border-radius:6px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
 .copy:hover{background:#3a3a3a}
+.foot a{color:var(--accent);text-underline-offset:3px}
 footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 /* About drawer, same as the dashboard */
 .ov{position:fixed;inset:0;background:var(--overlay);z-index:60}
@@ -149,8 +153,10 @@ function pick(scroll){
 }
 window.addEventListener('hashchange',function(){pick(true)});pick(false);
 // copy buttons
-[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;function done(){c.textContent='Copied \\u2713';setTimeout(function(){c.textContent='Copy'},1500)}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done()}}});
+[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;
+ function say(m){c.textContent=m;setTimeout(function(){c.textContent='Copy'},1500)}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \\u2713':'Copy failed')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \\u2713')},old);else old()}});
 // About drawer
 var last;
 function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
@@ -215,7 +221,7 @@ def inline(text):
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
 
 
-def terminal(code):
+def terminal(code, expected=None):
     """A VS Code style terminal window, with the command coloured and a Copy button."""
     out = []
     for line in code.splitlines():
@@ -224,12 +230,14 @@ def terminal(code):
         esc = re.sub(r"(check\.py)", r'<span class="fn">\1</span>', esc)
         esc = re.sub(r"(&lt;[a-z ]+&gt;)", r'<span class="st">\1</span>', esc)
         out.append('<span class="pr">$ </span>' + esc)
+    if expected:
+        out.append('<span class="ex"># Expected: ' + html.escape(expected) + '</span>')
     cmd = html.escape(code.strip(), quote=True)
     return (f'<div class="term"><div class="termbar"><i></i><i></i><i></i><span>Terminal</span>'
             f'<button class="copy" data-cmd="{cmd}">Copy</button></div><pre class="cmd">' + "\n".join(out) + "</pre></div>")
 
 
-def blocks(lines, list_class):
+def blocks(lines, list_class, expected=None):
     """Paragraphs, lists and code blocks (the small part of Markdown the SOP notes use)."""
     out, i = [], 0
     while i < len(lines):
@@ -238,7 +246,7 @@ def blocks(lines, list_class):
             j = i + 1
             while j < len(lines) and not lines[j].startswith("```"):
                 j += 1
-            out.append(terminal("\n".join(lines[i + 1:j])))
+            out.append(terminal("\n".join(lines[i + 1:j]), expected))
             i = j + 1
         elif re.match(r"(\d+\.|-) ", line):
             numbered = line[0].isdigit()
@@ -274,7 +282,7 @@ def parse(md):
     return title, sections, fault, meta
 
 
-def article(stem, md, found):
+def article(stem, md, found, faults):
     title, sec, fault, meta = parse(md)
     check = re.search(r"`([a-z0-9_]+)`", md).group(1)
     anomaly, _, cause = fault.group(3).partition(". ")
@@ -285,20 +293,30 @@ def article(stem, md, found):
     short = re.split(r"[,;]", meta.group(2))[0].strip()
     cadence = html.escape(short[:1].upper() + short[1:])
 
-    def part(name, css="plain"):
-        return blocks(sec[name], css)
+    def part(name, css="plain", expected=None):
+        return blocks(sec[name], css, expected)
+
+    def related():
+        # "Fault 1, Revenue leak" becomes a link to that runbook on this page.
+        def link(m):
+            no = int(m.group(1))
+            return f'<a href="#sop-{faults[no]}">{m.group(0)}</a>' if no in faults else m.group(0)
+        text = re.sub(r"Fault (\d), [^:<]+", link, part("related"))
+        unknown = [n for n in re.findall(r"Fault (\d)", re.sub(r"<a [^>]*>.*?</a>", "", text)) if int(n) not in faults]
+        assert not unknown, f"{stem}: Related names Fault {unknown[0]}, which has no runbook"
+        return text
 
     return f"""<article class="sop" id="sop-{stem}">
 <div class="sophead"><h1>{html.escape(title)}</h1>
 <p class="sum">{inline(anomaly)}.</p>
-<div class="chips"><span class="pl prov">Illustrative workflow</span>
-<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">{before} found</b> <span aria-hidden="true">\u2192</span> <b class="g">{after} after cleanup</b></span></div></div>
+<div class="chips"><span class="pl prov">Sample workflow</span>
+<span class="pl delta" title="Failing records in the raw data, and after cleanup"><span class="sr">Raw records: </span><b class="r">{before} found</b> <span class="arrow" aria-hidden="true">\u2192</span> <b class="g">{after} after cleanup</b></span></div></div>
 <dl class="meta"><div><dt>Owner</dt><dd>{owner}</dd></div><div><dt>Cadence</dt><dd>{cadence}</dd></div><div><dt>Check code</dt><dd><code class="chk">{check}</code></dd></div><div><dt>Read time</dt><dd>About {minutes} minute{"s" if minutes != 1 else ""}</dd></div></dl>
 <section><div class="split"><div><h2>Problem</h2><p>{inline(cause)}</p></div><div><h2>Purpose</h2>{part("purpose")}</div></div></section>
 <section><h2>Before you start</h2>{part("before you start", "checklist")}</section>
 <section><h2>Steps</h2>{part("steps")}</section>
-<section><h2>How to know it worked</h2>{part("how to know it worked")}</section>
-<div class="foot"><div><h2>If it fails</h2>{part("if it fails")}</div><div><h2>Related</h2>{part("related")}</div></div>
+<section><h2>How to know it worked</h2>{part("how to know it worked", expected=f"{check} == 0 -> PASSED")}</section>
+<div class="foot"><div><h2>Escalation &amp; exceptions</h2>{part("escalation & exceptions")}</div><div><h2>Related</h2>{related()}</div></div>
 </article>"""
 
 
@@ -317,7 +335,8 @@ def build_sops():
         items.append((int(fault.group(1)), md.stem, title, text, counts[check]))
     items.sort()
     nav = "\n".join(f'  <li><a href="#sop-{stem}"><b>{no}</b><span>{html.escape(title)}</span></a></li>' for no, stem, title, _, _ in items)
-    articles = "\n".join(article(stem, text, found) for _, stem, _, text, found in items)
+    faults = {no: stem for no, stem, _, _, _ in items}
+    articles = "\n".join(article(stem, text, found, faults) for _, stem, _, text, found in items)
     page = PAGE.format(css=CSS.replace("__TOKENS__", tokens()), script=SCRIPT, nav=nav, articles=articles, info=INFO)
     (target / "index.html").write_text(page, encoding="utf-8")
     return len(items)

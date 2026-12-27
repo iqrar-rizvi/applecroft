@@ -33,7 +33,7 @@ python check.py <database>
 
 `contracts_cost_over_revenue` should read PASSED. A contract that appears is one whose cost is above what it earns.
 
-## If it fails
+## Escalation & exceptions
 
 - A contract losing money for two quarters in a row is repriced at the next renewal, or the plan is changed.
 - If the customer will not accept a new price, the Service Manager decides whether to keep serving it.

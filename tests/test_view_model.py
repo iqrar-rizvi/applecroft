@@ -124,7 +124,7 @@ class SopNotes(unittest.TestCase):
             with self.subTest(check=p["check"]):
                 self.assertIn(p["check"], md)
                 self.assertIn(f"**Fault {p['no']}: {p['name']}.**", md)
-                for heading in ("## Purpose", "## Steps", "## How to know it worked", "## If it fails"):
+                for heading in ("## Purpose", "## Steps", "## How to know it worked", "## Escalation & exceptions"):
                     self.assertIn(heading, md)
                 self.assertEqual(card["enablement"]["sop_status"], "written")
 
@@ -137,13 +137,14 @@ class SopNotes(unittest.TestCase):
                     self.assertTrue(en["sop_path"].startswith("sops/#sop-"))
                     anchor = en["sop_path"].split("#")[1]
                     self.assertEqual(page.count(f'id="{anchor}"'), 1)
-                    self.assertEqual(page.count(f'href="#{anchor}"'), 1)
+                    self.assertEqual(page.count(f'<li><a href="#{anchor}">'), 1)  # one sidebar link; Related links to it are extra
                     self.assertIn(en["sop_title"], page)
                     self.assertIn(f"{card['before']['count']} found", page)
 
     def test_the_sop_page_says_illustrative_and_never_claims_real_workflows(self):
         page = (ROOT / "site" / "sops" / "index.html").read_text(encoding="utf-8").lower()
-        self.assertIn("illustrative workflow", page)
+        self.assertIn("sample workflow", page)
+        self.assertIn("illustrative", page)
         self.assertNotIn("real workflow", page)
 
     def test_tie_outs_need_no_sop(self):

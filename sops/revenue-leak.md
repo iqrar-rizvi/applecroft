@@ -32,10 +32,10 @@ python check.py <database>
 
 The line `completed_wo_without_invoice` should read PASSED. A count above 0 means a job was closed and never reached billing.
 
-## If it fails
+## Escalation & exceptions
 
 - A job on the list for more than two days goes to the Service Manager.
-- Three or more missing drafts in one week means the close-job step is not creating them. Raise it with whoever looks after the system.
+- Three or more missing drafts in one week means the close-job step is not creating them. Raise it with the System Admin.
 
 ## Related
 

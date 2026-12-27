@@ -31,7 +31,7 @@ python check.py <database>
 
 `payroll_hours_vs_labour_hours` should read PASSED. If it fails, the detail line names the technician, the hours paid, and the hours on work orders.
 
-## If it fails
+## Escalation & exceptions
 
 - A gap is never paid on a verbal promise. Ask for the ticket first.
 - Repeated gaps for the same technician go to the Service Manager.

@@ -31,7 +31,7 @@ python check.py <database>
 
 `invoices_open_over_60_days` should read PASSED. If it fails, the detail line shows how many invoices are open and how much a list of unpaid invoices alone would miss.
 
-## If it fails
+## Escalation & exceptions
 
 - An invoice open past 60 days with no promised date goes to the Controller.
 - If the report total and the database total differ, stop and fix the report before sending reminders.
