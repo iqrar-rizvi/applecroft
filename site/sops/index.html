@@ -18,16 +18,19 @@ a{color:inherit}
 .tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
 .tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
 @media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}}
-/* the five runbooks as a short list under the buttons */
-.side{font-size:15px;border-bottom:1px solid var(--line);margin:10px 0 18px}
-.side ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-.side li a{display:flex;gap:8px;padding:8px 0;line-height:1.3;color:var(--text-2);text-decoration:none}
+/* the five runbooks as one row of numbered pills; on a phone the row scrolls sideways */
+.side{margin:12px 0 18px}
+.side ul{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.side li{flex:none}
+.side li a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
 .side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
-.side li a:hover{color:var(--text)}
-.side li a[aria-current=true]{color:var(--accent);font-weight:600}.side li a[aria-current=true] b{color:var(--accent)}
-.side{padding-bottom:6px}
-@media(max-width:899px){.side ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.side ul{grid-template-columns:minmax(0,1fr)}}
+.side li a:hover{color:var(--text);background:var(--surface-2)}
+.side li a[aria-current=true]{color:var(--accent);font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.side li a[aria-current=true] b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.side ul{scroll-behavior:auto}}
+.step-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:14.5px}
+.step-nav a{color:var(--text-2);text-decoration:none;max-width:48%}.step-nav a:hover{color:var(--accent)}
+.step-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
 /* runbook */
 .sop[hidden]{display:none}
 .sophead h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:700}
@@ -107,11 +110,11 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <!-- shell:end -->
 <nav class="side" aria-label="Runbooks">
  <ul>
-  <li><a href="#sop-revenue-leak"><b>1</b><span>Invoice every completed job</span></a></li>
-  <li><a href="#sop-losing-contract"><b>2</b><span>Review contract margins every quarter</span></a></li>
-  <li><a href="#sop-aging-receivables"><b>3</b><span>Follow up every open balance</span></a></li>
-  <li><a href="#sop-hours-mismatch"><b>4</b><span>Enter time on the work order</span></a></li>
-  <li><a href="#sop-data-entry-gap"><b>5</b><span>Close a job with all fields</span></a></li>
+  <li><a href="#sop-revenue-leak" title="Invoice every completed job" aria-label="1 Invoice every completed job"><b aria-hidden="true">1</b><span aria-hidden="true">Invoice</span></a></li>
+  <li><a href="#sop-losing-contract" title="Review contract margins every quarter" aria-label="2 Review contract margins every quarter"><b aria-hidden="true">2</b><span aria-hidden="true">Margins</span></a></li>
+  <li><a href="#sop-aging-receivables" title="Follow up every open balance" aria-label="3 Follow up every open balance"><b aria-hidden="true">3</b><span aria-hidden="true">Overdue</span></a></li>
+  <li><a href="#sop-hours-mismatch" title="Enter time on the work order" aria-label="4 Enter time on the work order"><b aria-hidden="true">4</b><span aria-hidden="true">Time entry</span></a></li>
+  <li><a href="#sop-data-entry-gap" title="Close a job with all fields" aria-label="5 Close a job with all fields"><b aria-hidden="true">5</b><span aria-hidden="true">Close-out</span></a></li>
  </ul>
 </nav>
 <main>
@@ -130,6 +133,7 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <span class="ex"># Expected: completed_wo_without_invoice == 0 -&gt; PASSED</span></pre></div>
 <p>The line <code class="chk">completed_wo_without_invoice</code> should read PASSED. A count above 0 means a job was closed and never reached billing.</p></section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2><ul class="plain"><li><span>A job on the list for more than two days goes to the Service Manager.</span></li><li><span>Three or more missing drafts in one week means the close-job step is not creating them. Raise it with the System Admin.</span></li></ul></div><div><h2>Related</h2><p><a href="#sop-data-entry-gap">Fault 5, Data entry gap</a>: a job with no technician or service item often cannot be invoiced cleanly.</p></div></div>
+<nav class="step-nav" aria-label="Previous and next runbook"><a class="nx" href="#sop-losing-contract">2 Review contract margins every quarter →</a></nav>
 </article>
 <article class="sop" id="sop-losing-contract">
 <div class="sophead"><h1>Review contract margins every quarter</h1>
@@ -145,6 +149,7 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <span class="ex"># Expected: contracts_cost_over_revenue == 0 -&gt; PASSED</span></pre></div>
 <p><code class="chk">contracts_cost_over_revenue</code> should read PASSED. A contract that appears is one whose cost is above what it earns.</p></section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2><ul class="plain"><li><span>A contract losing money for two quarters in a row is repriced at the next renewal, or the plan is changed.</span></li><li><span>If the customer will not accept a new price, the Service Manager decides whether to keep serving it.</span></li></ul></div><div><h2>Related</h2><p><a href="#sop-revenue-leak">Fault 1, Revenue leak</a>: unbilled visits make a contract look worse than it is, so clear those first.</p></div></div>
+<nav class="step-nav" aria-label="Previous and next runbook"><a class="pv" href="#sop-revenue-leak">← 1 Invoice every completed job</a><a class="nx" href="#sop-aging-receivables">3 Follow up every open balance →</a></nav>
 </article>
 <article class="sop" id="sop-aging-receivables">
 <div class="sophead"><h1>Follow up every open balance</h1>
@@ -160,6 +165,7 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <span class="ex"># Expected: invoices_open_over_60_days == 0 -&gt; PASSED</span></pre></div>
 <p><code class="chk">invoices_open_over_60_days</code> should read PASSED. If it fails, the detail line shows how many invoices are open and how much a list of unpaid invoices alone would miss.</p></section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2><ul class="plain"><li><span>An invoice open past 60 days with no promised date goes to the Controller.</span></li><li><span>If the report total and the database total differ, stop and fix the report before sending reminders.</span></li></ul></div><div><h2>Related</h2><p>The tie-out Open balance: the report and the database must agree on what is owed.</p></div></div>
+<nav class="step-nav" aria-label="Previous and next runbook"><a class="pv" href="#sop-losing-contract">← 2 Review contract margins every quarter</a><a class="nx" href="#sop-hours-mismatch">4 Enter time on the work order →</a></nav>
 </article>
 <article class="sop" id="sop-hours-mismatch">
 <div class="sophead"><h1>Enter time on the work order</h1>
@@ -175,6 +181,7 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <span class="ex"># Expected: payroll_hours_vs_labour_hours == 0 -&gt; PASSED</span></pre></div>
 <p><code class="chk">payroll_hours_vs_labour_hours</code> should read PASSED. If it fails, the detail line names the technician, the hours paid, and the hours on work orders.</p></section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2><ul class="plain"><li><span>A gap is never paid on a verbal promise. Ask for the ticket first.</span></li><li><span>Repeated gaps for the same technician go to the Service Manager.</span></li></ul></div><div><h2>Related</h2><p>The tie-out Payroll hours: the total paid must equal the total on the time records.</p></div></div>
+<nav class="step-nav" aria-label="Previous and next runbook"><a class="pv" href="#sop-aging-receivables">← 3 Follow up every open balance</a><a class="nx" href="#sop-data-entry-gap">5 Close a job with all fields →</a></nav>
 </article>
 <article class="sop" id="sop-data-entry-gap">
 <div class="sophead"><h1>Close a job with all fields</h1>
@@ -190,6 +197,7 @@ footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
 <span class="ex"># Expected: completed_wo_missing_technician_or_item == 0 -&gt; PASSED</span></pre></div>
 <p><code class="chk">completed_wo_missing_technician_or_item</code> should read PASSED. If it fails, the detail line says how many jobs have no technician and how many have no service item, with the first few job numbers.</p></section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2><ul class="plain"><li><span>Jobs that cannot be completed because the technician is unknown go to the Service Manager.</span></li><li><span>A new blank appearing after the fields became required means the rule is being bypassed. Raise it straight away.</span></li></ul></div><div><h2>Related</h2><p><a href="#sop-revenue-leak">Fault 1, Revenue leak</a>: an incomplete job is harder to invoice.</p></div></div>
+<nav class="step-nav" aria-label="Previous and next runbook"><a class="pv" href="#sop-hours-mismatch">← 4 Enter time on the work order</a></nav>
 </article>
 <footer class="note">Sample company with generated records, made for a portfolio. Causes and workflows are illustrative.</footer>
 </main>
@@ -217,7 +225,7 @@ function pick(scroll){
   var id=(location.hash.match(/sop-[a-z0-9-]+/)||[arts[0].id])[0];
   if(!arts.some(function(a){return a.id===id}))id=arts[0].id;
   arts.forEach(function(a){a.hidden=a.id!==id});
-  links.forEach(function(l){if(l.getAttribute('href')==='#'+id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+  links.forEach(function(l){if(l.getAttribute('href')==='#'+id){l.setAttribute('aria-current','true');if(l.scrollIntoView)l.scrollIntoView({inline:'nearest',block:'nearest'})}else l.removeAttribute('aria-current')});
   document.title=$('#'+id+' h1').textContent+' · SOPs · Applecroft';
   if(scroll)window.scrollTo(0,0);
 }

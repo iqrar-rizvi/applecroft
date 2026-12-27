@@ -227,7 +227,7 @@ test("the SOP page: deep links select the right runbook, the sidebar switches, a
   const { page, ctx } = await open("");
   await page.goto(base + "sops/#sop-nonsense");
   assert.equal(await page.locator("article.sop:not([hidden])").getAttribute("id"), "sop-revenue-leak");
-  await page.locator(".side a", { hasText: "Enter time on the work order" }).click();
+  await page.locator(".side a[title=\"Enter time on the work order\"]").click();
   await page.waitForFunction(() => !document.querySelector("#sop-hours-mismatch").hidden);
   assert.equal(await page.locator("article.sop:not([hidden])").getAttribute("id"), "sop-hours-mismatch");
   await ctx.close();
@@ -296,21 +296,51 @@ test("the active SOP link is coral in both themes, and the other links are not",
   }
 });
 
-test("no sidebar title wraps to a lone short word, and the long titles are balanced", async () => {
+test("the five runbook pills sit on one row with short labels and the full title as the tooltip and name", async () => {
+  const want = [["1", "Invoice", "Invoice every completed job"], ["2", "Margins", "Review contract margins every quarter"], ["3", "Overdue", "Follow up every open balance"], ["4", "Time entry", "Enter time on the work order"], ["5", "Close-out", "Close a job with all fields"]];
   for (const w of [1280, 1440]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(base + "sops/");
-    const bad = await page.locator(".side li a span").evaluateAll((els) => els.flatMap((el) => {
-      const r = document.createRange(); const words = []; const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
-      while ((n = walker.nextNode())) for (const m of n.nodeValue.matchAll(/\S+/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); words.push([m[0], Math.round(r.getClientRects()[0].top)]); }
-      const last = words[words.length - 1]; const alone = words.filter((x) => x[1] === last[1]);
-      return words.length > 2 && alone.length === 1 && last[0].length <= 3 ? [el.textContent] : [];
-    }));
-    assert.deepEqual(bad, [], `width ${w}`);
-    assert.equal(await page.locator(".side li a span", { hasText: "Close a job with all fields" }).count(), 1);
+    const pills = await page.locator(".side li a").evaluateAll((els) => els.map((e) => [e.querySelector("b").textContent, e.querySelector("span").textContent, e.title, e.getAttribute("aria-label"), Math.round(e.getBoundingClientRect().top)]));
+    assert.deepEqual(pills.map((p) => p.slice(0, 3)), want, `width ${w}`);
+    assert.deepEqual(pills.map((p) => p[3]), want.map((x) => x[0] + " " + x[2]));
+    assert.equal(new Set(pills.map((p) => p[4])).size, 1, `one row at ${w}`);
     await ctx.close();
   }
+});
+
+test("on a phone the pill row scrolls sideways inside itself and the page does not", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(base + "sops/#sop-data-entry-gap");
+  const m = await page.locator(".side ul").evaluate((u) => ({ scroll: u.scrollWidth, shown: u.clientWidth, tops: new Set([...u.querySelectorAll("a")].map((a) => Math.round(a.getBoundingClientRect().top))).size }));
+  assert.ok(m.scroll > m.shown, "the row is wider than the screen, so it scrolls");
+  assert.equal(m.tops, 1, "still one row, never stacked");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  // the row scrolls smoothly, so wait for it to arrive
+  await page.waitForFunction(() => { const r = document.querySelector(".side a[aria-current=true]").getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; }, null, { timeout: 3000 });
+  await ctx.close();
+});
+
+test("each runbook ends with Previous and Next links that carry the full titles, and the ends have only one", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const order = ["revenue-leak", "losing-contract", "aging-receivables", "hours-mismatch", "data-entry-gap"];
+  const titles = ["Invoice every completed job", "Review contract margins every quarter", "Follow up every open balance", "Enter time on the work order", "Close a job with all fields"];
+  for (let i = 0; i < order.length; i++) {
+    await page.goto(base + "sops/#sop-" + order[i]);
+    const nav = page.locator("article.sop:not([hidden]) .step-nav");
+    const pv = nav.locator("a.pv"), nx = nav.locator("a.nx");
+    assert.equal(await pv.count(), i ? 1 : 0, order[i]);
+    assert.equal(await nx.count(), i < 4 ? 1 : 0, order[i]);
+    if (i) assert.equal((await pv.innerText()).trim(), `\u2190 ${i} ${titles[i - 1]}`);
+    if (i < 4) assert.equal((await nx.innerText()).trim(), `${i + 2} ${titles[i + 1]} \u2192`);
+  }
+  await page.goto(base + "sops/#sop-aging-receivables");
+  await page.locator("article.sop:not([hidden]) .step-nav a.nx").click();
+  await page.waitForFunction(() => document.querySelector("article.sop:not([hidden])").id === "sop-hours-mismatch", null, { timeout: 3000 });
+  await ctx.close();
 });
 
 test("the checklist uses plain dots, not form-like boxes, and the footer note is on every runbook", async () => {

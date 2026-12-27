@@ -47,16 +47,19 @@ a{color:inherit}
 .tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
 .tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
 @media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}}
-/* the five runbooks as a short list under the buttons */
-.side{font-size:15px;border-bottom:1px solid var(--line);margin:10px 0 18px}
-.side ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-.side li a{display:flex;gap:8px;padding:8px 0;line-height:1.3;color:var(--text-2);text-decoration:none}
+/* the five runbooks as one row of numbered pills; on a phone the row scrolls sideways */
+.side{margin:12px 0 18px}
+.side ul{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.side li{flex:none}
+.side li a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
 .side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
-.side li a:hover{color:var(--text)}
-.side li a[aria-current=true]{color:var(--accent);font-weight:600}.side li a[aria-current=true] b{color:var(--accent)}
-.side{padding-bottom:6px}
-@media(max-width:899px){.side ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.side ul{grid-template-columns:minmax(0,1fr)}}
+.side li a:hover{color:var(--text);background:var(--surface-2)}
+.side li a[aria-current=true]{color:var(--accent);font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.side li a[aria-current=true] b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.side ul{scroll-behavior:auto}}
+.step-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:14.5px}
+.step-nav a{color:var(--text-2);text-decoration:none;max-width:48%}.step-nav a:hover{color:var(--accent)}
+.step-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
 /* runbook */
 .sop[hidden]{display:none}
 .sophead h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:700}
@@ -125,7 +128,7 @@ function pick(scroll){
   var id=(location.hash.match(/sop-[a-z0-9-]+/)||[arts[0].id])[0];
   if(!arts.some(function(a){return a.id===id}))id=arts[0].id;
   arts.forEach(function(a){a.hidden=a.id!==id});
-  links.forEach(function(l){if(l.getAttribute('href')==='#'+id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+  links.forEach(function(l){if(l.getAttribute('href')==='#'+id){l.setAttribute('aria-current','true');if(l.scrollIntoView)l.scrollIntoView({inline:'nearest',block:'nearest'})}else l.removeAttribute('aria-current')});
   document.title=$('#'+id+' h1').textContent+' · SOPs · Applecroft';
   if(scroll)window.scrollTo(0,0);
 }
@@ -187,6 +190,10 @@ PAGE = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+
+# The short label on each pill. The full title is the tooltip and the accessible name.
+SHORT = {1: "Invoice", 2: "Margins", 3: "Overdue", 4: "Time entry", 5: "Close-out"}
 
 
 def inline(text):
@@ -256,7 +263,7 @@ def parse(md):
     return title, sections, fault, meta
 
 
-def article(stem, md, found, faults):
+def article(stem, md, found, faults, prev=None, nxt=None):
     title, sec, fault, meta = parse(md)
     check = re.search(r"`([a-z0-9_]+)`", md).group(1)
     anomaly, _, cause = fault.group(3).partition(". ")
@@ -291,7 +298,18 @@ def article(stem, md, found, faults):
 <section><h2>Steps</h2>{part("steps")}</section>
 <section><h2>How to know it worked</h2>{part("how to know it worked", expected=f"{check} == 0 -> PASSED")}</section>
 <div class="foot"><div><h2>Escalation &amp; exceptions</h2>{part("escalation & exceptions")}</div><div><h2>Related</h2>{related()}</div></div>
+{steps(prev, nxt)}
 </article>"""
+
+
+def steps(prev, nxt):
+    """Previous and next runbook, with their full titles, under the last section."""
+    def link(item, cls, text):
+        no, stem, title = item
+        return f'<a class="{cls}" href="#sop-{stem}">{text.format(no=no, title=html.escape(title))}</a>'
+    left = link(prev, "pv", "\u2190 {no} {title}") if prev else ""
+    right = link(nxt, "nx", "{no} {title} \u2192") if nxt else ""
+    return f'<nav class="step-nav" aria-label="Previous and next runbook">{left}{right}</nav>'
 
 
 def build_sops():
@@ -308,9 +326,12 @@ def build_sops():
         check = re.search(r"`([a-z0-9_]+)`", text).group(1)
         items.append((int(fault.group(1)), md.stem, title, text, counts[check]))
     items.sort()
-    nav = "\n".join(f'  <li><a href="#sop-{stem}"><b>{no}</b><span>{html.escape(title)}</span></a></li>' for no, stem, title, _, _ in items)
+    assert {no for no, *_ in items} == set(SHORT), "every runbook needs a short pill label in SHORT"
+    nav = "\n".join(f'  <li><a href="#sop-{stem}" title="{html.escape(title)}" aria-label="{no} {html.escape(title)}"><b aria-hidden="true">{no}</b><span aria-hidden="true">{SHORT[no]}</span></a></li>' for no, stem, title, _, _ in items)
+    order = [(no, stem, title) for no, stem, title, _, _ in items]
     faults = {no: stem for no, stem, _, _, _ in items}
-    articles = "\n".join(article(stem, text, found, faults) for _, stem, _, text, found in items)
+    articles = "\n".join(article(stem, text, found, faults, order[i - 1] if i else None, order[i + 1] if i + 1 < len(order) else None)
+                         for i, (_, stem, _, text, found) in enumerate(items))
     page = PAGE.format(css=CSS.replace("__TOKENS__", tokens()), script=SCRIPT, nav=nav, articles=articles, shell=shell.open_shell("sops"), close=shell.CLOSE_SHELL)
     (target / "index.html").write_text(page, encoding="utf-8")
     return len(items)

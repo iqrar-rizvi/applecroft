@@ -137,7 +137,7 @@ class SopNotes(unittest.TestCase):
                     self.assertTrue(en["sop_path"].startswith("sops/#sop-"))
                     anchor = en["sop_path"].split("#")[1]
                     self.assertEqual(page.count(f'id="{anchor}"'), 1)
-                    self.assertEqual(page.count(f'<li><a href="#{anchor}">'), 1)  # one sidebar link; Related links to it are extra
+                    self.assertEqual(page.count(f'<li><a href="#{anchor}" title='), 1)  # one pill in the row; Related and Previous or Next links are extra
                     self.assertIn(en["sop_title"], page)
                     self.assertIn(f"{card['before']['count']} found", page)
 
