@@ -186,11 +186,11 @@ code{{font-family:Consolas,monospace;background:#f4f2ee;border-radius:3pt;paddin
 <div class="strip"><b>Raw records:</b> {s['before']['failed']} of {s['before']['checks']} checks failed, {s['before']['passed']} passed. &nbsp; <b>After cleanup:</b> all {s['after']['checks']} checks pass.</div>
 <h2>The ten checks, before and after</h2>
 <table><tr><th>Check</th><th>Raw records</th><th></th><th>After cleanup</th><th></th><th>Change</th></tr>{table}</table>
-<h2>The five seeded faults</h2>{faults}
+<h2>The five built-in faults</h2>{faults}
 <h2>How to read this</h2>
 <ul class="limits"><li><b>Fault checks</b> count the records that break a rule. A count above zero is Failed.</li>
 <li><b>Totals</b> compare a report total with the same total from the database. A match is Balanced.</li>
-<li><b>Limits:</b> one fictional company and one year, faults seeded on purpose, so this shows the method, not a hit rate on unknown problems. After cleanup the records are corrected, not deleted, which is why totals move.</li></ul>
+<li><b>Limits:</b> one mock company and one year, faults built in on purpose, so this shows the method, not a hit rate on unknown problems. After cleanup the records are corrected, not deleted, which is why totals move.</li></ul>
 <footer>Every number comes from a check you can run: python check.py &lt;database&gt;.</footer>
 </body></html>
 """

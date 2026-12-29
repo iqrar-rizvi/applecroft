@@ -197,7 +197,7 @@ def build_clean(rng):
     T = {name: [] for name in TABLES}
     T["meta"] = [{"key": "company", "value": "Applecroft Heating and Cooling"}, {"key": "erp", "value": "ServiceLedger"},
                  {"key": "as_of", "value": iso(AS_OF)}, {"key": "period_start", "value": iso(START)},
-                 {"key": "data", "value": "synthetic: every name, number and date is made up"}]
+                 {"key": "data", "value": "synthetic: mock names, numbers and dates"}]
 
     # technicians
     names = rng.sample([f"{f} {l}" for f in FIRST for l in LAST], 12)

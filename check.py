@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks an Applecroft database for the five seeded problems, and ties the totals out.
+"""Checks an Applecroft database for the five built-in problems, and ties the totals out.
 
     python check.py data/problem/applecroft_problem.sqlite
     python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json

@@ -59,7 +59,7 @@
   {
    "id": "invoice_seeded",
    "template": "invoice",
-   "label": "Invoice with five seeded mistakes",
+   "label": "Invoice with five built-in mistakes",
    "data": {
     "invoice_id": "INV00064",
     "invoice_date": "2025-01-03",
@@ -102,7 +102,7 @@
   {
    "id": "letter_seeded",
    "template": "contract_letter",
-   "label": "Contract letter with four seeded mistakes",
+   "label": "Contract letter with four built-in mistakes",
    "data": {
     "contract_id": "SC001",
     "customer": "Ibrahim Grant",

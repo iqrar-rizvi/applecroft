@@ -162,7 +162,7 @@ table.rt td.n,table.rt th.n{text-align:right}
 <div class="rhead"><h1>Print-Form Previewer</h1>
 <p>Drop in a form template and its sample data, see the page as it would print, and read a checklist of everything that would go wrong on paper: a missing value, a name cut off, a date in the wrong format, totals that do not add up. Everything runs in this page. Nothing is uploaded.</p></div>
 <div class="pf-grid">
- <div><label for="tpl">Start from a template</label><select id="tpl"></select><p class="hint">Choosing one fills both boxes below with made-up text.</p></div>
+ <div><label for="tpl">Start from a template</label><select id="tpl"></select><p class="hint">Choosing one fills both boxes below with mock text.</p></div>
 </div>
 <div class="pf-grid">
  <div><label for="tmpl">Template text</label><textarea id="tmpl" spellcheck="false" aria-describedby="syn"></textarea><p class="hint" id="syn">Placeholders: {{name}}, {{name!}} required, {{name:20}} width, {{name:&gt;10}} right-aligned, {{name|money}}, {{name|date}}, {{name|upper}}. A line with only {{#items}} or {{/items}} repeats the lines between.</p></div>
@@ -182,7 +182,7 @@ table.rt td.n,table.rt th.n{text-align:right}
   <p>Forms that look fine on screen fail on paper. This page renders the form the way a printer would, then checks it.</p>
   <ul>
    <li><b>Nine rules:</b> the template reads, every placeholder has data, required fields are filled, nothing is cut off, dates and money are written correctly, totals add up, the form fits one page, and no data is left unused.</li>
-   <li><b>Samples:</b> four made-up forms. Three carry mistakes added by hand; the checklist finds each one.</li>
+   <li><b>Samples:</b> four mock forms. Three carry mistakes added by hand; the checklist finds each one.</li>
    <li><b>Private:</b> nothing is sent anywhere.</li>
   </ul>
  </div>
