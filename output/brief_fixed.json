@@ -1,0 +1,153 @@
+{
+  "as_of": "2025-12-31",
+  "headline": "11 of 11 data lines are green. 1 work line to chase.",
+  "today": [
+    {
+      "label": "Open jobs",
+      "value": "21",
+      "note": "10 in progress, 11 scheduled"
+    },
+    {
+      "label": "Still owed by customers",
+      "value": "$204,175.25",
+      "note": "billed minus collected, all invoices"
+    },
+    {
+      "label": "Data as of",
+      "value": "2025-12-31",
+      "note": "the last day in the made-up records"
+    }
+  ],
+  "sections": [
+    "Open Jobs",
+    "Money",
+    "Hours",
+    "Data Gaps",
+    "Follow-Ups"
+  ],
+  "lines": [
+    {
+      "section": "Open Jobs",
+      "kind": "work",
+      "label": "Jobs open more than 14 days",
+      "status": "green",
+      "found": 0,
+      "detail": "No job has been open more than 14 days.",
+      "source": "plain rule on work_orders"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Completed jobs with no invoice",
+      "status": "green",
+      "found": 0,
+      "detail": "0 completed jobs have no invoice, worth $0.00 before tax",
+      "source": "check.py: completed_wo_without_invoice"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Contracts that cost more than they bring in",
+      "status": "green",
+      "found": 0,
+      "detail": "all 55 contracts earn more than they cost",
+      "source": "check.py: contracts_cost_over_revenue"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Invoices still open after 60 days",
+      "status": "green",
+      "found": 0,
+      "detail": "no invoice is open after 60 days",
+      "source": "check.py: invoices_open_over_60_days"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Billed total ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Billed: report $3,133,718.34, database $3,133,718.34. A direct join of invoices to payments would report $3,151,376.57, off by $17,658.23",
+      "source": "check.py: billed_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Collected total ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Collected: report $2,929,543.09, database $2,929,543.09",
+      "source": "check.py: collected_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Open balance ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Open balance: report $204,175.25, database $204,175.25",
+      "source": "check.py: open_balance_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Payments match their invoices",
+      "status": "green",
+      "found": 0,
+      "detail": "0 invoices are paid more than their total, 0 payments belong to no invoice",
+      "source": "check.py: payments_match_invoices"
+    },
+    {
+      "section": "Hours",
+      "kind": "data",
+      "label": "Paid hours stay close to job hours",
+      "status": "green",
+      "found": 0,
+      "detail": "every technician is within 10 percent (highest 5.0 percent, which is travel time)",
+      "source": "check.py: payroll_hours_vs_labour_hours"
+    },
+    {
+      "section": "Hours",
+      "kind": "data",
+      "label": "Payroll hours tie to time records",
+      "status": "green",
+      "found": 0,
+      "detail": "Payroll hours against time records: report 11,206.27 hours, database 11,206.27 hours",
+      "source": "check.py: payroll_hours_tie_to_time_records"
+    },
+    {
+      "section": "Data Gaps",
+      "kind": "data",
+      "label": "Completed jobs missing a technician or a service item",
+      "status": "green",
+      "found": 0,
+      "detail": "0 completed jobs are incomplete: 0 with no technician, 0 with no service item",
+      "source": "check.py: completed_wo_missing_technician_or_item"
+    },
+    {
+      "section": "Data Gaps",
+      "kind": "data",
+      "label": "Report library tie-outs balance",
+      "status": "green",
+      "found": 0,
+      "detail": "All 15 tie-outs in the four reports match the database.",
+      "source": "reports.py: all four reports"
+    },
+    {
+      "section": "Follow-Ups",
+      "kind": "work",
+      "label": "Recommendations with no quote after 90 days",
+      "status": "red",
+      "found": 40,
+      "detail": "40 recommendations worth $57,919.87 have waited more than 90 days with no quote.",
+      "source": "reports.py: Service Recommendations Not Yet Quoted"
+    }
+  ],
+  "summary": {
+    "lines": 13,
+    "red_data": 0,
+    "red_work": 1,
+    "green": 12
+  }
+}

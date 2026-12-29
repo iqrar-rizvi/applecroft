@@ -481,6 +481,103 @@ def build_reports_page():
     return len(parts)
 
 
+BRIEF_CSS = """
+.bf-tog{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.bf-tog button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.bf-tog button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .bf-tog button[aria-pressed=true]{color:var(--bg)}
+.bf-head{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.bf-today{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px;padding:0;list-style:none}
+.bf-today li{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.bf-today .v{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.bf-today .l{display:block;color:var(--text-2);font-size:14px}
+.bf-today .n{display:block;color:var(--text-3);font-size:13.5px}
+.bf h2{font-size:20px;margin:26px 0 8px}
+ul.bl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px}
+ul.bl li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:4px 14px;padding:10px 14px;border-bottom:1px solid var(--line)}
+ul.bl li:last-child{border-bottom:0}
+ul.bl .lab{font-weight:600}
+ul.bl .det{color:var(--text-2);font-size:14.5px;margin:2px 0 0}
+ul.bl .src{color:var(--text-3);font-size:13px;margin:2px 0 0}
+.bf .kind{font-weight:500;color:var(--text-3);font-size:13px}
+@media(max-width:560px){ul.bl li{grid-template-columns:minmax(0,1fr)}}
+"""
+
+BRIEF_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Brief \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="bf">
+<div class="rhead"><h1>Service Manager Morning Brief</h1>
+<p>One page for the start of the day. Every line is a check that already exists, shown as Green or Red in words. A data line says the records cannot be trusted. A work line says something needs chasing even though the records are fine.</p></div>
+<div class="bf-tog" role="group" aria-label="Which records to show"><button type="button" id="b-fixed" aria-pressed="true">Fixed Data</button><button type="button" id="b-problem" aria-pressed="false">Problem Data</button></div>
+{panels}
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Morning Brief</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>A manager has two minutes before the first call. The brief answers one question: can I trust today's numbers, and what do I chase?</p>
+  <ul>
+   <li><b>Green:</b> the count behind the line is zero.</li>
+   <li><b>Red:</b> the count is above zero. The line says how many and gives the first example.</li>
+   <li><b>Fixed and problem data:</b> the same business with and without the five seeded faults.</li>
+   <li><b>Run it yourself:</b> <code class="chk">python brief.py data/fixed/applecroft_fixed.sqlite</code></li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+BRIEF_SCRIPT = REPORTS_SCRIPT + """
+(function(){
+var $=function(s){return document.querySelector(s)};
+function show(which){['fixed','problem'].forEach(function(k){$('#panel-'+k).hidden=k!==which;$('#b-'+k).setAttribute('aria-pressed',k===which?'true':'false')});
+ try{history.replaceState(null,'',which==='problem'?'#problem':'#fixed')}catch(e){}}
+$('#b-fixed').onclick=function(){show('fixed')};$('#b-problem').onclick=function(){show('problem')};
+if((location.hash||'')==='#problem')show('problem');
+})();
+"""
+
+
+def build_brief_page():
+    target = site / "brief"
+    target.mkdir(exist_ok=True)
+    panels = []
+    for version in ("fixed", "problem"):
+        b = json.loads((root / "output" / f"brief_{version}.json").read_text(encoding="utf-8"))
+        today = "".join(f'<li><span class="v">{html.escape(t["value"])}</span><span class="l">{html.escape(t["label"])}</span><span class="n">{html.escape(t["note"])}</span></li>' for t in b["today"])
+        secs = []
+        for s in b["sections"]:
+            items = "".join(
+                f'<li><span class="st {"ok" if x["status"] == "green" else "bad"}"><span aria-hidden="true">{chr(0x2713) if x["status"] == "green" else chr(0x2717)}</span> {"Green" if x["status"] == "green" else "Red"}</span>'
+                f'<div><span class="lab">{html.escape(x["label"])}</span> <span class="kind">({"data" if x["kind"] == "data" else "work"})</span>'
+                f'<p class="det">{html.escape(x["detail"])}</p><p class="src">From {html.escape(x["source"])}</p></div></li>'
+                for x in b["lines"] if x["section"] == s)
+            secs.append(f'<section aria-labelledby="h-{version}-{s.replace(" ", "")}"><h2 id="h-{version}-{s.replace(" ", "")}">{html.escape(s)}</h2><ul class="bl">{items}</ul></section>')
+        hide = "" if version == "fixed" else " hidden"
+        panels.append(f'<div id="panel-{version}"{hide}><p class="bf-head" role="status">{html.escape(version.capitalize())} data: {html.escape(b["headline"])}</p>'
+                      f'<ul class="bf-today" aria-label="Today">{today}</ul>{"".join(secs)}</div>')
+    page = BRIEF_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + BRIEF_CSS, script=BRIEF_SCRIPT, panels="\n".join(panels), shell=shell.open_shell("brief"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(panels)
+
+
 CROSS_CSS = """
 .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:18px 0 8px}
 .cc label,.cc .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
@@ -671,3 +768,4 @@ write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
 print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
 print("wrote", build_crosscheck_page(), "cross-checker samples in", site / "crosscheck")
+print("wrote", build_brief_page(), "morning brief panels in", site / "brief" / "index.html")

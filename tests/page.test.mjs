@@ -528,12 +528,12 @@ test("the Reports page: four reports, tie-outs balance on fixed data and show tw
   }
 });
 
-test("every page links to the other three: Dashboard, SOPs, Reports and Cross-Check", async () => {
-  for (const [url, here, hrefs] of [
-    ["", "Dashboard", { SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/" }],
-    ["sops/", "SOPs", { Dashboard: "../index.html", Reports: "../reports/", "Cross-Check": "../crosscheck/" }],
-    ["reports/", "Reports", { Dashboard: "../index.html", SOPs: "../sops/", "Cross-Check": "../crosscheck/" }],
-    ["crosscheck/", "Cross-Check", { Dashboard: "../index.html", SOPs: "../sops/", Reports: "../reports/" }]]) {
+test("every page links to all the others: Dashboard, SOPs, Reports, Cross-Check and Morning Brief", async () => {
+  const all = { Dashboard: "index.html", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/" };
+  const dirs = { Dashboard: "", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/" };
+  for (const here of Object.keys(all)) {
+    const hrefs = Object.fromEntries(Object.entries(all).filter(([n]) => n !== here).map(([n, h]) => [n, here === "Dashboard" ? h : n === "Dashboard" ? "../index.html" : "../" + h]));
+    const url = dirs[here];
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(base + url);

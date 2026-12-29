@@ -1,0 +1,153 @@
+{
+  "as_of": "2025-12-31",
+  "headline": "5 of 11 data lines are green, 6 red. 1 work line to chase.",
+  "today": [
+    {
+      "label": "Open jobs",
+      "value": "21",
+      "note": "10 in progress, 11 scheduled"
+    },
+    {
+      "label": "Still owed by customers",
+      "value": "$228,761.47",
+      "note": "billed minus collected, all invoices"
+    },
+    {
+      "label": "Data as of",
+      "value": "2025-12-31",
+      "note": "the last day in the made-up records"
+    }
+  ],
+  "sections": [
+    "Open Jobs",
+    "Money",
+    "Hours",
+    "Data Gaps",
+    "Follow-Ups"
+  ],
+  "lines": [
+    {
+      "section": "Open Jobs",
+      "kind": "work",
+      "label": "Jobs open more than 14 days",
+      "status": "green",
+      "found": 0,
+      "detail": "No job has been open more than 14 days.",
+      "source": "plain rule on work_orders"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Completed jobs with no invoice",
+      "status": "red",
+      "found": 14,
+      "detail": "14 completed jobs have no invoice, worth $13,844.06 before tax. First: WO00017, WO00182, WO00207, WO00226, WO00267",
+      "source": "check.py: completed_wo_without_invoice"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Contracts that cost more than they bring in",
+      "status": "red",
+      "found": 1,
+      "detail": "SC047 (Commercial Plus, priced at $3,600.00 a year): cost $5,769.58, revenue $3,600.00, loss $2,169.58",
+      "source": "check.py: contracts_cost_over_revenue"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Invoices still open after 60 days",
+      "status": "red",
+      "found": 23,
+      "detail": "23 invoices are open after 60 days (8 with a part payment), $25,151.22 still owed. A list of unpaid invoices only shows $21,705.83, so it misses $3,445.39",
+      "source": "check.py: invoices_open_over_60_days"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Billed total ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Billed: report $3,111,294.56, database $3,111,294.56. A direct join of invoices to payments would report $3,105,060.59, off by $6,233.97",
+      "source": "check.py: billed_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Collected total ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Collected: report $2,882,533.09, database $2,882,533.09",
+      "source": "check.py: collected_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Open balance ties to the database",
+      "status": "green",
+      "found": 0,
+      "detail": "Open balance: report $228,761.47, database $228,761.47",
+      "source": "check.py: open_balance_ties_out"
+    },
+    {
+      "section": "Money",
+      "kind": "data",
+      "label": "Payments match their invoices",
+      "status": "green",
+      "found": 0,
+      "detail": "0 invoices are paid more than their total, 0 payments belong to no invoice",
+      "source": "check.py: payments_match_invoices"
+    },
+    {
+      "section": "Hours",
+      "kind": "data",
+      "label": "Paid hours stay close to job hours",
+      "status": "red",
+      "found": 1,
+      "detail": "T07 Beth Kowalski: paid 1,095.5 hours, work orders show 928.2 (18.0 percent more)",
+      "source": "check.py: payroll_hours_vs_labour_hours"
+    },
+    {
+      "section": "Hours",
+      "kind": "data",
+      "label": "Payroll hours tie to time records",
+      "status": "green",
+      "found": 0,
+      "detail": "Payroll hours against time records: report 11,334.67 hours, database 11,334.67 hours",
+      "source": "check.py: payroll_hours_tie_to_time_records"
+    },
+    {
+      "section": "Data Gaps",
+      "kind": "data",
+      "label": "Completed jobs missing a technician or a service item",
+      "status": "red",
+      "found": 11,
+      "detail": "11 completed jobs are incomplete: 6 with no technician, 5 with no service item. First: WO00194, WO01026, WO01269, WO01554, WO01608",
+      "source": "check.py: completed_wo_missing_technician_or_item"
+    },
+    {
+      "section": "Data Gaps",
+      "kind": "data",
+      "label": "Report library tie-outs balance",
+      "status": "red",
+      "found": 2,
+      "detail": "2 of 15 tie-outs in the four reports do not match: Comments written by someone other than the job's technician (should be 0); Discounted jobs with no invoice (should be 0).",
+      "source": "reports.py: all four reports"
+    },
+    {
+      "section": "Follow-Ups",
+      "kind": "work",
+      "label": "Recommendations with no quote after 90 days",
+      "status": "red",
+      "found": 40,
+      "detail": "40 recommendations worth $57,919.87 have waited more than 90 days with no quote.",
+      "source": "reports.py: Service Recommendations Not Yet Quoted"
+    }
+  ],
+  "summary": {
+    "lines": 13,
+    "red_data": 6,
+    "red_work": 1,
+    "green": 6
+  }
+}
