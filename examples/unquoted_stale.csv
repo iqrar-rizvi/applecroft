@@ -1,0 +1,51 @@
+Recommendation,Job,Customer,Equipment,Recommended,What was recommended,Estimate ($)
+REC0005,WO00058,Liam Underhill,heat pump (Northfield),2025-01-05,Seal and rebalance the supply ducts,712.13
+REC0006,WO00068,Ridge Medical Clinic,split system (Ridgeline),2025-01-06,Clean the evaporator coil,385.11
+REC0007,WO00077,Dana Santos,boiler (Birchwood),2025-01-08,Replace the run capacitor and contactor,183.7
+REC0013,WO00135,Farah Fraser,central air (Ridgeline),2025-01-13,Replace the heat exchanger,4430.11
+REC0015,WO00156,Maple Seniors Residence,split system (Northfield),2025-01-15,Replace the furnace,8111.42
+REC0018,WO00198,Birch Hardware Store,furnace (Lakeshore),2025-01-21,Add a condensate safety switch,218.39
+REC0022,WO00231,Granite Hardware Store,make-up air unit (Northfield),2025-01-25,Replace the run capacitor and contactor,214.0
+REC0023,WO00270,Elm Seniors Residence,boiler (Lakeshore),2025-01-31,Clean the evaporator coil,226.11
+REC0025,WO00307,Pine Seniors Residence,split system (Lakeshore),2025-02-06,Seal and rebalance the supply ducts,1164.13
+REC0032,WO00373,Mill Hardware Store,make-up air unit (Birchwood),2025-02-14,Clean the evaporator coil,440.15
+REC0036,WO00399,Station Daycare,furnace (Lakeshore),2025-02-19,Add a condensate safety switch,286.81
+REC0039,WO00434,Mill Hardware Store,make-up air unit (Birchwood),2025-02-24,Clean the evaporator coil,447.11
+REC0040,WO00436,Bayview Church Hall,make-up air unit (Northfield),2025-02-24,Replace the run capacitor and contactor,308.95
+REC0044,WO00461,Ridge Office Block,furnace (Lakeshore),2025-02-28,Replace the flame sensor and igniter,226.11
+REC0056,WO00610,Aiden Tremblay,water heater (Northfield),2025-03-22,Replace the blower motor,867.38
+REC0061,WO00787,Heron Hardware Store,boiler (Birchwood),2025-04-18,Add a condensate safety switch,220.16
+REC0064,WO00815,Birch Seniors Residence,make-up air unit (Birchwood),2025-04-22,Add a condensate safety switch,166.8
+REC0065,WO00828,Pine Seniors Residence,boiler (Lakeshore),2025-04-25,Replace the heat exchanger,3757.42
+REC0066,WO00838,Pine School Annex,furnace (Northfield),2025-04-26,Replace the thermostat with a Wi-Fi model,444.4
+REC0070,WO00878,Birch Office Block,furnace (Birchwood),2025-05-03,Seal and rebalance the supply ducts,929.98
+REC0076,WO00971,Heron Restaurant,MAKE-UP AIR UNIT (BIRCHWOOD),2025-05-18,Replace the blower motor,1304.32
+REC0079,WO00992,Mill Dental Office,split system (Ridgeline),2025-05-22,Add a condensate safety switch,150.19
+REC0080,WO01011,Elm Seniors Residence,rooftop unit (Birchwood),2025-05-24,Replace the furnace,7948.18
+REC0085,WO01068,Mill Hardware Store,make-up air unit (Birchwood),2025-06-03,Replace the flame sensor and igniter,306.12
+REC0090,WO01107,Orchard Restaurant,make-up air unit (Lakeshore),2025-06-08,Add a condensate safety switch,233.23
+REC0091,WO01133,Heron Bakery,make-up air unit (Ridgeline),2025-06-12,Replace the flame sensor and igniter,352.99
+REC0092,WO01154,Ridge Warehouse,split system (Ridgeline),2025-06-15,Replace the thermostat with a Wi-Fi model,266.92
+REC0093,WO01156,Orchard Hardware Store,boiler (Ridgeline),2025-06-15,Add a condensate safety switch,198.44
+REC0096,WO01225,Station School Annex,furnace (Northfield),2025-06-26,Replace the run capacitor and contactor,375.13
+REC0100,WO01272,Pine Daycare,make-up air unit (Ridgeline),2025-07-02,Replace the heat exchanger,4038.09
+REC0103,WO01297,Bayview Church Hall,split system (Lakeshore),2025-07-06,Seal and rebalance the supply ducts,498.86
+REC0104,WO01302,Ridge Hardware Store,rooftop unit (Birchwood),2025-07-07,Replace the thermostat with a Wi-Fi model,286.46
+REC0105,WO01319,Quarry Warehouse,boiler (Northfield),2025-07-09,Replace the heat exchanger,4577.06
+REC0110,WO01410,Station Daycare,rooftop unit (Birchwood),2025-07-22,Seal and rebalance the supply ducts,698.7
+REC0115,WO01501,Mill Hardware Store,split system (Northfield),2025-08-06,Replace the heat exchanger,4849.72
+REC0122,WO01583,Bayview Apartments,furnace (Northfield),2025-08-17,Replace the blower motor,1089.95
+REC0131,WO01664,Quarry Seniors Residence,rooftop unit (Birchwood),2025-08-29,Add a condensate safety switch,157.98
+REC0137,WO01755,Rosa Fraser,central air (Birchwood),2025-09-13,Add a condensate safety switch,213.4
+REC0144,WO01833,Liam Underhill,heat pump (Lakeshore),2025-09-27,Replace the furnace,6316.46
+REC0146,WO01885,Ibrahim Grant,heat pump (Birchwood),2025-10-05,Replace the run capacitor and contactor,251.34
+REC0150,WO01932,Cedar Medical Clinic,make-up air unit (Lakeshore),2025-10-10,Replace the flame sensor and igniter,334.73
+REC0155,WO01979,Heron Office Block,split system (Ridgeline),2025-10-16,Replace the flame sensor and igniter,212.44
+REC0159,WO02023,Ridge Warehouse,furnace (Lakeshore),2025-10-23,Clean the evaporator coil,467.6
+REC0160,WO02046,Cedar Seniors Residence,rooftop unit (Ridgeline),2025-10-26,Replace the blower motor,698.55
+REC0165,WO02128,Heron Office Block,split system (Ridgeline),2025-11-09,Replace the heat exchanger,4509.85
+REC0167,WO02156,Heron Restaurant,furnace (Ridgeline),2025-11-14,Replace the furnace,5396.31
+REC0168,WO02164,Heron Bakery,make-up air unit (Ridgeline),2025-11-16,Seal and rebalance the supply ducts,667.98
+REC0173,WO02279,Heron Bakery,boiler (Birchwood),2025-12-04,Replace the run capacitor and contactor,263.07
+REC0178,WO02363,Ridge Medical Clinic,split system (Ridgeline),2025-12-18,Replace the furnace,5997.76
+REC9999,WO999999,Made-Up Customer,boiler (Northfield),2025-12-01,Replace the furnace,1234.5

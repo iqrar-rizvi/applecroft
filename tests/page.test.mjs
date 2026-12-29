@@ -507,7 +507,7 @@ test("the Reports page: four reports, tie-outs balance on fixed data and show tw
     assert.equal(await page.locator(".crumb .pb[aria-current=page]").innerText(), "Reports");
     assert.equal(await page.locator(".crumb .pb", { hasText: "Dashboard" }).getAttribute("href"), "../index.html");
     assert.equal(await page.locator("h1").count(), 1);
-    assert.deepEqual(await page.locator("section.rep h2").allInnerTexts(),
+    assert.deepEqual(await page.locator("section.rep:not(#report-vs-sql) h2").allInnerTexts(),
       ["Service Recommendations Not Yet Quoted", "Technician Comments Log", "Discounts Given", "Contract Visit Schedule"]);
     const lib = (v) => JSON.parse(fs.readFileSync(path.join(site, "..", "output", `reports_${v}.json`), "utf8")).reports.flatMap((r) => r.tie_outs);
     const bad = lib("problem").filter((t) => !t.ok).length;
@@ -552,5 +552,19 @@ test("the report CSV downloads match the page's row counts", async () => {
     assert.ok(body.startsWith(r.columns.join(",")) || body.startsWith(`"${r.columns[0]}`), r.id);
     assert.equal(body.split("\n").length - 1 >= r.rows.length, true, r.id);
   }
+  await ctx.close();
+});
+
+test("the Reports page shows the report-versus-SQL example: the command copies, the four known differences are listed", async () => {
+  const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"], viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + "reports/");
+  const sec = page.locator("#report-vs-sql");
+  const result = await sec.locator("[aria-label='Result of the check'] pre").innerText();
+  assert.match(result, /DIFFERENT: 1 missing, 1 extra, 2 differing values, 0 duplicates\./);
+  for (const k of ["REC0010", "REC0036", "REC0076", "REC9999"]) assert.ok(result.includes(k), k);
+  await sec.locator(".copy").click();
+  await page.waitForFunction(() => document.querySelector("#report-vs-sql .copy").textContent === "Copied \u2713", null, { timeout: 3000 });
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite");
   await ctx.close();
 });

@@ -378,6 +378,7 @@ REPORTS_PAGE = """<!DOCTYPE html>
 <div class="rhead"><h1>Report Library</h1>
 <p>The first four reports for Applecroft, each tied out to the database: every total in a report is compared with the same total taken straight from the data. Fixed data balances. The problem data shows where the seeded faults reach these reports.</p></div>
 {reports}
+{checker}
 <footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
 </main>
 {close}
@@ -401,6 +402,11 @@ REPORTS_PAGE = """<!DOCTYPE html>
 REPORTS_SCRIPT = """
 (function(){
 var $=function(s){return document.querySelector(s)};
+// copy buttons
+[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;
+ function say(m){c.textContent=m;setTimeout(function(){c.textContent='Copy'},1500)}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \\u2713':'Copy failed')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \\u2713')},old);else old()}});
 var last;
 function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
 function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
@@ -459,7 +465,18 @@ def build_reports_page():
 <div class="wrap" tabindex="0" role="region" aria-label="Rows of {html.escape(rf['title'])}"><table class="rt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
 <p class="more"><a href="{rf['id']}.csv" download>Download all {len(rf['rows'])} rows as CSV</a></p>
 </section>""")
-    page = REPORTS_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS, script=REPORTS_SCRIPT, reports="\n".join(parts), shell=shell.open_shell("reports"), close=shell.CLOSE_SHELL)
+    import reportcheck
+    stale = reportcheck.check(root / "examples" / "unquoted_stale.csv", root / "examples" / "unquoted.sql", root / "data" / "fixed" / "applecroft_fixed.sqlite")
+    cmd = "python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite"
+    checker = f"""<section class="rep" id="report-vs-sql" aria-labelledby="h-report-vs-sql">
+<h2 id="h-report-vs-sql">Check a Report Against Its SQL</h2>
+<p class="q">Someone sends a spreadsheet and says it came from a query. This tool runs the query on the database and shows, line by line, where the two disagree and why.</p>
+<p class="sum">The example is the Not Yet Quoted report with four mistakes added by hand: a dropped row, an estimate $50 too high, a name in capitals, and a made-up row. The tool finds all four.</p>
+{terminal(cmd)}
+<div class="wrap" tabindex="0" role="region" aria-label="Result of the check"><pre class="cmd" style="margin:0">{html.escape(reportcheck.render(stale))}</pre></div>
+<p class="more">The query is read-only: one SELECT, run on a copy of made-up data. Exit code 0 means the report matches, 1 means it does not, 2 means the check could not run.</p>
+</section>"""
+    page = REPORTS_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS, script=REPORTS_SCRIPT, reports="\n".join(parts), checker=checker, shell=shell.open_shell("reports"), close=shell.CLOSE_SHELL)
     (target / "index.html").write_text(page, encoding="utf-8")
     return len(parts)
 
