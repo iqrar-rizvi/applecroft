@@ -4,7 +4,7 @@ A made-up heating and cooling company with a year of made-up data, five seeded p
 
 Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
-**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Print preview →](https://iqrar-rizvi.github.io/applecroft/printform/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
 The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
 
@@ -68,7 +68,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-npm test                            # 68 browser and logic tests (page, crosscheck, brief and renewals)
+npm test                            # 96 browser and logic tests (page, crosscheck, brief, renewals and print form)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -132,12 +132,15 @@ build_reports.py       writes output/applecroft_results.xlsx, applecroft_report.
 tools/make_pdf.mjs     prints the report to PDF with Chromium (Playwright)
 serve.py               serves site/ on this computer only
 sops/                  five SOP notes in Markdown, one per fault (the source)
+site/printform/       the Print-Form Previewer: index.html, logic.js (handwritten, also run by the tests), samples.json
 site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files, crosscheck/ (page, logic.js, samples)
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
 tests/test_view_model.py  17 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
+tests/printform.logic.test.mjs  20 tests: the nine rules, each seeded sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
+tests/printform.test.mjs  8 browser tests: the clean form, all six samples, editing, the template list, the download, 44px buttons and phone width, contrast in both themes
 tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
 tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
@@ -222,6 +225,24 @@ A **data** line says the records cannot be trusted; a **work** line says somethi
 - **Billing date differs from renewal date** is the data flag. The fixed data has none. The problem data has four billing dates moved on purpose (SC003, SC010, SC019 and SC030), and the tie-out "Billing start differs from the renewal date (should be 0)" reads 4 against 0.
 - **Decision date passed, not contacted** is a work flag: five contracts in both datasets. It is not a data fault, so no tie-out depends on it.
 - Six tie-outs run on each dataset: contracts listed, revenue at risk (report against a separate query), no contract without a renewal row, no renewal row without a contract, every renewal starts the day after its contract ends, and billing starts on the renewal date.
+
+## The print-form previewer
+
+`site/printform/` shows a form the way a printer would, then checks it. Pick a template (Work Order Sheet, Invoice, Contract Letter), or paste your own template text and sample data, and press Preview Form. Nothing is uploaded. A template is plain text with placeholders: `{{name}}`, `{{name!}}` required, `{{name:20}}` a field 20 characters wide, `{{name:>10}}` right-aligned, and the filters `|money`, `|date` and `|upper`. A line with only `{{#items}}` or `{{/items}}` repeats the lines between. The logic lives in `logic.js`, which the browser and the Node tests both run.
+
+| Rule | Fails when |
+|---|---|
+| The template reads correctly | a `{` or `}` has no partner (a stray single or triple brace counts), a filter is unknown, a block is not closed or is nested, or the data is not one JSON object |
+| Every placeholder has data | a placeholder names a field the data does not have, or a list is missing |
+| Required fields are filled | a `!` field is empty or only spaces |
+| Nothing is cut off | a value is longer than its field width (it prints cut off with an ellipsis) |
+| Dates are written yyyy-mm-dd | a `|date` field or a field ending `_date` is not a real date in that form |
+| Money is a number | a `|money` field holds words |
+| The totals add up | lines, 13 percent tax and total disagree (Not Applicable when the form has no lines and subtotal) |
+| The form fits on one page | the form is longer than 40 lines |
+| Every data field is used | the data holds a field the template never uses |
+
+The six samples are built by `build_site.py` from the fixed data (work order WO00001 and its invoice, whose lines add up to the invoice subtotal exactly, and contract SC001). Three are clean (a work order, an invoice and a contract letter, which the template list loads). The invoice carries five mistakes added by hand (no PO number, a customer name too long for its field, a due date written 02/02/2025, a total $5 too high, and a note no field uses). The contract letter carries four (a typo in a placeholder, a date written Dec 31, 2025, a price written in words, and the customer field that nothing uses). The long work order runs to 51 lines and needs two pages. A test fails if any of these stops being found.
 
 ## Excel and PDF
 

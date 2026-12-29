@@ -57,8 +57,8 @@ def rail():
 
 
 def crumb(page):
-    """Dashboard, SOPs, Reports, Cross-Check, Morning Brief and Renewals are pages of one case study, so they sit side by side as buttons. page is dashboard, sops, reports, cross, brief or renewals."""
-    pages = [("dashboard", "Dashboard", "index.html"), ("sops", "SOPs", "sops/"), ("reports", "Reports", "reports/"), ("cross", "Cross-Check", "crosscheck/"), ("brief", "Morning Brief", "brief/"), ("renewals", "Renewals", "renewals/")]
+    """Dashboard, SOPs, Reports, Cross-Check, Morning Brief, Renewals and Print Preview are pages of one case study, so they sit side by side as buttons. page is dashboard, sops, reports, cross, brief, renewals or printform."""
+    pages = [("dashboard", "Dashboard", "index.html"), ("sops", "SOPs", "sops/"), ("reports", "Reports", "reports/"), ("cross", "Cross-Check", "crosscheck/"), ("brief", "Morning Brief", "brief/"), ("renewals", "Renewals", "renewals/"), ("printform", "Print Preview", "printform/")]
 
     def btn(key, text, href):
         cur = ' aria-current="page"' if key == page else ""

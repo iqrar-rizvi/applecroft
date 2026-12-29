@@ -697,6 +697,192 @@ def build_renewals_page():
     return len(panels)
 
 
+PF_CSS = """
+.pf label{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.pf textarea{width:100%;box-sizing:border-box;min-height:260px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:13.5px/1.45 ui-monospace,Consolas,monospace;padding:10px 12px;resize:vertical}
+.pf select{min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.pf .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pf .btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.pf .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .pf .btn.primary{color:var(--bg)}
+.pf .btn:disabled{opacity:.5;cursor:not-allowed}
+.pf .hint{margin:4px 0 0;color:var(--text-3);font-size:13.5px}
+.pf .summary{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.pf .err{margin:14px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;font-weight:600}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px 20px;margin:16px 0 0}
+.pf ul.det{margin:0;padding-left:18px;color:var(--text-2);font-size:14px}
+.pf td.res{white-space:nowrap;font-weight:600}
+.pf td.res.pass{color:var(--ok,#2e7d4f)}.pf td.res.fail{color:var(--accent)}
+:root[data-theme=dark] .pf td.res.pass{color:#5ccf8a}
+.pf figure{margin:0 0 16px}
+.pf figcaption{font-weight:600;font-size:14.5px;margin:0 0 6px}
+.pf pre.sheet{margin:0;background:#fff;color:#14161a;border:1px solid var(--line-2);border-radius:6px;padding:20px 24px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto;min-height:160px}
+.pf pre.sheet:focus-visible{outline:3px solid var(--focus)}
+"""
+
+PF_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print-Form Previewer \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="pf">
+<div class="rhead"><h1>Print-Form Previewer</h1>
+<p>Drop in a form template and its sample data, see the page as it would print, and read a checklist of everything that would go wrong on paper: a missing value, a name cut off, a date in the wrong format, totals that do not add up. Everything runs in this page. Nothing is uploaded.</p></div>
+<div class="pf-grid">
+ <div><label for="tpl">Start from a template</label><select id="tpl"></select><p class="hint">Choosing one fills both boxes below with made-up text.</p></div>
+</div>
+<div class="pf-grid">
+ <div><label for="tmpl">Template text</label><textarea id="tmpl" spellcheck="false" aria-describedby="syn"></textarea><p class="hint" id="syn">Placeholders: {{{{name}}}}, {{{{name!}}}} required, {{{{name:20}}}} width, {{{{name:&gt;10}}}} right-aligned, {{{{name|money}}}}, {{{{name|date}}}}, {{{{name|upper}}}}. A line with only {{{{#items}}}} or {{{{/items}}}} repeats the lines between.</p></div>
+ <div><label for="data">Sample data (JSON)</label><textarea id="data" spellcheck="false"></textarea><p class="hint">One JSON object. Lists of rows fill a repeated block.</p></div>
+</div>
+<div class="acts"><button class="btn primary" id="run" type="button">Preview Form</button><button class="btn" id="sample" type="button">Load a Sample</button><button class="btn" id="dl" type="button" disabled>Download Checklist</button></div>
+<div id="out" role="status" aria-live="polite"></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Print-Form Previewer</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>Forms that look fine on screen fail on paper. This page renders the form the way a printer would, then checks it.</p>
+  <ul>
+   <li><b>Nine rules:</b> the template reads, every placeholder has data, required fields are filled, nothing is cut off, dates and money are written correctly, totals add up, the form fits one page, and no data is left unused.</li>
+   <li><b>Samples:</b> four made-up forms. Three carry mistakes added by hand; the checklist finds each one.</li>
+   <li><b>Private:</b> nothing is sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+PF_SCRIPT = REPORTS_SCRIPT + """
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},P=window.PrintForm,state={result:null,lib:null},si=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var WORD={pass:'\\u2713 Pass',fail:'\\u2717 Fail',na:'\\u2013 Not Applicable'};
+function check(){
+  var r=P.run($('#tmpl').value,$('#data').value);state.result=r;$('#dl').disabled=false;
+  var h='<p class="summary" id="summary">'+(r.ok?(r.failed?r.failed+' of '+r.rules.length+' rules failed.':'All '+r.rules.length+' rules passed.'):'The form could not be previewed. Fix the first rule below.')+'</p>';
+  h+='<h2 style="font-size:18px;margin:18px 0 8px">Checklist</h2><div class="wrap" tabindex="0" role="region" aria-label="Checklist"><table class="rt"><thead><tr><th scope="col">Rule</th><th scope="col">Result</th><th scope="col">What to fix</th></tr></thead><tbody>';
+  r.rules.forEach(function(x){h+='<tr data-rule="'+x.id+'"><th scope="row">'+esc(x.label)+'</th><td class="res '+x.status+'">'+WORD[x.status]+'</td><td>'+(x.status==='fail'||x.status==='na'?'<ul class="det">'+x.detail.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul>':'')+'</td></tr>'});
+  h+='</tbody></table></div>';
+  if(r.ok){h+='<h2 style="font-size:18px;margin:22px 0 8px">Preview</h2>';
+    r.pages.forEach(function(p,i){h+='<figure><figcaption>Page '+(i+1)+' of '+r.pages.length+'</figcaption><pre class="sheet" tabindex="0" role="region" aria-label="Page '+(i+1)+' of '+r.pages.length+'">'+esc(p.join('\\n'))+'</pre></figure>'})}
+  $('#out').innerHTML=h;
+}
+function setSample(s){$('#tpl').value=s.template;$('#tmpl').value=s.template_text||state.lib.templates[s.template].text;$('#data').value=JSON.stringify(s.data,null,2);check()}
+fetch('samples.json').then(function(r){if(!r.ok)throw new Error('samples.json answered '+r.status);return r.json()}).then(function(lib){
+  state.lib=lib;var sel=$('#tpl');
+  Object.keys(lib.templates).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=lib.templates[k].label;sel.appendChild(o)});
+  setSample(lib.samples[0]);si=1;
+}).catch(function(e){$('#out').innerHTML='<p class="err">The samples could not be loaded ('+esc(e.message)+'). You can still paste a template and data and press Preview Form.</p>'});
+$('#tpl').onchange=function(){var k=this.value,clean=state.lib.samples.filter(function(s){return s.template===k&&s.clean})[0];if(clean)setSample(clean);else{$('#tmpl').value=state.lib.templates[k].text;check()}};
+$('#run').onclick=check;
+$('#sample').onclick=function(){if(!state.lib)return;setSample(state.lib.samples[si%state.lib.samples.length]);si++};
+$('#dl').onclick=function(){if(!state.result)return;var b=new Blob([P.toText(state.result)],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='print-form-checklist.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+});
+"""
+
+PF_TEMPLATES = {
+    "work_order": ("Work Order Sheet", """APPLECROFT HEATING AND COOLING
+Work Order {{wo_id!:10}}                 Opened {{opened_date|date}}
+----------------------------------------------------------------
+Customer    {{customer!:24}}  {{city:20}}
+Equipment   {{equipment:48}}
+Technician  {{technician!:24}}
+Summary     {{summary:48}}
+----------------------------------------------------------------
+Description                    Qty      Price
+{{#items}}
+{{desc:28}} {{qty:>6}} {{price:>10|money}}
+{{/items}}
+----------------------------------------------------------------
+Signature ____________________   Date ____________
+"""),
+    "invoice": ("Invoice", """APPLECROFT HEATING AND COOLING                          INVOICE
+Invoice {{invoice_id!:10}}  Date {{invoice_date|date}}  Due {{due_date|date}}
+PO number {{po_number:12}}
+----------------------------------------------------------------
+Bill to  {{customer!:24}}  {{city:20}}
+----------------------------------------------------------------
+Description                    Qty      Price
+{{#items}}
+{{desc:28}} {{qty:>6}} {{price:>10|money}}
+{{/items}}
+----------------------------------------------------------------
+Subtotal {{subtotal:>10|money}}
+Tax 13%  {{tax:>10|money}}
+Total    {{total:>10|money}}
+"""),
+    "contract_letter": ("Contract Letter", """APPLECROFT HEATING AND COOLING
+Service Contract {{contract_id}}
+
+Dear {{customer!}},
+
+Thank you for choosing the {{plan}} plan. It runs from
+{{start_date|date}} to {{end_date|date}} for {{annual_price|money}} a year
+and includes {{visits_included}} maintenance visit(s).
+
+Sincerely,
+Applecroft Service Team
+"""),
+}
+
+
+def build_printform_page():
+    import sqlite3
+    target = site / "printform"
+    target.mkdir(exist_ok=True)
+    con = sqlite3.connect(root / "data" / "fixed" / "applecroft_fixed.sqlite")
+
+    def whole(x):
+        return int(x) if float(x).is_integer() else x
+    wo = con.execute("""SELECT w.wo_id, w.opened_date, cu.name, cu.city, i.item_type || ' (' || i.make || ' ' || i.model || ')', t.name, w.summary
+        FROM work_orders w JOIN customers cu ON cu.customer_id = w.customer_id JOIN service_items i ON i.service_item_id = w.service_item_id
+        JOIN technicians t ON t.technician_id = w.technician_id WHERE w.wo_id = 'WO00001'""").fetchone()
+    items = [{"desc": d, "qty": whole(q), "price": p} for d, q, p in con.execute("SELECT description, quantity, unit_price FROM wo_materials WHERE wo_id = 'WO00001' ORDER BY material_id")]
+    items += [{"desc": f"Labour ({whole(h)} hours)", "qty": whole(h), "price": r} for h, r in con.execute("SELECT hours, bill_rate FROM wo_labour WHERE wo_id = 'WO00001' ORDER BY labour_id")]
+    inv = con.execute("SELECT invoice_id, invoice_date, due_date, subtotal, tax, total FROM invoices WHERE wo_id = 'WO00001'").fetchone()
+    assert abs(sum(r["qty"] * r["price"] for r in items) - inv[3]) < 0.005, "the sample lines must add up to the invoice subtotal"
+    con_row = con.execute("SELECT c.contract_id, c.plan, c.start_date, c.end_date, c.annual_price, c.visits_included, cu.name FROM service_contracts c JOIN customers cu ON cu.customer_id = c.customer_id WHERE c.contract_id = 'SC001'").fetchone()
+    con.close()
+    wo_data = {"wo_id": wo[0], "opened_date": wo[1], "customer": wo[2], "city": wo[3], "equipment": wo[4], "technician": wo[5], "summary": wo[6], "items": items}
+    inv_data = {"invoice_id": inv[0], "invoice_date": inv[1], "due_date": inv[2], "po_number": "PO-1001", "customer": wo[2], "city": wo[3], "items": items, "subtotal": inv[3], "tax": inv[4], "total": inv[5]}
+    # the three seeded mistakes in the invoice: a due date in another format, a total $5 too high, a name too long for its field; the PO number is left out and a note is added that no field uses
+    bad_inv = dict(inv_data, due_date="02/02/2025", total=round(inv[5] + 5, 2), customer="Lakeshore Heights Community Association of Home Owners", internal_note="check with the office before sending")
+    del bad_inv["po_number"]
+    good_letter = {"contract_id": con_row[0], "customer": con_row[6], "plan": con_row[1], "start_date": con_row[2], "end_date": con_row[3], "annual_price": con_row[4], "visits_included": con_row[5]}
+    letter = dict(good_letter, end_date="Dec 31, 2025", annual_price="four hundred and eighty")
+    long_wo = dict(wo_data, items=items * 8)
+    samples = [
+        {"id": "work_order_clean", "template": "work_order", "label": "Work order, nothing wrong", "data": wo_data, "clean": True},
+        {"id": "invoice_seeded", "template": "invoice", "label": "Invoice with five seeded mistakes", "data": bad_inv},
+        {"id": "letter_seeded", "template": "contract_letter", "label": "Contract letter with four seeded mistakes", "data": letter,
+         "template_text": PF_TEMPLATES["contract_letter"][1].replace("{{customer!}}", "{{custmer!}}")},
+        {"id": "work_order_long", "template": "work_order", "label": "Work order that spills onto a second page", "data": long_wo},
+        {"id": "invoice_clean", "template": "invoice", "label": "Invoice, nothing wrong", "data": inv_data, "clean": True},
+        {"id": "letter_clean", "template": "contract_letter", "label": "Contract letter, nothing wrong", "data": good_letter, "clean": True},
+    ]
+    lib = {"templates": {k: {"label": v[0], "text": v[1]} for k, v in PF_TEMPLATES.items()}, "samples": samples}
+    (target / "samples.json").write_text(json.dumps(lib, indent=1) + "\n", encoding="utf-8")
+    page = PF_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + PF_CSS, script=PF_SCRIPT, shell=shell.open_shell("printform"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(samples)
+
+
 CROSS_CSS = """
 .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:18px 0 8px}
 .cc label,.cc .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
@@ -888,5 +1074,6 @@ write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
 print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
 print("wrote", build_crosscheck_page(), "cross-checker samples in", site / "crosscheck")
+print("wrote", build_printform_page(), "print-form samples in", site / "printform")
 print("wrote", build_renewals_page(), "renewal tracker panels in", site / "renewals" / "index.html")
 print("wrote", build_brief_page(), "morning brief panels in", site / "brief" / "index.html")

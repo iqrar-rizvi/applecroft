@@ -1,0 +1,393 @@
+{
+ "templates": {
+  "work_order": {
+   "label": "Work Order Sheet",
+   "text": "APPLECROFT HEATING AND COOLING\nWork Order {{wo_id!:10}}                 Opened {{opened_date|date}}\n----------------------------------------------------------------\nCustomer    {{customer!:24}}  {{city:20}}\nEquipment   {{equipment:48}}\nTechnician  {{technician!:24}}\nSummary     {{summary:48}}\n----------------------------------------------------------------\nDescription                    Qty      Price\n{{#items}}\n{{desc:28}} {{qty:>6}} {{price:>10|money}}\n{{/items}}\n----------------------------------------------------------------\nSignature ____________________   Date ____________\n"
+  },
+  "invoice": {
+   "label": "Invoice",
+   "text": "APPLECROFT HEATING AND COOLING                          INVOICE\nInvoice {{invoice_id!:10}}  Date {{invoice_date|date}}  Due {{due_date|date}}\nPO number {{po_number:12}}\n----------------------------------------------------------------\nBill to  {{customer!:24}}  {{city:20}}\n----------------------------------------------------------------\nDescription                    Qty      Price\n{{#items}}\n{{desc:28}} {{qty:>6}} {{price:>10|money}}\n{{/items}}\n----------------------------------------------------------------\nSubtotal {{subtotal:>10|money}}\nTax 13%  {{tax:>10|money}}\nTotal    {{total:>10|money}}\n"
+  },
+  "contract_letter": {
+   "label": "Contract Letter",
+   "text": "APPLECROFT HEATING AND COOLING\nService Contract {{contract_id}}\n\nDear {{customer!}},\n\nThank you for choosing the {{plan}} plan. It runs from\n{{start_date|date}} to {{end_date|date}} for {{annual_price|money}} a year\nand includes {{visits_included}} maintenance visit(s).\n\nSincerely,\nApplecroft Service Team\n"
+  }
+ },
+ "samples": [
+  {
+   "id": "work_order_clean",
+   "template": "work_order",
+   "label": "Work order, nothing wrong",
+   "data": {
+    "wo_id": "WO00001",
+    "opened_date": "2024-12-28",
+    "customer": "Quarry School Annex",
+    "city": "Applecroft",
+    "equipment": "make-up air unit (Birchwood G48)",
+    "technician": "Beth Kowalski",
+    "summary": "Emergency call: unit down",
+    "items": [
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     }
+    ]
+   },
+   "clean": true
+  },
+  {
+   "id": "invoice_seeded",
+   "template": "invoice",
+   "label": "Invoice with five seeded mistakes",
+   "data": {
+    "invoice_id": "INV00064",
+    "invoice_date": "2025-01-03",
+    "due_date": "02/02/2025",
+    "customer": "Lakeshore Heights Community Association of Home Owners",
+    "city": "Applecroft",
+    "items": [
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     }
+    ],
+    "subtotal": 781.24,
+    "tax": 101.56,
+    "total": 887.8,
+    "internal_note": "check with the office before sending"
+   }
+  },
+  {
+   "id": "letter_seeded",
+   "template": "contract_letter",
+   "label": "Contract letter with four seeded mistakes",
+   "data": {
+    "contract_id": "SC001",
+    "customer": "Ibrahim Grant",
+    "plan": "Basic",
+    "start_date": "2025-01-01",
+    "end_date": "Dec 31, 2025",
+    "annual_price": "four hundred and eighty",
+    "visits_included": 1
+   },
+   "template_text": "APPLECROFT HEATING AND COOLING\nService Contract {{contract_id}}\n\nDear {{custmer!}},\n\nThank you for choosing the {{plan}} plan. It runs from\n{{start_date|date}} to {{end_date|date}} for {{annual_price|money}} a year\nand includes {{visits_included}} maintenance visit(s).\n\nSincerely,\nApplecroft Service Team\n"
+  },
+  {
+   "id": "work_order_long",
+   "template": "work_order",
+   "label": "Work order that spills onto a second page",
+   "data": {
+    "wo_id": "WO00001",
+    "opened_date": "2024-12-28",
+    "customer": "Quarry School Annex",
+    "city": "Applecroft",
+    "equipment": "make-up air unit (Birchwood G48)",
+    "technician": "Beth Kowalski",
+    "summary": "Emergency call: unit down",
+    "items": [
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     },
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "invoice_clean",
+   "template": "invoice",
+   "label": "Invoice, nothing wrong",
+   "data": {
+    "invoice_id": "INV00064",
+    "invoice_date": "2025-01-03",
+    "due_date": "2025-02-02",
+    "po_number": "PO-1001",
+    "customer": "Quarry School Annex",
+    "city": "Applecroft",
+    "items": [
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     }
+    ],
+    "subtotal": 781.24,
+    "tax": 101.56,
+    "total": 882.8
+   },
+   "clean": true
+  },
+  {
+   "id": "letter_clean",
+   "template": "contract_letter",
+   "label": "Contract letter, nothing wrong",
+   "data": {
+    "contract_id": "SC001",
+    "customer": "Ibrahim Grant",
+    "plan": "Basic",
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31",
+    "annual_price": 480.0,
+    "visits_included": 1
+   },
+   "clean": true
+  }
+ ]
+}
