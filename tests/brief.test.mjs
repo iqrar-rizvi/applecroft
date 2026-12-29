@@ -80,13 +80,30 @@ test("buttons are 44px high, the page does not scroll sideways, and About opens 
   }
 });
 
-test("the status words use a different colour from the page background in both themes", async () => {
-  const { page, ctx } = await open("brief/");
+function lum(rgb) {
+  const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map((v) => { v = Number(v) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+test("the Green and Red words keep a contrast of at least 4.5 to 1 against the page in both themes", async () => {
+  const { page, ctx } = await open("brief/#problem");
   for (const theme of ["light", "dark"]) {
     await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-    const c = await page.locator("#panel-fixed .st.ok").first().evaluate((el) => getComputedStyle(el).color);
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    assert.notEqual(c, bg, theme);
+    for (const sel of [".st.ok", ".st.bad"]) {
+      const c = await page.locator("#panel-problem " + sel).first().evaluate((el) => getComputedStyle(el).color);
+      assert.ok(ratio(c, bg) >= 4.5, `${theme} ${sel}: ${c} on ${bg} is ${ratio(c, bg).toFixed(2)}`);
+    }
   }
+  await ctx.close();
+});
+
+test("changing the address from #problem to #fixed on the same page swaps the panel back", async () => {
+  const { page, ctx } = await open("brief/#problem");
+  assert.ok(await page.locator("#panel-problem").isVisible());
+  await page.evaluate(() => { location.hash = "#fixed"; });
+  await page.waitForFunction(() => document.querySelector("#panel-fixed") && !document.querySelector("#panel-fixed").hidden);
+  assert.equal(await page.locator("#b-fixed").getAttribute("aria-pressed"), "true");
   await ctx.close();
 });

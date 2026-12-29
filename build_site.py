@@ -355,6 +355,7 @@ table.rt tr:last-child td{border-bottom:0}
 table.rt td.n,table.rt th.n{text-align:right}
 .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
 .st.ok{color:var(--ok,#2e7d4f)}.st.bad{color:var(--accent)}
+:root[data-theme=dark] .st.ok{color:#5ccf8a}
 .more{margin:8px 0 0;color:var(--text-3);font-size:14px}
 .more a{color:var(--accent);text-underline-offset:3px}
 """
@@ -550,6 +551,8 @@ var $=function(s){return document.querySelector(s)};
 function show(which){['fixed','problem'].forEach(function(k){$('#panel-'+k).hidden=k!==which;$('#b-'+k).setAttribute('aria-pressed',k===which?'true':'false')});
  try{history.replaceState(null,'',which==='problem'?'#problem':'#fixed')}catch(e){}}
 $('#b-fixed').onclick=function(){show('fixed')};$('#b-problem').onclick=function(){show('problem')};
+function fromHash(){show((location.hash||'')==='#problem'?'problem':'fixed')}
+window.addEventListener('hashchange',fromHash);
 if((location.hash||'')==='#problem')show('problem');
 })();
 """
@@ -596,6 +599,7 @@ CROSS_CSS = """
 .cc .only input{width:20px;height:20px}
 .cc td.why{min-width:18rem}
 .cc td.pass{color:var(--ok,#2e7d4f);font-weight:600;white-space:nowrap}
+:root[data-theme=dark] .cc td.pass{color:#5ccf8a}
 .cc td.fail{color:var(--accent);font-weight:600;white-space:nowrap}
 """
 

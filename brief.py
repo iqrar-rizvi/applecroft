@@ -50,8 +50,8 @@ def line(section, kind, label, found, detail, source):
 
 def open_jobs_line(con):
     asof = check.as_of(con)
-    rows = con.execute("""SELECT wo_id, opened_date, CAST(julianday(?) - julianday(opened_date) AS INTEGER) FROM work_orders
-        WHERE status IN ('scheduled', 'in_progress') AND julianday(?) - julianday(opened_date) > ? ORDER BY opened_date, wo_id""", (asof, asof, OPEN_JOB_DAYS)).fetchall()
+    rows = con.execute("""SELECT wo_id, opened_date FROM work_orders
+        WHERE status IN ('scheduled', 'in_progress') AND julianday(?) - julianday(opened_date) > ? ORDER BY opened_date, wo_id""", (asof, OPEN_JOB_DAYS)).fetchall()
     detail = (f"{len(rows)} jobs have been open more than {OPEN_JOB_DAYS} days. Oldest: {rows[0][0]}, opened {rows[0][1]}." if rows
               else f"No job has been open more than {OPEN_JOB_DAYS} days.")
     return line("Open Jobs", "work", f"Jobs open more than {OPEN_JOB_DAYS} days", len(rows), detail, "plain rule on work_orders")
@@ -61,7 +61,7 @@ def quote_line(con):
     asof = check.as_of(con)
     rows = con.execute("""SELECT rec_id, estimate_amount FROM service_recommendations WHERE status = 'not_quoted'
         AND julianday(?) - julianday(recommended_date) > ? ORDER BY rec_id""", (asof, QUOTE_DAYS)).fetchall()
-    worth = check.cents(sum(r[1] for r in rows))
+    worth = check.cents(sum(r[1] or 0 for r in rows))
     detail = (f"{len(rows)} recommendations worth {check.money(worth)} have waited more than {QUOTE_DAYS} days with no quote." if rows
               else f"Every recommendation has a quote within {QUOTE_DAYS} days.")
     return line("Follow-Ups", "work", f"Recommendations with no quote after {QUOTE_DAYS} days", len(rows), detail, "reports.py: Service Recommendations Not Yet Quoted")
