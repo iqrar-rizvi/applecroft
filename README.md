@@ -4,7 +4,7 @@ A made-up heating and cooling company with a year of made-up data, five seeded p
 
 Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
-**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
 The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
 
@@ -53,8 +53,10 @@ python check.py data/problem/applecroft_problem.sqlite --json output/checks_prob
 python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
 python reports.py data/fixed/applecroft_fixed.sqlite --json output/reports_fixed.json   # the report library, with tie-outs
 python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || true   # exits 1: two tie-outs do not balance here
+python brief.py data/fixed/applecroft_fixed.sqlite --json output/brief_fixed.json   # the morning brief: green and red lines
+python brief.py data/problem/applecroft_problem.sqlite --json output/brief_problem.json || true   # exits 1: six data lines are red
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite   # exits 1: four differences
-python -m unittest discover -s tests                 # 80 tests, about 20 seconds
+python -m unittest discover -s tests                 # 92 tests, about 40 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -63,7 +65,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-npm test                            # 57 browser and logic tests (page.test.mjs and crosscheck.test.mjs)
+npm test                            # 62 browser and logic tests (page, crosscheck and brief)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -119,6 +121,7 @@ check.py               the checks, console summary, JSON output
 view_model.py          turns the two check files into one model for the page (output/view_model.json)
 build_site.py          copies that model to site/, builds the SOP pages and the Reports page
 reportcheck.py         checks a report CSV against the SQL that should produce it
+brief.py               the service-manager morning brief: one green or red line per check, console summary, JSON output
 reports.py             the report library: four reports with tie-outs, console summary, JSON output
 extras.py              the four extra tables (recommendations, comments, discounts, contract visits)
 build_reports.py       writes output/applecroft_results.xlsx, applecroft_report.html and applecroft_report.pdf from the same model
@@ -131,6 +134,8 @@ tests/test_view_model.py  17 tests: the model matches the checks, the short caus
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
+tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
+tests/brief.test.mjs   5 browser tests: Green and Red in words, the fixed and problem panels, 44px buttons, About, both themes
 tests/crosscheck.test.mjs  16 tests: the CSV reader, export detection, the 11 seeded gaps, totals that tie out, the samples known mistakes, the download, and six review cases (ragged rows, odd ids, bad totals, status case, dates, formula cells)
 tests/page.test.mjs    41 browser tests (six of them for the Reports page, the Cross-Checker and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/
@@ -188,6 +193,20 @@ Columns match by name (case and spacing ignored); rows match on `--key` (the fir
 | Service contracts | annual price above zero; at least one visit; end date after start date; contract id appears once | lines; sum of annual price |
 
 The export type is picked from the column names (change it if that is wrong). On the real problem export the work order rules find exactly the 11 seeded data entry gaps (6 no technician, 5 no service item); every line of the invoice and contract exports passes. **Load a Sample** cycles through three small files built by `build_site.py` (`site/crosscheck/samples/`): work orders from the problem data, 40 invoices with three mistakes added by hand (tax, total, due date; the total does not tie out), and 30 contracts with two mistakes. The rules live in `site/crosscheck/logic.js` with no libraries, and `tests/crosscheck.test.mjs` runs them without a browser.
+
+## The service-manager morning brief
+
+`site/brief/` is one page for the start of the day, and `python brief.py <database>` prints the same lines. Each line is a check that already exists (the ten in `check.py`, plus the tie-outs of the four reports) or one of two plain rules, and each is shown as Green or Red in words, never by colour alone. The page also shows three plain figures with no colour: open jobs, what customers still owe, and the date the data stops.
+
+| Section | Lines | Kind |
+|---|---|---|
+| Open Jobs | jobs still scheduled or in progress more than 14 days after they were opened | work |
+| Money | completed jobs with no invoice; contracts that cost more than they bring in; invoices open after 60 days; billed, collected and open-balance tie-outs; payments match invoices | data |
+| Hours | paid hours close to job hours; payroll hours tie to time records | data |
+| Data Gaps | completed jobs missing a technician or service item; the report library's tie-outs balance | data |
+| Follow-Ups | recommendations with no quote after 90 days | work |
+
+A **data** line says the records cannot be trusted; a **work** line says something needs chasing even though the records are fine. That is why the fixed data reads "11 of 11 data lines are green. 1 work line to chase." (40 recommendations worth $57,919.87 have waited more than 90 days) and the problem data reads "5 of 11 data lines are green, 6 red". The command exits 1 only when a data line is red. The two plain rules are tested at their edges: exactly 14 days open is green and 15 is red, exactly 90 days without a quote is green and 91 is red.
 
 ## Excel and PDF
 
