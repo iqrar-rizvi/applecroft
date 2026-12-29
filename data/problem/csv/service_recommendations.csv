@@ -1,0 +1,183 @@
+rec_id,wo_id,service_item_id,recommended_date,description,estimate_amount,status,quoted_date
+REC0001,WO00014,SI0076,2025-01-02,Clean the evaporator coil,417.56,declined,2025-01-07
+REC0002,WO00022,SI0226,2025-01-02,Clean the evaporator coil,457.78,declined,2025-01-13
+REC0003,WO00032,SI0184,2025-01-03,Replace the run capacitor and contactor,398.2,declined,2025-01-13
+REC0004,WO00048,SI0278,2025-01-04,Replace the run capacitor and contactor,356.47,declined,2025-01-15
+REC0005,WO00058,SI0158,2025-01-05,Seal and rebalance the supply ducts,712.13,not_quoted,
+REC0006,WO00068,SI0231,2025-01-06,Clean the evaporator coil,385.11,not_quoted,
+REC0007,WO00077,SI0006,2025-01-08,Replace the run capacitor and contactor,183.7,not_quoted,
+REC0008,WO00092,SI0152,2025-01-09,Add a condensate safety switch,241.9,approved,2025-01-13
+REC0009,WO00102,SI0009,2025-01-10,Replace the run capacitor and contactor,206.15,declined,2025-01-13
+REC0010,WO00105,SI0153,2025-01-10,Replace the flame sensor and igniter,367.3,not_quoted,
+REC0011,WO00124,SI0226,2025-01-12,Replace the furnace,5495.09,quoted,2025-01-14
+REC0012,WO00132,SI0147,2025-01-13,Add a condensate safety switch,190.04,approved,2025-01-17
+REC0013,WO00135,SI0234,2025-01-13,Replace the heat exchanger,4430.11,not_quoted,
+REC0014,WO00151,SI0127,2025-01-15,Replace the run capacitor and contactor,267.76,quoted,2025-01-27
+REC0015,WO00156,SI0285,2025-01-15,Replace the furnace,8111.42,not_quoted,
+REC0016,WO00163,SI0250,2025-01-16,Add a condensate safety switch,197.27,approved,2025-01-24
+REC0017,WO00169,SI0139,2025-01-17,Replace the thermostat with a Wi-Fi model,317.12,quoted,2025-01-27
+REC0018,WO00198,SI0009,2025-01-21,Add a condensate safety switch,218.39,not_quoted,
+REC0019,WO00199,SI0041,2025-01-21,Replace the thermostat with a Wi-Fi model,497.78,approved,2025-01-26
+REC0020,WO00216,SI0263,2025-01-23,Seal and rebalance the supply ducts,807.2,quoted,2025-01-25
+REC0021,WO00221,SI0220,2025-01-24,Seal and rebalance the supply ducts,847.67,quoted,2025-01-28
+REC0022,WO00231,SI0249,2025-01-25,Replace the run capacitor and contactor,214.0,not_quoted,
+REC0023,WO00270,SI0218,2025-01-31,Clean the evaporator coil,226.11,not_quoted,
+REC0024,WO00301,SI0225,2025-02-04,Replace the blower motor,1084.58,quoted,2025-02-10
+REC0025,WO00307,SI0075,2025-02-06,Seal and rebalance the supply ducts,1164.13,not_quoted,
+REC0026,WO00312,SI0213,2025-02-06,Replace the thermostat with a Wi-Fi model,494.67,quoted,2025-02-16
+REC0027,WO00346,SI0115,2025-02-10,Replace the blower motor,659.79,quoted,2025-02-14
+REC0028,WO00347,SI0140,2025-02-10,Replace the thermostat with a Wi-Fi model,517.69,declined,2025-02-22
+REC0029,WO00364,SI0059,2025-02-13,Clean the evaporator coil,340.08,approved,2025-02-23
+REC0030,WO00365,SI0095,2025-02-13,Replace the flame sensor and igniter,287.73,approved,2025-02-16
+REC0031,WO00372,SI0117,2025-02-14,Add a condensate safety switch,175.59,declined,2025-02-22
+REC0032,WO00373,SI0127,2025-02-14,Clean the evaporator coil,440.15,not_quoted,
+REC0033,WO00374,SI0138,2025-02-14,Clean the evaporator coil,374.66,quoted,2025-02-20
+REC0034,WO00375,SI0231,2025-02-14,Clean the evaporator coil,447.08,approved,2025-02-16
+REC0035,WO00384,SI0208,2025-02-16,Replace the heat exchanger,4695.94,quoted,2025-02-24
+REC0036,WO00399,SI0122,2025-02-19,Add a condensate safety switch,236.81,not_quoted,
+REC0037,WO00400,SI0209,2025-02-19,Replace the blower motor,802.46,approved,2025-02-22
+REC0038,WO00423,SI0179,2025-02-22,Replace the furnace,6745.91,quoted,2025-02-27
+REC0039,WO00434,SI0127,2025-02-24,Clean the evaporator coil,447.11,not_quoted,
+REC0040,WO00436,SI0280,2025-02-24,Replace the run capacitor and contactor,308.95,not_quoted,
+REC0041,WO00443,SI0064,2025-02-26,Seal and rebalance the supply ducts,1023.52,quoted,2025-03-05
+REC0042,WO00447,SI0132,2025-02-26,Replace the thermostat with a Wi-Fi model,302.93,declined,2025-03-03
+REC0043,WO00452,SI0262,2025-02-26,Seal and rebalance the supply ducts,583.24,quoted,2025-03-02
+REC0044,WO00461,SI0084,2025-02-28,Replace the flame sensor and igniter,226.11,not_quoted,
+REC0045,WO00466,SI0157,2025-02-28,Add a condensate safety switch,228.36,quoted,2025-03-05
+REC0046,WO00505,SI0094,2025-03-06,Add a condensate safety switch,213.57,quoted,2025-03-10
+REC0047,WO00514,SI0244,2025-03-07,Replace the run capacitor and contactor,294.44,declined,2025-03-10
+REC0048,WO00521,SI0132,2025-03-09,Replace the heat exchanger,3827.62,approved,2025-03-18
+REC0049,WO00522,SI0240,2025-03-09,Replace the thermostat with a Wi-Fi model,489.74,approved,2025-03-13
+REC0050,WO00542,SI0263,2025-03-12,Add a condensate safety switch,218.84,approved,2025-03-19
+REC0051,WO00566,SI0287,2025-03-15,Clean the evaporator coil,312.7,declined,2025-03-24
+REC0052,WO00582,SI0237,2025-03-18,Replace the heat exchanger,4347.3,approved,2025-03-30
+REC0053,WO00587,SI0225,2025-03-19,Replace the blower motor,1029.89,declined,2025-03-20
+REC0054,WO00592,SI0182,2025-03-20,Seal and rebalance the supply ducts,1178.69,declined,2025-03-21
+REC0055,WO00601,SI0194,2025-03-21,Replace the flame sensor and igniter,282.34,approved,2025-03-30
+REC0056,WO00610,SI0093,2025-03-22,Replace the blower motor,867.38,not_quoted,
+REC0057,WO00635,SI0262,2025-03-27,Clean the evaporator coil,478.37,approved,2025-04-05
+REC0058,WO00684,SI0292,2025-04-03,Seal and rebalance the supply ducts,1195.57,approved,2025-04-14
+REC0059,WO00759,SI0256,2025-04-14,Clean the evaporator coil,296.68,quoted,2025-04-18
+REC0060,WO00763,SI0283,2025-04-15,Replace the run capacitor and contactor,256.16,declined,2025-04-21
+REC0061,WO00787,SI0296,2025-04-18,Add a condensate safety switch,220.16,not_quoted,
+REC0062,WO00809,SI0137,2025-04-21,Add a condensate safety switch,154.93,quoted,2025-04-28
+REC0063,WO00814,SI0156,2025-04-22,Replace the furnace,7954.21,quoted,2025-04-26
+REC0064,WO00815,SI0171,2025-04-22,Add a condensate safety switch,166.8,not_quoted,
+REC0065,WO00828,SI0078,2025-04-25,Replace the heat exchanger,3757.42,not_quoted,
+REC0066,WO00838,SI0263,2025-04-26,Replace the thermostat with a Wi-Fi model,444.4,not_quoted,
+REC0067,WO00845,SI0083,2025-04-28,Replace the furnace,6040.52,declined,2025-05-03
+REC0068,WO00859,SI0290,2025-04-30,Replace the blower motor,895.37,approved,2025-05-08
+REC0069,WO00871,SI0218,2025-05-02,Clean the evaporator coil,322.44,quoted,2025-05-11
+REC0070,WO00878,SI0268,2025-05-03,Seal and rebalance the supply ducts,929.98,not_quoted,
+REC0071,WO00902,SI0208,2025-05-07,Seal and rebalance the supply ducts,668.82,approved,2025-05-12
+REC0072,WO00906,SI0039,2025-05-08,Replace the blower motor,823.35,approved,2025-05-19
+REC0073,WO00910,SI0176,2025-05-08,Seal and rebalance the supply ducts,747.48,approved,2025-05-18
+REC0074,WO00963,SI0237,2025-05-16,Replace the heat exchanger,5042.81,approved,2025-05-27
+REC0075,WO00964,SI0294,2025-05-16,Replace the flame sensor and igniter,200.67,quoted,2025-05-25
+REC0076,WO00971,SI0188,2025-05-18,Replace the blower motor,1304.32,not_quoted,
+REC0077,WO00979,SI0194,2025-05-19,Replace the furnace,7082.33,declined,2025-05-25
+REC0078,WO00982,SI0015,2025-05-20,Replace the blower motor,1228.24,declined,2025-05-27
+REC0079,WO00992,SI0176,2025-05-22,Add a condensate safety switch,150.19,not_quoted,
+REC0080,WO01011,SI0219,2025-05-24,Replace the furnace,7948.18,not_quoted,
+REC0081,WO01022,SI0224,2025-05-25,Replace the heat exchanger,4389.42,quoted,2025-06-01
+REC0082,WO01044,SI0267,2025-05-29,Replace the flame sensor and igniter,289.73,quoted,2025-06-04
+REC0083,WO01049,SI0263,2025-05-30,Add a condensate safety switch,216.34,approved,2025-06-10
+REC0084,WO01066,SI0274,2025-06-02,Clean the evaporator coil,261.95,quoted,2025-06-14
+REC0085,WO01068,SI0127,2025-06-03,Replace the flame sensor and igniter,306.12,not_quoted,
+REC0086,WO01077,SI0157,2025-06-04,Replace the heat exchanger,3966.84,approved,2025-06-10
+REC0087,WO01079,SI0244,2025-06-04,Replace the run capacitor and contactor,340.64,quoted,2025-06-14
+REC0088,WO01098,SI0127,2025-06-07,Replace the furnace,7340.21,declined,2025-06-14
+REC0089,WO01100,SI0212,2025-06-07,Replace the blower motor,995.38,declined,2025-06-13
+REC0090,WO01107,SI0116,2025-06-08,Add a condensate safety switch,233.23,not_quoted,
+REC0091,WO01133,SI0208,2025-06-12,Replace the flame sensor and igniter,352.99,not_quoted,
+REC0092,WO01154,SI0071,2025-06-15,Replace the thermostat with a Wi-Fi model,266.92,not_quoted,
+REC0093,WO01156,SI0202,2025-06-15,Add a condensate safety switch,198.44,not_quoted,
+REC0094,WO01178,SI0281,2025-06-19,Replace the furnace,8245.27,approved,2025-06-27
+REC0095,WO01183,SI0181,2025-06-20,Replace the heat exchanger,4101.57,quoted,2025-06-27
+REC0096,WO01225,SI0255,2025-06-26,Replace the run capacitor and contactor,375.13,not_quoted,
+REC0097,WO01247,SI0262,2025-06-29,Replace the run capacitor and contactor,334.56,quoted,2025-07-10
+REC0098,WO01253,SI0127,2025-06-30,Seal and rebalance the supply ducts,678.55,declined,2025-07-12
+REC0099,WO01270,SI0076,2025-07-02,Replace the flame sensor and igniter,260.31,approved,2025-07-04
+REC0100,WO01272,SI0195,2025-07-02,Replace the heat exchanger,4038.09,not_quoted,
+REC0101,WO01279,SI0157,2025-07-03,Replace the heat exchanger,3004.13,quoted,2025-07-15
+REC0102,WO01295,SI0197,2025-07-06,Replace the thermostat with a Wi-Fi model,318.39,quoted,2025-07-18
+REC0103,WO01297,SI0279,2025-07-06,Seal and rebalance the supply ducts,498.86,not_quoted,
+REC0104,WO01302,SI0142,2025-07-07,Replace the thermostat with a Wi-Fi model,286.46,not_quoted,
+REC0105,WO01319,SI0244,2025-07-09,Replace the heat exchanger,4577.06,not_quoted,
+REC0106,WO01321,SI0072,2025-07-10,Replace the flame sensor and igniter,294.36,approved,2025-07-15
+REC0107,WO01324,SI0243,2025-07-10,Clean the evaporator coil,384.26,quoted,2025-07-22
+REC0108,WO01358,SI0004,2025-07-15,Replace the flame sensor and igniter,250.35,declined,2025-07-21
+REC0109,WO01402,SI0040,2025-07-21,Add a condensate safety switch,163.02,declined,2025-07-24
+REC0110,WO01410,SI0121,2025-07-22,Seal and rebalance the supply ducts,698.7,not_quoted,
+REC0111,WO01422,SI0285,2025-07-23,Replace the furnace,7406.47,approved,2025-07-29
+REC0112,WO01425,SI0133,2025-07-24,Replace the flame sensor and igniter,355.77,declined,2025-07-31
+REC0113,WO01487,SI0107,2025-08-04,Replace the heat exchanger,2813.61,declined,2025-08-16
+REC0114,WO01497,SI0237,2025-08-05,Add a condensate safety switch,195.63,quoted,2025-08-16
+REC0115,WO01501,SI0126,2025-08-06,Replace the heat exchanger,4849.72,not_quoted,
+REC0116,WO01538,SI0189,2025-08-10,Replace the blower motor,762.77,declined,2025-08-20
+REC0117,WO01543,SI0127,2025-08-11,Replace the furnace,6501.82,quoted,2025-08-14
+REC0118,WO01546,SI0224,2025-08-11,Replace the blower motor,1231.2,approved,2025-08-18
+REC0119,WO01564,SI0196,2025-08-14,Replace the run capacitor and contactor,230.31,declined,2025-08-23
+REC0120,WO01569,SI0257,2025-08-14,Replace the flame sensor and igniter,250.85,declined,2025-08-18
+REC0121,WO01571,SI0036,2025-08-15,Replace the run capacitor and contactor,296.08,quoted,2025-08-26
+REC0122,WO01583,SI0019,2025-08-17,Replace the blower motor,1089.95,not_quoted,
+REC0123,WO01584,SI0084,2025-08-17,Replace the blower motor,1234.46,declined,2025-08-27
+REC0124,WO01601,SI0138,2025-08-19,Add a condensate safety switch,218.65,quoted,2025-08-30
+REC0125,WO01627,SI0181,2025-08-22,Replace the furnace,6051.36,approved,2025-09-02
+REC0126,WO01634,SI0117,2025-08-23,Replace the thermostat with a Wi-Fi model,435.64,approved,2025-09-01
+REC0127,WO01638,SI0015,2025-08-24,Replace the run capacitor and contactor,419.12,approved,2025-08-25
+REC0128,WO01647,SI0190,2025-08-25,Replace the run capacitor and contactor,354.02,approved,2025-08-27
+REC0129,WO01650,SI0219,2025-08-25,Clean the evaporator coil,335.23,quoted,2025-09-03
+REC0130,WO01657,SI0296,2025-08-27,Add a condensate safety switch,238.42,declined,2025-09-01
+REC0131,WO01664,SI0162,2025-08-29,Add a condensate safety switch,157.98,not_quoted,
+REC0132,WO01706,SI0196,2025-09-06,Clean the evaporator coil,411.6,approved,2025-09-12
+REC0133,WO01709,SI0290,2025-09-06,Clean the evaporator coil,267.88,approved,2025-09-12
+REC0134,WO01727,SI0209,2025-09-09,Replace the run capacitor and contactor,402.8,approved,2025-09-18
+REC0135,WO01739,SI0127,2025-09-11,Replace the heat exchanger,2826.5,declined,2025-09-12
+REC0136,WO01745,SI0021,2025-09-12,Replace the heat exchanger,4695.67,declined,2025-09-15
+REC0137,WO01755,SI0155,2025-09-13,Add a condensate safety switch,213.4,not_quoted,
+REC0138,WO01756,SI0194,2025-09-13,Seal and rebalance the supply ducts,954.03,quoted,2025-09-24
+REC0139,WO01764,SI0004,2025-09-15,Replace the furnace,7735.44,approved,2025-09-22
+REC0140,WO01765,SI0070,2025-09-15,Seal and rebalance the supply ducts,821.47,quoted,2025-09-20
+REC0141,WO01774,SI0233,2025-09-16,Replace the furnace,4839.03,approved,2025-09-25
+REC0142,WO01789,SI0026,2025-09-19,Clean the evaporator coil,479.52,quoted,2025-09-29
+REC0143,WO01824,SI0147,2025-09-25,Replace the run capacitor and contactor,320.38,approved,2025-10-07
+REC0144,WO01833,SI0159,2025-09-27,Replace the furnace,6316.46,not_quoted,
+REC0145,WO01841,SI0270,2025-09-28,Replace the run capacitor and contactor,418.12,quoted,2025-10-10
+REC0146,WO01885,SI0033,2025-10-05,Replace the run capacitor and contactor,251.34,not_quoted,
+REC0147,WO01901,SI0263,2025-10-06,Replace the heat exchanger,3098.54,approved,2025-10-08
+REC0148,WO01909,SI0077,2025-10-08,Replace the flame sensor and igniter,278.25,approved,2025-10-16
+REC0149,WO01914,SI0221,2025-10-08,Replace the furnace,8133.01,declined,2025-10-15
+REC0150,WO01932,SI0088,2025-10-10,Replace the flame sensor and igniter,334.73,not_quoted,
+REC0151,WO01940,SI0059,2025-10-11,Replace the blower motor,1287.76,declined,2025-10-13
+REC0152,WO01955,SI0157,2025-10-12,Seal and rebalance the supply ducts,1226.92,declined,2025-10-16
+REC0153,WO01968,SI0212,2025-10-14,Replace the flame sensor and igniter,311.88,approved,2025-10-24
+REC0154,WO01977,SI0268,2025-10-15,Replace the thermostat with a Wi-Fi model,301.44,quoted,2025-10-16
+REC0155,WO01979,SI0108,2025-10-16,Replace the flame sensor and igniter,212.44,not_quoted,
+REC0156,WO01992,SI0295,2025-10-17,Replace the heat exchanger,3938.04,approved,2025-10-22
+REC0157,WO02000,SI0107,2025-10-19,Replace the furnace,6006.34,approved,2025-10-26
+REC0158,WO02021,SI0012,2025-10-23,Replace the thermostat with a Wi-Fi model,449.7,approved,2025-11-03
+REC0159,WO02023,SI0070,2025-10-23,Clean the evaporator coil,467.6,not_quoted,
+REC0160,WO02046,SI0226,2025-10-26,Replace the blower motor,698.55,not_quoted,
+REC0161,WO02052,SI0085,2025-10-28,Replace the heat exchanger,3609.14,approved,2025-11-08
+REC0162,WO02060,SI0060,2025-10-29,Clean the evaporator coil,361.26,quoted,2025-11-04
+REC0163,WO02119,SI0273,2025-11-07,Replace the blower motor,1145.73,approved,2025-11-18
+REC0164,WO02120,SI0290,2025-11-07,Clean the evaporator coil,402.83,approved,2025-11-16
+REC0165,WO02128,SI0108,2025-11-09,Replace the heat exchanger,4509.85,not_quoted,
+REC0166,WO02139,SI0005,2025-11-12,Replace the thermostat with a Wi-Fi model,402.58,declined,2025-11-19
+REC0167,WO02156,SI0189,2025-11-14,Replace the furnace,5396.31,not_quoted,
+REC0168,WO02164,SI0208,2025-11-16,Seal and rebalance the supply ducts,667.98,not_quoted,
+REC0169,WO02174,SI0209,2025-11-17,Clean the evaporator coil,472.4,quoted,2025-11-27
+REC0170,WO02203,SI0157,2025-11-23,Replace the furnace,8300.74,approved,2025-11-25
+REC0171,WO02242,SI0212,2025-11-28,Seal and rebalance the supply ducts,1042.48,approved,2025-12-07
+REC0172,WO02271,SI0164,2025-12-03,Replace the furnace,7193.27,approved,2025-12-07
+REC0173,WO02279,SI0209,2025-12-04,Replace the run capacitor and contactor,263.07,not_quoted,
+REC0174,WO02288,SI0188,2025-12-05,Replace the blower motor,924.18,declined,2025-12-09
+REC0175,WO02297,SI0085,2025-12-07,Clean the evaporator coil,476.63,quoted,2025-12-17
+REC0176,WO02307,SI0157,2025-12-09,Clean the evaporator coil,256.47,quoted,2025-12-21
+REC0177,WO02321,SI0082,2025-12-11,Add a condensate safety switch,148.07,approved,2025-12-19
+REC0178,WO02363,SI0231,2025-12-18,Replace the furnace,5997.76,not_quoted,
+REC0179,WO02367,SI0232,2025-12-19,Replace the run capacitor and contactor,376.47,declined,2025-12-20
+REC0180,WO02369,SI0033,2025-12-20,Seal and rebalance the supply ducts,539.6,quoted,2025-12-21
+REC0181,WO02385,SI0208,2025-12-22,Replace the thermostat with a Wi-Fi model,442.65,quoted,2025-12-31
+REC0182,WO02438,SI0169,2025-12-30,Replace the flame sensor and igniter,345.03,quoted,2025-12-31

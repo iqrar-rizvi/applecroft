@@ -33,6 +33,10 @@ About 12 months (2025-01-01 to 2025-12-31). The data builds the same way every t
 | payments | money received, some in two parts | 2,927 |
 | payroll_pays | pay twice a month, hours and gross pay | 273 |
 | time_records | job time and travel time, per technician per day | 4,912 |
+| service_recommendations | repairs a technician recommended at the end of a job, and whether anyone quoted them | 182 |
+| wo_comments | what technicians wrote on the jobs they closed | 1,091 |
+| wo_discounts | discounts taken off job prices, with the list price and the reason | 140 |
+| contract_visits | each maintenance visit a contract includes, and whether it happened | 141 |
 
 Two versions of the same business:
 
@@ -47,7 +51,9 @@ You need Python 3.12. Nothing else to install.
 python generate.py                                   # builds data/problem and data/fixed (SQLite and CSV)
 python check.py data/problem/applecroft_problem.sqlite --json output/checks_problem.json
 python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
-python -m unittest discover -s tests                 # 51 tests, about 15 seconds
+python reports.py data/fixed/applecroft_fixed.sqlite --json output/reports_fixed.json   # the report library, with tie-outs
+python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || true   # exits 1: two tie-outs do not balance here
+python -m unittest discover -s tests                 # 62 tests, about 20 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -56,7 +62,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-node --test tests/page.test.mjs     # 21 tests
+node --test tests/page.test.mjs     # 24 tests
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -110,26 +116,44 @@ A quick calculation can go wrong here. If invoices are joined straight to paymen
 generate.py            builds the data (seeded), seeds the problems
 check.py               the checks, console summary, JSON output
 view_model.py          turns the two check files into one model for the page (output/view_model.json)
-build_site.py          copies that model to site/ and builds the SOP pages
+build_site.py          copies that model to site/, builds the SOP pages and the Reports page
+reports.py             the report library: four reports with tie-outs, console summary, JSON output
+extras.py              the four extra tables (recommendations, comments, discounts, contract visits)
 build_reports.py       writes output/applecroft_results.xlsx, applecroft_report.html and applecroft_report.pdf from the same model
 tools/make_pdf.mjs     prints the report to PDF with Chromium (Playwright)
 serve.py               serves site/ on this computer only
 sops/                  five SOP notes in Markdown, one per fault (the source)
-site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page)
+site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
 tests/test_view_model.py  16 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
-tests/page.test.mjs    21 browser tests: cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
+tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
+tests/page.test.mjs    24 browser tests (three for the Reports page and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/
 data/problem/          applecroft_problem.sqlite and csv/
 data/fixed/            applecroft_fixed.sqlite and csv/
 data/problems.json     the five problems, with illustrative causes and fixes, and the seeded ids
-output/                checks_problem.json, checks_fixed.json
+output/                checks_problem.json, checks_fixed.json, reports_problem.json, reports_fixed.json
 ```
 
 ## SOP notes
 
-Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`. Both pages open inside the portfolio's page shell (`shell.py`: the same header with the name and icons, the same left list with QA Automation marked, and a row of buttons for Dashboard, SOPs, the code and About), so a visitor who clicks the portfolio card stays in the same site. The shell and the theme choice (the same `theme` key the portfolio uses) are written to `site/shell.css` and `site/shell.js`, and the dashboard's copy of the markup sits between its shell markers, so `python build_site.py` keeps the two pages identical. The command is shown in a terminal window with a Copy button. Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`. Both pages open inside the portfolio's page shell (`shell.py`: the same header with the name and icons, the same left list with QA Automation marked, and a row of buttons for Dashboard, SOPs, Reports, the code and About), so a visitor who clicks the portfolio card stays in the same site. The shell and the theme choice (the same `theme` key the portfolio uses) are written to `site/shell.css` and `site/shell.js`, and the dashboard's copy of the markup sits between its shell markers, so `python build_site.py` keeps the two pages identical. The command is shown in a terminal window with a Copy button. Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+
+## The report library
+
+`reports.py` holds the first four reports from a planned library of 18. Each one returns its rows and a list of **tie-outs**: a figure taken from the report rows, compared with the same figure taken straight from the database by a separate query.
+
+| Report | Answers | Rows | Tie-outs |
+|---|---|---:|---|
+| Service Recommendations Not Yet Quoted | Which recommended repairs have no quote, and how long has each waited? | 50 ($76,719.50) | count, estimate total, no "not quoted" row with a quote date |
+| Technician Comments Log | What did technicians write on closed jobs? | 1,091 | count, per-technician total, author is the job's technician, only completed jobs |
+| Discounts Given | How much came off job prices, and why? | 140 ($21,994.14) | count, discount total, list price minus discount equals the invoice subtotal, every discounted job has an invoice |
+| Contract Visit Schedule | For each contract, which visits are done, cancelled, missed or to come? | 55 contracts | contract count, done visits equal completed maintenance jobs, no visit tied to another contract's job, no contract short of visits |
+
+All 15 tie-outs balance on the fixed data. On the problem data two do not: a comment whose author is not the job's technician, and a discounted job that has no invoice. Those are the seeded data-entry gap and revenue leak showing up in reports nobody built them for, which is what tie-outs are for. `python build_site.py` turns the results into `site/reports/index.html` (tie-out tables for both datasets, the first 12 rows, and a CSV download of every row).
+
+The four extra tables come from `extras.py`, built from the clean business with their own random stream after the older tables, so no older row changed.
 
 ## Excel and PDF
 

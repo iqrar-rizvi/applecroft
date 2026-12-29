@@ -337,6 +337,133 @@ def build_sops():
     return len(items)
 
 
+REPORTS_CSS = """
+.rhead{margin-top:18px}
+.rhead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.rhead p{margin:0 0 10px;color:var(--text-2);font-size:16px;max-width:70ch}
+.rep{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.rep h2{font-size:22px;margin:0 0 4px}
+.rep .q{margin:0 0 6px;color:var(--text-2)}
+.rep .sum{margin:0 0 14px;font-weight:500}
+.rep h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.wrap:focus-visible{outline:3px solid var(--focus)}
+table.rt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.rt th,table.rt td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+table.rt tr:last-child td{border-bottom:0}
+table.rt td.n,table.rt th.n{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok,#2e7d4f)}.st.bad{color:var(--accent)}
+.more{margin:8px 0 0;color:var(--text-3);font-size:14px}
+.more a{color:var(--accent);text-underline-offset:3px}
+"""
+
+REPORTS_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main>
+<div class="rhead"><h1>Report Library</h1>
+<p>The first four reports for Applecroft, each tied out to the database: every total in a report is compared with the same total taken straight from the data. Fixed data balances. The problem data shows where the seeded faults reach these reports.</p></div>
+{reports}
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Reports</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>A report library is a set of named reports that anyone can run the same way. Each one here has tie-outs so you can trust the total.</p>
+  <ul>
+   <li><b>Tie-out:</b> the report total next to the database total. Equal means Balanced; different means Unbalanced.</li>
+   <li><b>Fixed and problem data:</b> the same business with and without the five seeded faults.</li>
+   <li><b>Run it yourself:</b> <code class="chk">python reports.py data/fixed/applecroft_fixed.sqlite</code></li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+REPORTS_SCRIPT = """
+(function(){
+var $=function(s){return document.querySelector(s)};
+var last;
+function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
+$('#aboutBtn').onclick=openD;$('#dclose').onclick=closeD;$('#ov').onclick=closeD;
+document.addEventListener('keydown',function(e){if($('#drawer').hidden)return;if(e.key==='Escape'){closeD();return}
+ if(e.key==='Tab'){var f=$('#drawer').querySelectorAll('button,a[href]');var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+"""
+
+SHOW_ROWS = 12
+
+
+def cell(v, numeric, one_decimal=False):
+    if v is None:
+        v = ""
+    elif isinstance(v, float):
+        v = f"{v:,.1f}" if one_decimal else f"{v:,.2f}"
+    return f'<td class="n">{html.escape(str(v))}</td>' if numeric else f"<td>{html.escape(str(v))}</td>"
+
+
+def status(ok):
+    return '<span class="st ok"><span aria-hidden="true">\u2713</span> Balanced</span>' if ok else '<span class="st bad"><span aria-hidden="true">\u2717</span> Unbalanced</span>'
+
+
+def build_reports_page():
+    import csv
+    target = site / "reports"
+    target.mkdir(exist_ok=True)
+    fixed = json.loads((root / "output" / "reports_fixed.json").read_text(encoding="utf-8"))
+    problem = json.loads((root / "output" / "reports_problem.json").read_text(encoding="utf-8"))
+    parts = []
+    for rf, rp in zip(fixed["reports"], problem["reports"]):
+        with open(target / f"{rf['id']}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(rf["columns"])
+            w.writerows(rf["rows"])
+        numeric = [all(isinstance(r[i], (int, float)) for r in rf["rows"]) and bool(rf["rows"]) for i in range(len(rf["columns"]))]
+        head = "".join(f'<th scope="col"{" class=\"n\"" if numeric[i] else ""}>{html.escape(c)}</th>' for i, c in enumerate(rf["columns"]))
+        body = "".join("<tr>" + "".join(cell(v, numeric[i], rf["columns"][i].endswith("(%)")) for i, v in enumerate(r)) + "</tr>" for r in rf["rows"][:SHOW_ROWS])
+        def num(x):
+            return f"{x:,.2f}" if isinstance(x, float) else f"{x:,}"
+        ties = "".join(f'<tr><th scope="row">{html.escape(tf["label"])}</th><td>{num(tf["report"])} vs {num(tf["database"])} {status(tf["ok"])}</td>'
+                       f'<td>{num(tp["report"])} vs {num(tp["database"])} {status(tp["ok"])}</td></tr>' for tf, tp in zip(rf["tie_outs"], rp["tie_outs"]))
+        extra = ""
+        if rf.get("by_reason"):
+            extra = ('<h3>By reason</h3><div class="wrap"><table class="rt"><caption class="sr">Discounts by reason</caption><thead><tr><th scope="col">Reason</th><th scope="col" class="n">Discounts</th><th scope="col" class="n">Amount ($)</th></tr></thead><tbody>'
+                     + "".join(f'<tr><td>{html.escape(x["reason"])}</td><td class="n">{x["count"]}</td><td class="n">{x["amount"]:,.2f}</td></tr>' for x in rf["by_reason"]) + "</tbody></table></div>")
+        parts.append(f"""<section class="rep" id="{rf['id']}" aria-labelledby="h-{rf['id']}">
+<h2 id="h-{rf['id']}">{html.escape(rf['title'])}</h2>
+<p class="q">{html.escape(rf['question'])}</p>
+<p class="sum">{html.escape(rf['summary'])}</p>
+<h3>Tie-outs</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs for {html.escape(rf['title'])}"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col">Fixed data: report vs database</th><th scope="col">Problem data: report vs database</th></tr></thead><tbody>{ties}</tbody></table></div>
+{extra}
+<h3>First {min(SHOW_ROWS, len(rf['rows']))} of {len(rf['rows'])} rows (fixed data)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Rows of {html.escape(rf['title'])}"><table class="rt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
+<p class="more"><a href="{rf['id']}.csv" download>Download all {len(rf['rows'])} rows as CSV</a></p>
+</section>""")
+    page = REPORTS_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS, script=REPORTS_SCRIPT, reports="\n".join(parts), shell=shell.open_shell("reports"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(parts)
+
+
 def write_shell():
     """The shared header, left list, button row, style and theme script. The dashboard keeps a copy of the markup between its shell markers."""
     (site / "shell.css").write_text(shell.CSS, encoding="utf-8")
@@ -353,3 +480,4 @@ shutil.copyfile(root / "output" / "view_model.json", site / "view_model.json")
 print("wrote", site / "view_model.json")
 write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
+print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
