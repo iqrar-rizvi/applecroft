@@ -4,7 +4,7 @@ A made-up heating and cooling company with a year of made-up data, five seeded p
 
 Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
-**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
 The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
 
@@ -37,6 +37,7 @@ About 12 months (2025-01-01 to 2025-12-31). The data builds the same way every t
 | wo_comments | what technicians wrote on the jobs they closed | 1,091 |
 | wo_discounts | discounts taken off job prices, with the list price and the reason | 140 |
 | contract_visits | each maintenance visit a contract includes, and whether it happened | 141 |
+| contract_renewals | the renewal of each contract: decision date, owner, billing start, status | 55 |
 
 Two versions of the same business:
 
@@ -55,8 +56,10 @@ python reports.py data/fixed/applecroft_fixed.sqlite --json output/reports_fixed
 python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || true   # exits 1: two tie-outs do not balance here
 python brief.py data/fixed/applecroft_fixed.sqlite --json output/brief_fixed.json   # the morning brief: green and red lines
 python brief.py data/problem/applecroft_problem.sqlite --json output/brief_problem.json || true   # exits 1: six data lines are red
+python renewals.py data/fixed/applecroft_fixed.sqlite --json output/renewals_fixed.json   # the renewal tracker, with tie-outs
+python renewals.py data/problem/applecroft_problem.sqlite --json output/renewals_problem.json || true   # exits 1: four billing dates differ
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite   # exits 1: four differences
-python -m unittest discover -s tests                 # 92 tests, about 40 seconds
+python -m unittest discover -s tests                 # 110 tests, about 45 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -65,7 +68,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-npm test                            # 62 browser and logic tests (page, crosscheck and brief)
+npm test                            # 68 browser and logic tests (page, crosscheck, brief and renewals)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -121,6 +124,7 @@ check.py               the checks, console summary, JSON output
 view_model.py          turns the two check files into one model for the page (output/view_model.json)
 build_site.py          copies that model to site/, builds the SOP pages and the Reports page
 reportcheck.py         checks a report CSV against the SQL that should produce it
+renewals.py            the contract renewal tracker and its table: builds contract_renewals, four seeded billing dates, tie-outs, JSON output
 brief.py               the service-manager morning brief: one green or red line per check, console summary, JSON output
 reports.py             the report library: four reports with tie-outs, console summary, JSON output
 extras.py              the four extra tables (recommendations, comments, discounts, contract visits)
@@ -134,6 +138,8 @@ tests/test_view_model.py  17 tests: the model matches the checks, the short caus
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
+tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
+tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
 tests/brief.test.mjs   5 browser tests: Green and Red in words, the fixed and problem panels, 44px buttons, About, both themes
 tests/crosscheck.test.mjs  16 tests: the CSV reader, export detection, the 11 seeded gaps, totals that tie out, the samples known mistakes, the download, and six review cases (ragged rows, odd ids, bad totals, status case, dates, formula cells)
@@ -207,6 +213,15 @@ The export type is picked from the column names (change it if that is wrong). On
 | Follow-Ups | recommendations with no quote after 90 days | work |
 
 A **data** line says the records cannot be trusted; a **work** line says something needs chasing even though the records are fine. That is why the fixed data reads "11 of 11 data lines are green. 1 work line to chase." (40 recommendations worth $57,919.87 have waited more than 90 days) and the problem data reads "5 of 11 data lines are green, 6 red". The command exits 1 only when a data line is red. The two plain rules are tested at their edges: exactly 14 days open is green and 15 is red, exactly 90 days without a quote is green and 91 is red.
+
+## The contract renewal tracker
+
+`site/renewals/` and `python renewals.py <database>` list every service contract by the date its renewal must be decided, with the owner, the status, the annual price, renewal price, the revenue at risk and a flag. A new table, `contract_renewals` (one row per contract, built in `renewals.py` with its own random stream so no older row changed), holds the decision date, the owner, the renewal start, the billing start and the status. On the page the status filter and "Show only flagged rows" narrow the list and say how many rows are shown.
+
+- **At risk** is the renewal price of contracts whose renewal is a sent quote or not started. Fixed data: $29,378.40 at the renewal price (13 quote sent, 5 not contacted). Three declined contracts are shown separately at their old price ($13,920.00).
+- **Billing date differs from renewal date** is the data flag. The fixed data has none. The problem data has four billing dates moved on purpose (SC003, SC010, SC019 and SC030), and the tie-out "Billing start differs from the renewal date (should be 0)" reads 4 against 0.
+- **Decision date passed, not contacted** is a work flag: five contracts in both datasets. It is not a data fault, so no tie-out depends on it.
+- Six tie-outs run on each dataset: contracts listed, revenue at risk (report against a separate query), no contract without a renewal row, no renewal row without a contract, every renewal starts the day after its contract ends, and billing starts on the renewal date.
 
 ## Excel and PDF
 

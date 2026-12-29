@@ -32,6 +32,8 @@ jobs:
       - run: python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || [ $? -eq 1 ]
       - run: python brief.py data/fixed/applecroft_fixed.sqlite --json output/brief_fixed.json
       - run: python brief.py data/problem/applecroft_problem.sqlite --json output/brief_problem.json || [ $? -eq 1 ]
+      - run: python renewals.py data/fixed/applecroft_fixed.sqlite --json output/renewals_fixed.json
+      - run: python renewals.py data/problem/applecroft_problem.sqlite --json output/renewals_problem.json || [ $? -eq 1 ]
       - run: python build_site.py
       - run: git diff --exit-code -- site/ output/
       - run: npm ci

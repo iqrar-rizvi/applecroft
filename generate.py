@@ -18,6 +18,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import extras  # noqa: E402
+import renewals  # noqa: E402
 
 SEED = 20250101
 START = date(2025, 1, 1)
@@ -41,7 +42,7 @@ SEEDED = {
 TABLES = [
     "meta", "customers", "service_items", "technicians", "service_contracts", "work_orders",
     "wo_labour", "wo_materials", "invoices", "payments", "payroll_pays", "time_records",
-] + extras.TABLES
+] + extras.TABLES + [renewals.TABLE]
 
 SCHEMA = {
     "meta": "CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
@@ -187,6 +188,8 @@ def pad(prefix, n, width):
 
 SCHEMA.update(extras.SCHEMA)
 COLUMNS.update(extras.COLUMNS)
+SCHEMA[renewals.TABLE] = renewals.SCHEMA
+COLUMNS[renewals.TABLE] = renewals.COLUMNS
 
 
 def build_clean(rng):
@@ -507,7 +510,9 @@ def build(out):
     out = Path(out)
     clean, aux = build_clean(random.Random(SEED))
     extras.add_extras(clean, random.Random(SEED + 2))
+    renewals.add_renewals(clean, random.Random(SEED + 3))
     problem, seeded = seed_problems(clean, aux, random.Random(SEED + 1))
+    renewals.seed_mistakes(problem)
     write_db(out / "problem" / "applecroft_problem.sqlite", problem)
     write_db(out / "fixed" / "applecroft_fixed.sqlite", clean)
     write_csv(out / "problem" / "csv", problem)
