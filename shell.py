@@ -57,14 +57,15 @@ def rail():
 
 
 def crumb(page):
-    """Dashboard, SOPs and Reports are pages of one case study, so they sit side by side as buttons. page is dashboard, sops or reports."""
-    def btn(key, text):
+    """Dashboard, SOPs, Reports and Cross-Check are pages of one case study, so they sit side by side as buttons. page is dashboard, sops, reports or cross."""
+    pages = [("dashboard", "Dashboard", "index.html"), ("sops", "SOPs", "sops/"), ("reports", "Reports", "reports/"), ("cross", "Cross-Check", "crosscheck/")]
+
+    def btn(key, text, href):
         cur = ' aria-current="page"' if key == page else ""
-        href = {"dashboard": "index.html", "sops": "sops/", "reports": "reports/"}[key]
         if page != "dashboard":
             href = "../index.html" if key == "dashboard" else ("index.html" if key == page else "../" + href)
         return f'<a class="pb"{cur} href="{href}">{text}</a>'
-    return ('<p class="crumb">' + btn("dashboard", "Dashboard") + btn("sops", "SOPs") + btn("reports", "Reports")
+    return ('<p class="crumb">' + "".join(btn(*p) for p in pages)
             + f'<a class="pb alt" id="gh" href="{REPO}" target="_blank" rel="noopener">Code, data and tests <span aria-hidden="true">\u2197</span>'
               '<span class="sr"> (opens in a new tab)</span></a>'
             + '<button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></p>')

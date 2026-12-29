@@ -481,6 +481,178 @@ def build_reports_page():
     return len(parts)
 
 
+CROSS_CSS = """
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:18px 0 8px}
+.cc label,.cc .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.cc input[type=text],.cc select,.cc input[type=number]{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.cc input[type=file]{width:100%;min-height:44px;font:inherit;color:var(--text-2)}
+.cc .hint{margin:4px 0 0;color:var(--text-3);font-size:13.5px}
+.cc .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cc .btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.cc .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .cc .btn.primary{color:var(--bg)}
+.cc .btn:disabled{opacity:.5;cursor:not-allowed}
+.cc .btn:hover:not(:disabled){filter:brightness(1.12)}
+.cc .summary{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.cc .err{margin:14px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;font-weight:600}
+.cc .only{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:500}
+.cc .only input{width:20px;height:20px}
+.cc td.why{min-width:18rem}
+.cc td.pass{color:var(--ok,#2e7d4f);font-weight:600;white-space:nowrap}
+.cc td.fail{color:var(--accent);font-weight:600;white-space:nowrap}
+"""
+
+CROSS_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-Checker \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="cc">
+<div class="rhead"><h1>Cross-Checker</h1>
+<p>Choose a CSV export and see every line marked Pass or Fail against a few plain rules, and whether the file ties out to the totals you expect. Download the failing lines to send back. Everything runs in this page: the file is never uploaded.</p></div>
+<div class="cc-grid">
+ <div><label for="file">Export file (CSV)</label><input type="file" id="file" accept=".csv,text/csv"><p class="hint">The first row must be the column names.</p></div>
+ <div><label for="kind">What is it?</label><select id="kind"></select><p class="hint" id="kindhint">Chosen from the column names when you open a file.</p></div>
+</div>
+<div class="cc-grid" id="controls" role="group" aria-label="Totals it should tie to"></div>
+<div class="acts"><button class="btn primary" id="run" type="button" disabled>Check Lines</button><button class="btn" id="dl" type="button" disabled>Download Red Lines</button><button class="btn" id="sample" type="button">Load a Sample</button></div>
+<div id="out" role="status" aria-live="polite"></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Cross-Checker</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>A finance or operations person pastes in an export and wants to know quickly which lines to chase.</p>
+  <ul>
+   <li><b>Rules:</b> three exports are understood (invoices, work orders, service contracts). Each line passes or fails each rule, with the reason.</li>
+   <li><b>Totals:</b> type the line count or total you expect; the page says Balanced or Unbalanced.</li>
+   <li><b>Private:</b> the file is read in your browser and never sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+CROSS_SCRIPT = REPORTS_SCRIPT + """
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},C=window.CrossCheck,state={header:null,body:null,result:null,samples:[]};
+var kind=$('#kind');
+Object.keys(C.RULESETS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=C.RULESETS[k].label;kind.appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function controls(expected){
+  var keep=expectedNow();var box=$('#controls');box.textContent='';
+  C.RULESETS[kind.value].controls.forEach(function(c){
+    var d=document.createElement('div');d.innerHTML='<label for="c-'+c.id+'">Expected: '+esc(c.label)+'</label><input type="text" inputmode="decimal" id="c-'+c.id+'" autocomplete="off"><p class="hint">Leave it blank to skip this total.</p>';
+    box.appendChild(d);var v=expected&&expected[c.id]!==undefined?expected[c.id]:keep[c.id];if(v!==undefined)d.querySelector('input').value=v;
+  });
+}
+function expectedNow(){var o={};C.RULESETS[kind.value].controls.forEach(function(c){var i=$('#c-'+c.id);if(i)o[c.id]=i.value});return o}
+function load(text,k,expected){
+  var rows=C.parseCSV(text);
+  if(rows.length<1){state.header=null;state.body=null;state.result=null;$('#run').disabled=true;$('#dl').disabled=true;$('#out').innerHTML='<p class="err">That file is empty.</p>';return}
+  state.header=rows[0];state.body=rows.slice(1);
+  var d=C.detect(state.header);kind.value=k||d||kind.value;
+  $('#kindhint').textContent=d?'Chosen from the column names. Change it if that is wrong.':'The column names did not match a known export, so pick one.';
+  controls(expected);$('#run').disabled=false;
+  if(k||d)check();else $('#out').innerHTML='<p class="err">Choose what this export is, then press Check Lines.</p>';
+}
+function check(){
+  var r=C.run(kind.value,state.header,state.body,expectedNow());state.result=r;
+  if(!r.ok){$('#out').innerHTML='<p class="err">'+esc(r.error)+'</p>';$('#dl').disabled=true;return}
+  $('#dl').disabled=r.red===0;
+  var h='<p class="summary" id="summary">'+r.lines.length+' lines checked: '+r.green+' Pass, '+r.red+' Fail.</p>';
+  h+='<h2 style="font-size:18px;margin:18px 0 8px">Totals it should tie to</h2><div class="wrap"><table class="rt"><thead><tr><th scope="col">Total</th><th scope="col" class="n">Expected</th><th scope="col" class="n">In the file</th><th scope="col">Result</th></tr></thead><tbody>';
+  r.controls.forEach(function(c){h+='<tr><th scope="row">'+esc(c.label)+'</th><td class="n">'+(c.note?esc(c.note):c.expected===null?'not entered':c.expected.toLocaleString('en-CA'))+'</td><td class="n">'+c.actual.toLocaleString('en-CA')+'</td><td>'+(c.ok===null?'Not checked':c.ok?'<span class="st ok"><span aria-hidden="true">\u2713</span> Balanced</span>':'<span class="st bad"><span aria-hidden="true">\u2717</span> Unbalanced</span>')+'</td></tr>'});
+  h+='</tbody></table></div>';
+  h+='<label class="only"><input type="checkbox" id="onlyred"'+(r.red?' checked':'')+'> Show only the lines that fail</label><div id="lines"></div>';
+  $('#out').innerHTML=h;$('#onlyred').onchange=lines;lines();
+}
+function lines(){
+  var r=state.result,only=$('#onlyred').checked,list=r.lines.filter(function(l){return !only||l.reasons.length}),shown=list.slice(0,200),uk=C.RULESETS[kind.value].unique,ix=state.header.map(function(h){return h.trim().toLowerCase().replace(/\\s+/g,'_')}).indexOf(uk);
+  var h='<div class="wrap" tabindex="0" role="region" aria-label="Checked lines"><table class="rt"><thead><tr><th scope="col" class="n">Line</th><th scope="col">Result</th><th scope="col">'+esc(uk)+'</th><th scope="col">Why</th></tr></thead><tbody>';
+  shown.forEach(function(l){var f=l.reasons.length>0;h+='<tr><td class="n">'+l.n+'</td><td class="'+(f?'fail':'pass')+'"><span aria-hidden="true">'+(f?'\u2717':'\u2713')+'</span> '+(f?'Fail':'Pass')+'</td><td>'+esc(l.row[ix])+'</td><td class="why">'+(f?esc(l.reasons.join('; ')):'')+'</td></tr>'});
+  h+='</tbody></table></div>';
+  if(list.length>shown.length)h+='<p class="more">Showing the first 200 of '+list.length+' lines. The download has every failing line.</p>';
+  if(!list.length)h='<p class="more">No lines to show.</p>';
+  $('#lines').innerHTML=h;
+}
+$('#file').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var buf=rd.result,text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){text=new TextDecoder('windows-1252').decode(buf)}load(text)};rd.readAsArrayBuffer(f)};
+kind.onchange=function(){controls();if(state.header)check()};
+$('#run').onclick=check;
+$('#dl').onclick=function(){var r=state.result;if(!r||!r.ok)return;var b=new Blob([r.redCSV],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='red-lines.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+var si=0;
+$('#sample').onclick=function(){
+  fetch('samples.json').then(function(r){return r.json()}).then(function(list){var s=list[si%list.length];si++;return fetch('samples/'+s.file).then(function(r){return r.text()}).then(function(t){load(t,s.id,s.expected)})});
+};
+controls();
+});
+"""
+
+
+def build_crosscheck_page():
+    import csv
+    target = site / "crosscheck"
+    (target / "samples").mkdir(parents=True, exist_ok=True)
+
+    def read(version, name):
+        with open(root / "data" / version / "csv" / f"{name}.csv", newline="", encoding="utf-8") as f:
+            rows = list(csv.reader(f))
+        return rows[0], rows[1:]
+
+    def write(name, header, rows):
+        with open(target / "samples" / name, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(header)
+            w.writerows(rows)
+
+    samples = []
+    # work orders: the problem data, every failing line plus every 40th other line
+    h, body = read("problem", "work_orders")
+    ix = {c: i for i, c in enumerate(h)}
+    bad = lambda r: r[ix["status"]] == "completed" and (r[ix["technician_id"]] == "" or r[ix["service_item_id"]] == "")
+    picked = [r for n, r in enumerate(body) if bad(r) or n % 40 == 0]
+    write("work_orders_sample.csv", h, picked)
+    samples.append({"id": "work_orders", "file": "work_orders_sample.csv", "expected": {"lines": len(picked), "completed": sum(1 for r in picked if r[ix["status"]] == "completed")}})
+    # invoices: 40 from the fixed data, three edited by hand (tax, total, due date); the expected total is the original one
+    h, body = read("fixed", "invoices")
+    ix = {c: i for i, c in enumerate(h)}
+    rows = [list(r) for r in body[:40]]
+    original = round(sum(float(r[ix["total"]]) for r in rows), 2)
+    rows[4][ix["tax"]] = f"{float(rows[4][ix['tax']]) + 5:.2f}"
+    rows[11][ix["total"]] = f"{float(rows[11][ix['total']]) + 10:.2f}"
+    rows[19][ix["due_date"]] = "2024-12-01"
+    write("invoices_sample.csv", h, rows)
+    samples.append({"id": "invoices", "file": "invoices_sample.csv", "expected": {"lines": 40, "total": f"{original:.2f}"}})
+    # contracts: 30 from the fixed data, two edited (price zero, end before start)
+    h, body = read("fixed", "service_contracts")
+    ix = {c: i for i, c in enumerate(h)}
+    rows = [list(r) for r in body[:30]]
+    original = round(sum(float(r[ix["annual_price"]]) for r in rows), 2)
+    rows[6][ix["annual_price"]] = "0"
+    rows[17][ix["end_date"]] = rows[17][ix["start_date"]]
+    write("contracts_sample.csv", h, rows)
+    samples.append({"id": "contracts", "file": "contracts_sample.csv", "expected": {"lines": 30, "price": f"{original:.2f}"}})
+    (target / "samples.json").write_text(json.dumps(samples, indent=1) + "\n", encoding="utf-8")
+    page = CROSS_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + CROSS_CSS, script=CROSS_SCRIPT, shell=shell.open_shell("cross"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(samples)
+
+
 def write_shell():
     """The shared header, left list, button row, style and theme script. The dashboard keeps a copy of the markup between its shell markers."""
     (site / "shell.css").write_text(shell.CSS, encoding="utf-8")
@@ -498,3 +670,4 @@ print("wrote", site / "view_model.json")
 write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
 print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
+print("wrote", build_crosscheck_page(), "cross-checker samples in", site / "crosscheck")

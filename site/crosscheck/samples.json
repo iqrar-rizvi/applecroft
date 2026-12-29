@@ -1,0 +1,26 @@
+[
+ {
+  "id": "work_orders",
+  "file": "work_orders_sample.csv",
+  "expected": {
+   "lines": 73,
+   "completed": 69
+  }
+ },
+ {
+  "id": "invoices",
+  "file": "invoices_sample.csv",
+  "expected": {
+   "lines": 40,
+   "total": "6103.79"
+  }
+ },
+ {
+  "id": "contracts",
+  "file": "contracts_sample.csv",
+  "expected": {
+   "lines": 30,
+   "price": "17520.00"
+  }
+ }
+]
