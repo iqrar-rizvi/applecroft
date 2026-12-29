@@ -47,21 +47,21 @@ class Tracker(unittest.TestCase):
         self.assertEqual({r[3] for r in self.fixed["rows"]}, set(renewals.OWNERS))
 
     def test_the_money_at_risk_and_declined_match_the_hand_added_figures(self):
-        self.assertEqual(self.fixed["at_risk"], 28560.00)
+        self.assertEqual(self.fixed["at_risk"], 29378.40)
         self.assertEqual(self.fixed["lost"], 13920.00)
         self.assertEqual(self.fixed["counts"], {"renewed": 34, "quote_sent": 13, "not_contacted": 5, "declined": 3})
-        self.assertEqual(sum(r[9] for r in self.fixed["rows"]), 28560.00)
+        self.assertEqual(sum(r[10] for r in self.fixed["rows"]), 29378.40)
         for r in self.fixed["rows"]:
-            self.assertEqual(r[9], r[8] if r[7] in ("Quote Sent", "Not Contacted") else 0.0, r[0])
+            self.assertEqual(r[10], r[9] if r[7] in ("Quote Sent", "Not Contacted") else 0.0, r[0])  # the renewal price, not the old price
 
     def test_fixed_data_balances_and_has_no_billing_disagreement(self):
         self.assertEqual(failing(self.fixed), [])
-        self.assertFalse([r for r in self.fixed["rows"] if "Billing date differs" in r[10]])
+        self.assertFalse([r for r in self.fixed["rows"] if "Billing date differs" in r[11]])
         self.assertEqual(self.fixed["flagged"], 5)  # the five contracts nobody has contacted after their decision date
 
     def test_problem_data_shows_exactly_the_four_seeded_billing_dates(self):
         self.assertEqual(failing(self.problem), ["Billing start differs from the renewal date (should be 0)"])
-        off = sorted(r[0] for r in self.problem["rows"] if "Billing date differs" in r[10])
+        off = sorted(r[0] for r in self.problem["rows"] if "Billing date differs" in r[11])
         self.assertEqual(off, ["SC003", "SC010", "SC019", "SC030"])
         got = {r[0]: r[6] for r in self.problem["rows"] if r[0] in off}
         self.assertEqual(got, {"SC003": "2026-02-01", "SC010": "2026-02-01", "SC019": "2025-12-15", "SC030": "2026-01-15"})
@@ -112,15 +112,22 @@ class Breaks(unittest.TestCase):
 
     def test_moving_one_billing_date_turns_the_flag_on_for_that_row_only(self):
         t = self.build_after("UPDATE contract_renewals SET billing_start = '2026-03-01' WHERE renewal_id = 'REN0004'")
-        flagged = [r[0] for r in t["rows"] if "Billing date differs" in r[10]]
+        flagged = [r[0] for r in t["rows"] if "Billing date differs" in r[11]]
         self.assertEqual(flagged, ["SC004"])
         self.assertEqual(t["tie_outs"][-1]["report"], 1)
+
+    def test_a_repriced_renewal_changes_the_money_at_risk_by_the_difference(self):
+        before = renewals.build_tracker(FIXED)
+        open_one = next(r for r in before["rows"] if r[7] == "Quote Sent")
+        t = self.build_after(f"UPDATE contract_renewals SET new_annual_price = new_annual_price + 100 WHERE contract_id = '{open_one[0]}'")
+        self.assertEqual(t["at_risk"], round(before["at_risk"] + 100, 2))
+        self.assertEqual(failing(t), [])
 
     def test_a_contract_that_renews_stops_counting_as_at_risk(self):
         before = renewals.build_tracker(FIXED)
         open_one = next(r for r in before["rows"] if r[7] == "Quote Sent")
         t = self.build_after(f"UPDATE contract_renewals SET status = 'renewed' WHERE contract_id = '{open_one[0]}'")
-        self.assertEqual(t["at_risk"], round(before["at_risk"] - open_one[8], 2))
+        self.assertEqual(t["at_risk"], round(before["at_risk"] - open_one[9], 2))
         self.assertEqual(failing(t), [])  # report and database moved together
 
 

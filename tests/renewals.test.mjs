@@ -32,7 +32,7 @@ test("the fixed panel lists all 55 contracts, balanced, with the money at risk a
   assert.equal(await page.locator("h1").count(), 1);
   assert.equal(await shown(page, "fixed"), 55);
   assert.equal(await page.locator("#count-fixed").innerText(), "Showing 55 of 55 contracts.");
-  assert.ok((await page.locator("#panel-fixed .rn-figs").innerText()).includes("$28,560.00"));
+  assert.ok((await page.locator("#panel-fixed .rn-figs").innerText()).includes("$29,378.40"));
   assert.equal(await page.locator("#panel-fixed .st.bad").count(), 0);
   assert.equal(await page.locator("#panel-fixed .st.ok").count(), t.tie_outs.length);
   for (const s of await page.locator("#panel-fixed .st").all()) assert.match(await s.innerText(), /Balanced|Unbalanced/);

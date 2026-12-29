@@ -59,7 +59,7 @@ python brief.py data/problem/applecroft_problem.sqlite --json output/brief_probl
 python renewals.py data/fixed/applecroft_fixed.sqlite --json output/renewals_fixed.json   # the renewal tracker, with tie-outs
 python renewals.py data/problem/applecroft_problem.sqlite --json output/renewals_problem.json || true   # exits 1: four billing dates differ
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite   # exits 1: four differences
-python -m unittest discover -s tests                 # 109 tests, about 45 seconds
+python -m unittest discover -s tests                 # 110 tests, about 45 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -138,7 +138,7 @@ tests/test_view_model.py  17 tests: the model matches the checks, the short caus
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
-tests/test_renewals.py  17 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
+tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
 tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
 tests/brief.test.mjs   5 browser tests: Green and Red in words, the fixed and problem panels, 44px buttons, About, both themes
@@ -216,9 +216,9 @@ A **data** line says the records cannot be trusted; a **work** line says somethi
 
 ## The contract renewal tracker
 
-`site/renewals/` and `python renewals.py <database>` list every service contract by the date its renewal must be decided, with the owner, the status, the annual price, the revenue at risk and a flag. A new table, `contract_renewals` (one row per contract, built in `renewals.py` with its own random stream so no older row changed), holds the decision date, the owner, the renewal start, the billing start and the status. On the page the status filter and "Show only flagged rows" narrow the list and say how many rows are shown.
+`site/renewals/` and `python renewals.py <database>` list every service contract by the date its renewal must be decided, with the owner, the status, the annual price, renewal price, the revenue at risk and a flag. A new table, `contract_renewals` (one row per contract, built in `renewals.py` with its own random stream so no older row changed), holds the decision date, the owner, the renewal start, the billing start and the status. On the page the status filter and "Show only flagged rows" narrow the list and say how many rows are shown.
 
-- **At risk** is the annual price of contracts whose renewal is a sent quote or not started. Fixed data: $28,560.00 (13 quote sent, 5 not contacted). Three declined contracts are shown separately ($13,920.00).
+- **At risk** is the renewal price of contracts whose renewal is a sent quote or not started. Fixed data: $29,378.40 at the renewal price (13 quote sent, 5 not contacted). Three declined contracts are shown separately at their old price ($13,920.00).
 - **Billing date differs from renewal date** is the data flag. The fixed data has none. The problem data has four billing dates moved on purpose (SC003, SC010, SC019 and SC030), and the tie-out "Billing start differs from the renewal date (should be 0)" reads 4 against 0.
 - **Decision date passed, not contacted** is a work flag: five contracts in both datasets. It is not a data fault, so no tie-out depends on it.
 - Six tie-outs run on each dataset: contracts listed, revenue at risk (report against a separate query), no contract without a renewal row, no renewal row without a contract, every renewal starts the day after its contract ends, and billing starts on the renewal date.

@@ -625,7 +625,7 @@ RENEW_PAGE = """<!DOCTYPE html>
  <div class="dbody">
   <p>Contract renewals are where recurring revenue is won or quietly lost. The tracker keeps the date, the owner and the billing in one place.</p>
   <ul>
-   <li><b>At risk:</b> the annual price of contracts whose renewal is still a sent quote or has not been started.</li>
+   <li><b>At risk:</b> the renewal price of contracts whose renewal is still a sent quote or has not been started.</li>
    <li><b>Billing date differs from renewal date:</b> the renewal says one start, the billing schedule says another. The fixed data has none; the problem data has four, seeded on purpose.</li>
    <li><b>Decision date passed, not contacted:</b> a work flag, not a data fault.</li>
    <li><b>Run it yourself:</b> <code class="chk">python renewals.py data/fixed/applecroft_fixed.sqlite</code></li>
@@ -679,7 +679,7 @@ def build_renewals_page():
         for r in t["rows"]:
             key = {v: k for k, v in renewals.STATUS_WORDS.items()}[r[7]]
             cells = "".join(cell(v, "($)" in t["columns"][i]) if t["columns"][i] != "Flag" else f'<td class="flag">{html.escape(v)}</td>' for i, v in enumerate(r))
-            body += f'<tr data-status="{key}" data-flag="{1 if r[10] else 0}">{cells}</tr>'
+            body += f'<tr data-status="{key}" data-flag="{1 if r[11] else 0}">{cells}</tr>'
         hide = "" if version == "fixed" else " hidden"
         opts = '<option value="all">All Statuses</option>' + "".join(f'<option value="{k}">{v}</option>' for k, v in renewals.STATUS_WORDS.items())
         panels.append(f"""<div id="panel-{version}"{hide}><p class="bf-head" role="status">{html.escape(version.capitalize())} data: {html.escape(t["summary"])}</p>
