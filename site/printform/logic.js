@@ -36,10 +36,10 @@
 
   function parseTemplate(text) {
     var errors = [], nodes = [], open = null;
-    String(text).split(/\r?\n/).forEach(function (raw, i) {
+    String(text).replace(/\r?\n$/, '').split(/\r?\n/).forEach(function (raw, i) {
       var n = i + 1, line = raw;
       var stripped = line.replace(TOKEN, '');
-      if (/\{\{|\}\}/.test(stripped)) { errors.push('Line ' + n + ': a {{ or }} has no partner.'); }
+      if (/[{}]/.test(stripped)) { errors.push('Line ' + n + ': a { or } has no partner.'); }
       var parts = [], last = 0, m, marker = null;
       TOKEN.lastIndex = 0;
       while ((m = TOKEN.exec(line)) !== null) {
@@ -87,7 +87,7 @@
       for (var k = 0; k < keys.length; k++) {
         if (cur !== null && typeof cur === 'object' && Object.prototype.hasOwnProperty.call(cur, keys[k])) cur = cur[keys[k]]; else { ok = false; break; }
       }
-      if (ok) return { found: true, value: cur };
+      if (ok) return { found: true, value: cur, scope: s };
     }
     return { found: false };
   }
@@ -106,9 +106,8 @@
     var data = d.data, used = {}, lines = [];
 
     function field(p, scopes, n) {
-      var top = p.field.split('.')[0];
-      used[top] = true;
       var f = lookup(p.field, scopes), text;
+      if (f.found && f.scope === scopes.length - 1) used[p.field.split('.')[0]] = true;  // only a value that came from the data itself, not from a row, counts as used
       if (!f.found) { fail('missing', 'Line ' + n + ': {{' + p.field + '}} has no value in the data.'); return '[' + p.field + '?]'; }
       var v = f.value;
       text = v === null || v === undefined ? '' : String(v);
@@ -143,9 +142,11 @@
     if (items && 'subtotal' in data && num(data.subtotal)) {
       var sum = cents(items.reduce(function (a, r) { return a + (num(r.qty) && num(r.price) ? Number(r.qty) * Number(r.price) : 0); }, 0));
       var sub = Number(data.subtotal);
+      items.forEach(function (r, i) { if (!(num(r.qty) && num(r.price))) fail('totals', 'Row ' + (i + 1) + ' of items: qty or price is not a number, so it cannot be added up.'); });
       if (Math.abs(sum - sub) > 0.005) fail('totals', 'The lines add up to ' + sum.toFixed(2) + ' but the subtotal says ' + sub.toFixed(2) + '.');
       if ('tax' in data && num(data.tax) && Math.abs(Number(data.tax) - cents(sub * TAX_RATE)) > 0.011) fail('totals', 'Tax is ' + Number(data.tax).toFixed(2) + ' but 13 percent of the subtotal is ' + cents(sub * TAX_RATE).toFixed(2) + '.');
       if ('total' in data && num(data.total) && 'tax' in data && num(data.tax) && Math.abs(Number(data.total) - cents(sub + Number(data.tax))) > 0.005) fail('totals', 'The total says ' + Number(data.total).toFixed(2) + ' but subtotal plus tax is ' + cents(sub + Number(data.tax)).toFixed(2) + '.');
+    } else if (items && 'subtotal' in data) { fail('totals', 'The subtotal is "' + data.subtotal + '", which is not a number.');
     } else { R.totals.status = 'na'; R.totals.detail = ['This form has no lines and subtotal to add up.']; }
 
     var pages = [];

@@ -68,7 +68,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-npm test                            # 90 browser and logic tests (page, crosscheck, brief, renewals and print form)
+npm test                            # 96 browser and logic tests (page, crosscheck, brief, renewals and print form)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -139,8 +139,8 @@ tests/test_view_model.py  17 tests: the model matches the checks, the short caus
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
-tests/printform.logic.test.mjs  15 tests: the nine rules, each seeded sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
-tests/printform.test.mjs  7 browser tests: the clean form, all four samples, editing, the template list, the download, 44px buttons and phone width, contrast in both themes
+tests/printform.logic.test.mjs  20 tests: the nine rules, each seeded sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
+tests/printform.test.mjs  8 browser tests: the clean form, all six samples, editing, the template list, the download, 44px buttons and phone width, contrast in both themes
 tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
 tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
@@ -232,7 +232,7 @@ A **data** line says the records cannot be trusted; a **work** line says somethi
 
 | Rule | Fails when |
 |---|---|
-| The template reads correctly | a `{{` has no partner, a filter is unknown, a block is not closed or is nested, or the data is not one JSON object |
+| The template reads correctly | a `{` or `}` has no partner (a stray single or triple brace counts), a filter is unknown, a block is not closed or is nested, or the data is not one JSON object |
 | Every placeholder has data | a placeholder names a field the data does not have, or a list is missing |
 | Required fields are filled | a `!` field is empty or only spaces |
 | Nothing is cut off | a value is longer than its field width (it prints cut off with an ellipsis) |
@@ -242,7 +242,7 @@ A **data** line says the records cannot be trusted; a **work** line says somethi
 | The form fits on one page | the form is longer than 40 lines |
 | Every data field is used | the data holds a field the template never uses |
 
-The four samples are built by `build_site.py` from the fixed data (work order WO00001 and its invoice, whose lines add up to the invoice subtotal exactly, and contract SC001). One is clean. The invoice carries five mistakes added by hand (no PO number, a customer name too long for its field, a due date written 02/02/2025, a total $5 too high, and a note no field uses). The contract letter carries four (a typo in a placeholder, a date written Dec 31, 2025, a price written in words, and the customer field that nothing uses). The long work order runs to 52 lines and needs two pages. A test fails if any of these stops being found.
+The six samples are built by `build_site.py` from the fixed data (work order WO00001 and its invoice, whose lines add up to the invoice subtotal exactly, and contract SC001). Three are clean (a work order, an invoice and a contract letter, which the template list loads). The invoice carries five mistakes added by hand (no PO number, a customer name too long for its field, a due date written 02/02/2025, a total $5 too high, and a note no field uses). The contract letter carries four (a typo in a placeholder, a date written Dec 31, 2025, a price written in words, and the customer field that nothing uses). The long work order runs to 51 lines and needs two pages. A test fails if any of these stops being found.
 
 ## Excel and PDF
 

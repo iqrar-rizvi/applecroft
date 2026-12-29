@@ -784,12 +784,12 @@ function check(){
   $('#out').innerHTML=h;
 }
 function setSample(s){$('#tpl').value=s.template;$('#tmpl').value=s.template_text||state.lib.templates[s.template].text;$('#data').value=JSON.stringify(s.data,null,2);check()}
-fetch('samples.json').then(function(r){return r.json()}).then(function(lib){
+fetch('samples.json').then(function(r){if(!r.ok)throw new Error('samples.json answered '+r.status);return r.json()}).then(function(lib){
   state.lib=lib;var sel=$('#tpl');
   Object.keys(lib.templates).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=lib.templates[k].label;sel.appendChild(o)});
   setSample(lib.samples[0]);si=1;
-});
-$('#tpl').onchange=function(){var k=this.value,first=state.lib.samples.filter(function(s){return s.template===k})[0];if(first)setSample(first);else{$('#tmpl').value=state.lib.templates[k].text;check()}};
+}).catch(function(e){$('#out').innerHTML='<p class="err">The samples could not be loaded ('+esc(e.message)+'). You can still paste a template and data and press Preview Form.</p>'});
+$('#tpl').onchange=function(){var k=this.value,clean=state.lib.samples.filter(function(s){return s.template===k&&s.clean})[0];if(clean)setSample(clean);else{$('#tmpl').value=state.lib.templates[k].text;check()}};
 $('#run').onclick=check;
 $('#sample').onclick=function(){if(!state.lib)return;setSample(state.lib.samples[si%state.lib.samples.length]);si++};
 $('#dl').onclick=function(){if(!state.result)return;var b=new Blob([P.toText(state.result)],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='print-form-checklist.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
@@ -864,14 +864,17 @@ def build_printform_page():
     # the three seeded mistakes in the invoice: a due date in another format, a total $5 too high, a name too long for its field; the PO number is left out and a note is added that no field uses
     bad_inv = dict(inv_data, due_date="02/02/2025", total=round(inv[5] + 5, 2), customer="Lakeshore Heights Community Association of Home Owners", internal_note="check with the office before sending")
     del bad_inv["po_number"]
-    letter = {"contract_id": con_row[0], "customer": con_row[6], "plan": con_row[1], "start_date": con_row[2], "end_date": "Dec 31, 2025", "annual_price": "four hundred and eighty", "visits_included": con_row[5]}
-    long_wo = dict(wo_data, items=[dict(r, desc=f"{r['desc']}") for _ in range(8) for r in items])
+    good_letter = {"contract_id": con_row[0], "customer": con_row[6], "plan": con_row[1], "start_date": con_row[2], "end_date": con_row[3], "annual_price": con_row[4], "visits_included": con_row[5]}
+    letter = dict(good_letter, end_date="Dec 31, 2025", annual_price="four hundred and eighty")
+    long_wo = dict(wo_data, items=items * 8)
     samples = [
-        {"id": "work_order_clean", "template": "work_order", "label": "Work order, nothing wrong", "data": wo_data},
+        {"id": "work_order_clean", "template": "work_order", "label": "Work order, nothing wrong", "data": wo_data, "clean": True},
         {"id": "invoice_seeded", "template": "invoice", "label": "Invoice with five seeded mistakes", "data": bad_inv},
         {"id": "letter_seeded", "template": "contract_letter", "label": "Contract letter with four seeded mistakes", "data": letter,
          "template_text": PF_TEMPLATES["contract_letter"][1].replace("{{customer!}}", "{{custmer!}}")},
         {"id": "work_order_long", "template": "work_order", "label": "Work order that spills onto a second page", "data": long_wo},
+        {"id": "invoice_clean", "template": "invoice", "label": "Invoice, nothing wrong", "data": inv_data, "clean": True},
+        {"id": "letter_clean", "template": "contract_letter", "label": "Contract letter, nothing wrong", "data": good_letter, "clean": True},
     ]
     lib = {"templates": {k: {"label": v[0], "text": v[1]} for k, v in PF_TEMPLATES.items()}, "samples": samples}
     (target / "samples.json").write_text(json.dumps(lib, indent=1) + "\n", encoding="utf-8")

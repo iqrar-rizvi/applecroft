@@ -39,9 +39,9 @@ test("the page opens on the clean work order: nine rules, all Pass or Not Applic
   await ctx.close();
 });
 
-test("Load a Sample goes through the four samples in order, and each shows the rules it should fail", async () => {
+test("Load a Sample goes through the six samples in order, and each shows the rules it should fail", async () => {
   const { page, ctx } = await open();
-  const want = [["invoice", ["missing", "cut", "date", "totals", "unused"]], ["contract_letter", ["missing", "date", "money", "unused"]], ["work_order", ["pages"]], ["work_order", []]];
+  const want = [["invoice", ["missing", "cut", "date", "totals", "unused"]], ["contract_letter", ["missing", "date", "money", "unused"]], ["work_order", ["pages"]], ["invoice", []], ["contract_letter", []], ["work_order", []]];
   for (const [tpl, fails] of want) {
     await page.click("#sample");
     assert.equal(await page.locator("#tpl").inputValue(), tpl);
@@ -69,7 +69,7 @@ test("editing the template or the data and pressing Preview Form updates the che
   await page.fill("#tmpl", "{{open");
   await page.fill("#data", "{}");
   await page.click("#run");
-  assert.match(await page.locator("#out").innerText(), /Line 1: a \{\{ or \}\} has no partner/);
+  assert.match(await page.locator("#out").innerText(), /Line 1: a \{ or \} has no partner/);
   await ctx.close();
 });
 
@@ -78,7 +78,26 @@ test("choosing a template from the list fills both boxes, and the checklist and 
   await page.selectOption("#tpl", "invoice");
   assert.ok((await page.locator("#tmpl").inputValue()).includes("INVOICE"));
   assert.ok((await page.locator("#data").inputValue()).includes("INV00064"));
-  assert.deepEqual(await failIds(page), ["missing", "cut", "date", "totals", "unused"]);
+  assert.deepEqual(await failIds(page), []); // the clean invoice
+  assert.equal(await page.locator("#summary").innerText(), "All 9 rules passed.");
+  await page.selectOption("#tpl", "contract_letter");
+  assert.ok((await page.locator("#tmpl").inputValue()).includes("{{customer!}}"));
+  assert.ok(!(await page.locator("#tmpl").inputValue()).includes("custmer"));
+  assert.deepEqual(await failIds(page), []); // the clean letter, not the one with the typo
+  await ctx.close();
+});
+
+test("if the samples file cannot be loaded the page says so and still previews what is typed", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.route("**/printform/samples.json", (r) => r.fulfill({ status: 404, body: "no" }));
+  await page.goto(base + "printform/");
+  await page.waitForSelector("#out .err");
+  assert.match(await page.locator("#out .err").innerText(), /samples could not be loaded/);
+  await page.fill("#tmpl", "Hi {{a}}");
+  await page.fill("#data", '{"a": "there"}');
+  await page.click("#run");
+  assert.equal(await page.locator("pre.sheet").innerText(), "Hi there");
   await ctx.close();
 });
 

@@ -53,7 +53,8 @@
       "price": 125.0
      }
     ]
-   }
+   },
+   "clean": true
   },
   {
    "id": "invoice_seeded",
@@ -328,6 +329,65 @@
      }
     ]
    }
+  },
+  {
+   "id": "invoice_clean",
+   "template": "invoice",
+   "label": "Invoice, nothing wrong",
+   "data": {
+    "invoice_id": "INV00064",
+    "invoice_date": "2025-01-03",
+    "due_date": "2025-02-02",
+    "po_number": "PO-1001",
+    "customer": "Quarry School Annex",
+    "city": "Applecroft",
+    "items": [
+     {
+      "desc": "Drive belt",
+      "qty": 1,
+      "price": 26.62
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 39.96
+     },
+     {
+      "desc": "Duct tape and sealant kit",
+      "qty": 2,
+      "price": 25.42
+     },
+     {
+      "desc": "Run capacitor",
+      "qty": 1,
+      "price": 38.82
+     },
+     {
+      "desc": "Labour (5 hours)",
+      "qty": 5,
+      "price": 125.0
+     }
+    ],
+    "subtotal": 781.24,
+    "tax": 101.56,
+    "total": 882.8
+   },
+   "clean": true
+  },
+  {
+   "id": "letter_clean",
+   "template": "contract_letter",
+   "label": "Contract letter, nothing wrong",
+   "data": {
+    "contract_id": "SC001",
+    "customer": "Ibrahim Grant",
+    "plan": "Basic",
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31",
+    "annual_price": 480.0,
+    "visits_included": 1
+   },
+   "clean": true
   }
  ]
 }

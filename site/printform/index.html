@@ -218,12 +218,12 @@ function check(){
   $('#out').innerHTML=h;
 }
 function setSample(s){$('#tpl').value=s.template;$('#tmpl').value=s.template_text||state.lib.templates[s.template].text;$('#data').value=JSON.stringify(s.data,null,2);check()}
-fetch('samples.json').then(function(r){return r.json()}).then(function(lib){
+fetch('samples.json').then(function(r){if(!r.ok)throw new Error('samples.json answered '+r.status);return r.json()}).then(function(lib){
   state.lib=lib;var sel=$('#tpl');
   Object.keys(lib.templates).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=lib.templates[k].label;sel.appendChild(o)});
   setSample(lib.samples[0]);si=1;
-});
-$('#tpl').onchange=function(){var k=this.value,first=state.lib.samples.filter(function(s){return s.template===k})[0];if(first)setSample(first);else{$('#tmpl').value=state.lib.templates[k].text;check()}};
+}).catch(function(e){$('#out').innerHTML='<p class="err">The samples could not be loaded ('+esc(e.message)+'). You can still paste a template and data and press Preview Form.</p>'});
+$('#tpl').onchange=function(){var k=this.value,clean=state.lib.samples.filter(function(s){return s.template===k&&s.clean})[0];if(clean)setSample(clean);else{$('#tmpl').value=state.lib.templates[k].text;check()}};
 $('#run').onclick=check;
 $('#sample').onclick=function(){if(!state.lib)return;setSample(state.lib.samples[si%state.lib.samples.length]);si++};
 $('#dl').onclick=function(){if(!state.result)return;var b=new Blob([P.toText(state.result)],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='print-form-checklist.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};

@@ -56,11 +56,43 @@ test("a form that is exactly one page long passes and one line more needs a seco
   assert.equal(over.pages[1].length, 1);
 });
 
-test("a page holds 40 lines, written here by hand, and the long sample is 52 lines on two pages", () => {
+test("a page holds 40 lines, written here by hand, and the long sample is 51 lines on two pages", () => {
   assert.equal(P.LINES_PER_PAGE, 40);
   const r = sample("work_order_long");
-  assert.equal(r.lineCount, 52);
-  assert.deepEqual(r.pages.map((p) => p.length), [40, 12]);
+  assert.equal(r.lineCount, 51);
+  assert.deepEqual(r.pages.map((p) => p.length), [40, 11]);
+});
+
+test("a template that ends with a newline has no phantom last line: exactly 40 lines still fits one page", () => {
+  const forty = Array.from({ length: 40 }, (_, i) => "line " + i).join("\n");
+  assert.deepEqual(failing(run(forty + "\n", {})), []);
+  assert.deepEqual(run(forty + "\n", {}).pages.map((p) => p.length), [40]);
+  assert.deepEqual(failing(run(forty + "\nextra\n", {})), ["pages"]);
+});
+
+test("a stray single or triple brace is a template mistake, not printed text", () => {
+  for (const text of ["Dear {{{name}}},", "a } b", "{ {{a}}"]) assert.equal(run(text, { a: 1, name: "x" }).ok, false, text);
+});
+
+test("a data field is only used when the template reads it from the data, not when a row field has the same name", () => {
+  const t = "{{#items}}\n{{desc}}\n{{/items}}";
+  assert.deepEqual(failing(run(t, { items: [{ desc: "a" }], desc: "never printed" })), ["unused"]);
+  assert.deepEqual(failing(run("{{#items}}\n{{desc}} {{shop}}\n{{/items}}", { items: [{ desc: "a" }], shop: "found in the root data" })), []);
+});
+
+test("totals name a row or a subtotal that is not a number, instead of blaming the sum", () => {
+  const t = "{{#items}}\n{{qty}}\n{{/items}}\n{{subtotal}}";
+  const row = run(t, { items: [{ qty: 1, price: "ten" }], subtotal: 10 }).rules.find((x) => x.id === "totals");
+  assert.equal(row.status, "fail");
+  assert.match(row.detail[0], /Row 1 of items: qty or price is not a number/);
+  const sub = run(t, { items: [{ qty: 1, price: 10 }], subtotal: "abc" }).rules.find((x) => x.id === "totals");
+  assert.equal(sub.status, "fail");
+  assert.match(sub.detail[0], /subtotal is "abc"/);
+});
+
+test("the clean invoice and the clean letter pass every rule", () => {
+  assert.deepEqual(failing(sample("invoice_clean")), []);
+  assert.deepEqual(failing(sample("letter_clean")), []);
 });
 
 test("a required field that is empty or only spaces fails, a filled one passes", () => {
@@ -95,7 +127,7 @@ test("totals: lines, 13 percent tax and total are each checked, and a form witho
 });
 
 test("template mistakes are named by line and stop the preview, and the other rules say they were not checked", () => {
-  for (const [text, want] of [["{{a", /Line 1: a \{\{ or \}\} has no partner/], ["{{a|shout}}", /unknown filter "shout"/], ["{{#items}}\n{{x}}", /never closed/],
+  for (const [text, want] of [["{{a", /Line 1: a \{ or \} has no partner/], ["{{a|shout}}", /unknown filter "shout"/], ["{{#items}}\n{{x}}", /never closed/],
     ["{{/items}}", /closes a block that was not opened/], ["{{#a}}\n{{#b}}\n{{/b}}\n{{/a}}", /cannot be nested/], ["x {{#items}}", /must be alone on its line/], ["{{ 1bad }}", /cannot read the placeholder/]]) {
     const r = run(text, { items: [], a: [], b: [] });
     assert.equal(r.ok, false, text);
