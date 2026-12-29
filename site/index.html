@@ -209,12 +209,12 @@ footer.note{color:var(--text-3);font-size:14px;padding:28px 0 48px}
   <ul>
    <li><b>Fault checks:</b> count the records that break a rule, such as completed jobs with no invoice. A count above zero is Failed.</li>
    <li><b>Tie-outs:</b> compare a report total with the same total taken straight from the database. A match shows Balanced. A mismatch shows Unbalanced.</li>
-   <li><b>Datasets:</b> Raw records has the five seeded faults. After cleanup is the same company, remediated in place: invoices and payments recorded, missing technician and service item fields filled in, the losing contract repriced, and paid hours reconciled to work orders. Both run the same ten checks, and no rows are deleted.</li>
+   <li><b>Datasets:</b> Raw records has the five built-in faults. After cleanup is the same company, remediated in place: invoices and payments recorded, missing technician and service item fields filled in, the losing contract repriced, and paid hours reconciled to work orders. Both run the same ten checks, and no rows are deleted.</li>
   </ul>
   <h3>Limits</h3>
   <ul>
-   <li><b>Synthetic scope:</b> generated with a fixed seed for one fictional company and one year. It says nothing about other businesses.</li>
-   <li><b>Known faults:</b> seeded on purpose, so the checks were written to find them. This shows the method, not a hit rate on unknown problems.</li>
+   <li><b>Synthetic scope:</b> generated with a fixed seed for one mock company and one year. It says nothing about other businesses.</li>
+   <li><b>Known faults:</b> built in on purpose, so the checks were written to find them. This shows the method, not a hit rate on unknown problems.</li>
    <li><b>Shifted totals:</b> the corrected records change the totals. For example, billed goes up once the missing invoices are recorded.</li>
    <li><b>Illustrative causes:</b> root causes and fixes show how a team would investigate. They are not verified findings.</li>
   </ul>
@@ -306,19 +306,19 @@ function renderStrip(){
   el.className='strip '+(bad?'bad':'good');
   el.innerHTML='<span class="period">'+M.period+'</span>'+
    '<span class="stat"><span class="ic" aria-hidden="true">'+(bad?'✕':'✓')+'</span><span><b>'+(bad?sum.failed+' of '+sum.checks+' checks failed':'All '+sum.checks+' checks passed')+'</b>'+(bad?', '+sum.passed+' passed':'')+'</span></span>'+
-   '<span><b>'+(st.after?AFTER:RAW)+'</b>: '+(st.after?'fixed <small class="par">(invoices issued, overdue cleared, hours reconciled)</small>':'the five seeded faults are in the records')+'</span>';
+   '<span><b>'+(st.after?AFTER:RAW)+'</b>: '+(st.after?'fixed <small class="par">(invoices issued, overdue cleared, hours reconciled)</small>':'the five built-in faults are in the records')+'</span>';
 }
 function renderView(){
   var v=M.views[st.role],cards=viewCards();
   $('#dsP').setAttribute('aria-pressed',!st.after);$('#dsF').setAttribute('aria-pressed',st.after);
-  var h='<h2>'+v.heading+'</h2><p class="sub"><span>'+v.sub+'</span><span class="prov">Sample data · seeded faults · illustrative causes</span></p>'+viz()+
+  var h='<h2>'+v.heading+'</h2><p class="sub"><span>'+v.sub+'</span><span class="prov">Mock data · built-in faults · illustrative causes</span></p>'+viz()+
    '<div class="grid">'+cards.map(card).join('')+'</div>';
   $('#view').innerHTML=h;
   Array.prototype.forEach.call(document.querySelectorAll('.kpi'),function(b){b.onclick=function(){st.sel=b.dataset.id;render(true)}});
 }
 function renderProof(){
   var c=find(st.sel),s=side(c),b=c.before,a=c.after,changed=b.value!==a.value,en=c.enablement;
-  var cause=en.cause_illustrative||'Not a seeded fault. The totals add up.';
+  var cause=en.cause_illustrative||'Not a built-in fault. The totals add up.';
   var rows=M.tie_out_ids.map(find).map(function(t){var ts=side(t),mid='';
     if(st.after){var d=t.after.value-t.before.value;
       mid=Math.abs(d)<0.005?'<span class="dl same">No change</span>':'<span class="dl up">'+(d>0?'▲ ':'▼ ')+show(t,Math.abs(d),false)+'</span>'}

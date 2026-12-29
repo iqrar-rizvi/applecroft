@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A made-up heating and cooling company with five seeded data problems, the checks that find them, and a page that shows them.",
+  "description": "A mock heating and cooling company with five built-in data problems, the checks that find them, and a page that shows them.",
   "scripts": {
     "test": "node --test tests/page.test.mjs tests/crosscheck.test.mjs tests/brief.test.mjs tests/renewals.test.mjs tests/printform.logic.test.mjs tests/printform.test.mjs"
   },

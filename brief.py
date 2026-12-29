@@ -83,7 +83,7 @@ def today(con):
     owed = con.execute("""SELECT COALESCE(SUM(i.total), 0) - COALESCE((SELECT SUM(amount) FROM payments), 0) FROM invoices i""").fetchone()[0]
     return [{"label": "Open jobs", "value": str(open_n), "note": f"{prog} in progress, {open_n - prog} scheduled"},
             {"label": "Still owed by customers", "value": check.money(check.cents(owed)), "note": "billed minus collected, all invoices"},
-            {"label": "Data as of", "value": check.as_of(con), "note": "the last day in the made-up records"}]
+            {"label": "Data as of", "value": check.as_of(con), "note": "the last day in the mock records"}]
 
 
 def build_brief(db_path):

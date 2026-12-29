@@ -179,11 +179,11 @@ PAGE = """<!DOCTYPE html>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
  <div class="dhead"><h2 id="dtitle">About the SOPs</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
  <div class="dbody">
-  <p>Each seeded fault has one short runbook: who does it, when, the steps, and the check that proves it worked.</p>
+  <p>Each built-in fault has one short runbook: who does it, when, the steps, and the check that proves it worked.</p>
   <ul>
    <li><b>Illustrative:</b> the workflows and causes show how a team would work, not verified findings.</li>
    <li><b>Provable:</b> every runbook names a check you can run yourself. The raw and after-cleanup counts come from those checks.</li>
-   <li><b>Sample data:</b> one fictional company and one year, with the faults seeded on purpose.</li>
+   <li><b>Sample data:</b> one mock company and one year, with the faults built in on purpose.</li>
   </ul>
  </div>
 </aside>
@@ -378,7 +378,7 @@ REPORTS_PAGE = """<!DOCTYPE html>
 <!-- shell:end -->
 <main>
 <div class="rhead"><h1>Report Library</h1>
-<p>The first four reports for Applecroft, each tied out to the database: every total in a report is compared with the same total taken straight from the data. Fixed data balances. The problem data shows where the seeded faults reach these reports.</p></div>
+<p>The first four reports for Applecroft, each tied out to the database: every total in a report is compared with the same total taken straight from the data. Fixed data balances. The problem data shows where the built-in faults reach these reports.</p></div>
 {reports}
 {checker}
 <footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
@@ -391,7 +391,7 @@ REPORTS_PAGE = """<!DOCTYPE html>
   <p>A report library is a set of named reports that anyone can run the same way. Each one here has tie-outs so you can trust the total.</p>
   <ul>
    <li><b>Tie-out:</b> the report total next to the database total. Equal means Balanced; different means Unbalanced.</li>
-   <li><b>Fixed and problem data:</b> the same business with and without the five seeded faults.</li>
+   <li><b>Fixed and problem data:</b> the same business with and without the five built-in faults.</li>
    <li><b>Run it yourself:</b> <code class="chk">python reports.py data/fixed/applecroft_fixed.sqlite</code></li>
   </ul>
  </div>
@@ -473,10 +473,10 @@ def build_reports_page():
     checker = f"""<section class="rep" id="report-vs-sql" aria-labelledby="h-report-vs-sql">
 <h2 id="h-report-vs-sql">Check a Report Against Its SQL</h2>
 <p class="q">Someone sends a spreadsheet and says it came from a query. This tool runs the query on the database and shows, line by line, where the two disagree and why.</p>
-<p class="sum">The example is the Not Yet Quoted report with four mistakes added by hand: a dropped row, an estimate $50 too high, a name in capitals, and a made-up row. The tool finds all four.</p>
+<p class="sum">The example is the Not Yet Quoted report with four mistakes added by hand: a dropped row, an estimate $50 too high, a name in capitals, and a mock row. The tool finds all four.</p>
 {terminal(cmd)}
 <div class="wrap" tabindex="0" role="region" aria-label="Result of the check"><pre class="cmd" style="margin:0">{html.escape(reportcheck.render(stale))}</pre></div>
-<p class="more">The query is read-only: one SELECT, run on a copy of made-up data. Exit code 0 means the report matches, 1 means it does not, 2 means the check could not run.</p>
+<p class="more">The query is read-only: one SELECT, run on a copy of mock data. Exit code 0 means the report matches, 1 means it does not, 2 means the check could not run.</p>
 </section>"""
     page = REPORTS_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS, script=REPORTS_SCRIPT, reports="\n".join(parts), checker=checker, shell=shell.open_shell("reports"), close=shell.CLOSE_SHELL)
     (target / "index.html").write_text(page, encoding="utf-8")
@@ -536,7 +536,7 @@ BRIEF_PAGE = """<!DOCTYPE html>
   <ul>
    <li><b>Green:</b> the count behind the line is zero.</li>
    <li><b>Red:</b> the count is above zero. The line says how many and gives the first example.</li>
-   <li><b>Fixed and problem data:</b> the same business with and without the five seeded faults.</li>
+   <li><b>Fixed and problem data:</b> the same business with and without the five built-in faults.</li>
    <li><b>Run it yourself:</b> <code class="chk">python brief.py data/fixed/applecroft_fixed.sqlite</code></li>
   </ul>
  </div>
@@ -626,7 +626,7 @@ RENEW_PAGE = """<!DOCTYPE html>
   <p>Contract renewals are where recurring revenue is won or quietly lost. The tracker keeps the date, the owner and the billing in one place.</p>
   <ul>
    <li><b>At risk:</b> the renewal price of contracts whose renewal is still a sent quote or has not been started.</li>
-   <li><b>Billing date differs from renewal date:</b> the renewal says one start, the billing schedule says another. The fixed data has none; the problem data has four, seeded on purpose.</li>
+   <li><b>Billing date differs from renewal date:</b> the renewal says one start, the billing schedule says another. The fixed data has none; the problem data has four, built in on purpose.</li>
    <li><b>Decision date passed, not contacted:</b> a work flag, not a data fault.</li>
    <li><b>Run it yourself:</b> <code class="chk">python renewals.py data/fixed/applecroft_fixed.sqlite</code></li>
   </ul>
@@ -740,7 +740,7 @@ PF_PAGE = """<!DOCTYPE html>
 <div class="rhead"><h1>Print-Form Previewer</h1>
 <p>Drop in a form template and its sample data, see the page as it would print, and read a checklist of everything that would go wrong on paper: a missing value, a name cut off, a date in the wrong format, totals that do not add up. Everything runs in this page. Nothing is uploaded.</p></div>
 <div class="pf-grid">
- <div><label for="tpl">Start from a template</label><select id="tpl"></select><p class="hint">Choosing one fills both boxes below with made-up text.</p></div>
+ <div><label for="tpl">Start from a template</label><select id="tpl"></select><p class="hint">Choosing one fills both boxes below with mock text.</p></div>
 </div>
 <div class="pf-grid">
  <div><label for="tmpl">Template text</label><textarea id="tmpl" spellcheck="false" aria-describedby="syn"></textarea><p class="hint" id="syn">Placeholders: {{{{name}}}}, {{{{name!}}}} required, {{{{name:20}}}} width, {{{{name:&gt;10}}}} right-aligned, {{{{name|money}}}}, {{{{name|date}}}}, {{{{name|upper}}}}. A line with only {{{{#items}}}} or {{{{/items}}}} repeats the lines between.</p></div>
@@ -758,7 +758,7 @@ PF_PAGE = """<!DOCTYPE html>
   <p>Forms that look fine on screen fail on paper. This page renders the form the way a printer would, then checks it.</p>
   <ul>
    <li><b>Nine rules:</b> the template reads, every placeholder has data, required fields are filled, nothing is cut off, dates and money are written correctly, totals add up, the form fits one page, and no data is left unused.</li>
-   <li><b>Samples:</b> four made-up forms. Three carry mistakes added by hand; the checklist finds each one.</li>
+   <li><b>Samples:</b> four mock forms. Three carry mistakes added by hand; the checklist finds each one.</li>
    <li><b>Private:</b> nothing is sent anywhere.</li>
   </ul>
  </div>
@@ -869,8 +869,8 @@ def build_printform_page():
     long_wo = dict(wo_data, items=items * 8)
     samples = [
         {"id": "work_order_clean", "template": "work_order", "label": "Work order, nothing wrong", "data": wo_data, "clean": True},
-        {"id": "invoice_seeded", "template": "invoice", "label": "Invoice with five seeded mistakes", "data": bad_inv},
-        {"id": "letter_seeded", "template": "contract_letter", "label": "Contract letter with four seeded mistakes", "data": letter,
+        {"id": "invoice_seeded", "template": "invoice", "label": "Invoice with five built-in mistakes", "data": bad_inv},
+        {"id": "letter_seeded", "template": "contract_letter", "label": "Contract letter with four built-in mistakes", "data": letter,
          "template_text": PF_TEMPLATES["contract_letter"][1].replace("{{customer!}}", "{{custmer!}}")},
         {"id": "work_order_long", "template": "work_order", "label": "Work order that spills onto a second page", "data": long_wo},
         {"id": "invoice_clean", "template": "invoice", "label": "Invoice, nothing wrong", "data": inv_data, "clean": True},
