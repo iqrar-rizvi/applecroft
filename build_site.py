@@ -24,6 +24,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root))  # the tests run this with -I, which leaves the script folder off the path
+import renewals  # noqa: E402
 import shell  # noqa: E402
 site = root / "site"
 
@@ -581,6 +582,121 @@ def build_brief_page():
     return len(panels)
 
 
+RENEW_CSS = """
+.rn-ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:14px 0}
+.rn-ctl label{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.rn-ctl select{min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.rn-ctl .only{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.rn-ctl .only input{width:20px;height:20px}
+.rn-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 6px;padding:0;list-style:none}
+.rn-figs li{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rn-figs .v{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.rn-figs .l{display:block;color:var(--text-2);font-size:14px}
+.rn-count{margin:8px 0;color:var(--text-2);font-size:14.5px}
+td.flag{color:var(--accent);font-weight:600;min-width:14rem}
+"""
+
+RENEW_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Renewals \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="bf">
+<div class="rhead"><h1>Contract Renewal Tracker</h1>
+<p>Every service contract by the date its renewal must be decided, with who owns it, the revenue not yet secured, and a flag when the renewal date and the billing date disagree. The tie-outs compare the tracker with the database the same way the report library does.</p></div>
+<div class="bf-tog" role="group" aria-label="Which records to show"><button type="button" id="b-fixed" aria-pressed="true">Fixed Data</button><button type="button" id="b-problem" aria-pressed="false">Problem Data</button></div>
+{panels}
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Renewal Tracker</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>Contract renewals are where recurring revenue is won or quietly lost. The tracker keeps the date, the owner and the billing in one place.</p>
+  <ul>
+   <li><b>At risk:</b> the annual price of contracts whose renewal is still a sent quote or has not been started.</li>
+   <li><b>Billing date differs from renewal date:</b> the renewal says one start, the billing schedule says another. The fixed data has none; the problem data has four, seeded on purpose.</li>
+   <li><b>Decision date passed, not contacted:</b> a work flag, not a data fault.</li>
+   <li><b>Run it yourself:</b> <code class="chk">python renewals.py data/fixed/applecroft_fixed.sqlite</code></li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+RENEW_SCRIPT = REPORTS_SCRIPT + """
+(function(){
+var $=function(s){return document.querySelector(s)};
+function active(){return $('#panel-fixed').hidden?'problem':'fixed'}
+function filter(){
+ var k=active(),st=$('#st-'+k).value,only=$('#only-'+k).checked,rows=document.querySelectorAll('#panel-'+k+' tbody tr[data-status]'),n=0;
+ [].forEach.call(rows,function(r){var ok=(st==='all'||r.dataset.status===st)&&(!only||r.dataset.flag==='1');r.hidden=!ok;if(ok)n++});
+ $('#count-'+k).textContent='Showing '+n+' of '+rows.length+' contracts.';
+}
+function show(which){['fixed','problem'].forEach(function(k){$('#panel-'+k).hidden=k!==which;$('#b-'+k).setAttribute('aria-pressed',k===which?'true':'false')});
+ try{history.replaceState(null,'',which==='problem'?'#problem':'#fixed')}catch(e){}filter()}
+function fromHash(){show((location.hash||'')==='#problem'?'problem':'fixed')}
+$('#b-fixed').onclick=function(){show('fixed')};$('#b-problem').onclick=function(){show('problem')};
+['fixed','problem'].forEach(function(k){$('#st-'+k).onchange=filter;$('#only-'+k).onchange=filter});
+window.addEventListener('hashchange',fromHash);
+if((location.hash||'')==='#problem')show('problem');else filter();
+})();
+"""
+
+
+def build_renewals_page():
+    import csv
+    target = site / "renewals"
+    target.mkdir(exist_ok=True)
+    panels = []
+    for version in ("fixed", "problem"):
+        t = json.loads((root / "output" / f"renewals_{version}.json").read_text(encoding="utf-8"))
+        with open(target / f"renewals_{version}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(t["columns"])
+            w.writerows(t["rows"])
+        figs = [("Contracts", f'{len(t["rows"])}'), ("At risk", f'${t["at_risk"]:,.2f}'), ("Declined", f'${t["lost"]:,.2f}'), ("Flagged rows", f'{t["flagged"]}')]
+        figs_html = "".join(f'<li><span class="v">{html.escape(v)}</span><span class="l">{html.escape(k)}</span></li>' for k, v in figs)
+
+        def num(x):
+            return f"{x:,.2f}" if isinstance(x, float) else f"{x:,}"
+        ties = "".join(f'<tr><th scope="row">{html.escape(x["label"])}</th><td class="n">{num(x["report"])}</td><td class="n">{num(x["database"])}</td><td>{status(x["ok"])}</td></tr>' for x in t["tie_outs"])
+        head = "".join(f'<th scope="col"{" class=\"n\"" if "($)" in c else ""}>{html.escape(c)}</th>' for c in t["columns"])
+        body = ""
+        for r in t["rows"]:
+            key = {v: k for k, v in renewals.STATUS_WORDS.items()}[r[7]]
+            cells = "".join(cell(v, "($)" in t["columns"][i]) if t["columns"][i] != "Flag" else f'<td class="flag">{html.escape(v)}</td>' for i, v in enumerate(r))
+            body += f'<tr data-status="{key}" data-flag="{1 if r[10] else 0}">{cells}</tr>'
+        hide = "" if version == "fixed" else " hidden"
+        opts = '<option value="all">All Statuses</option>' + "".join(f'<option value="{k}">{v}</option>' for k, v in renewals.STATUS_WORDS.items())
+        panels.append(f"""<div id="panel-{version}"{hide}><p class="bf-head" role="status">{html.escape(version.capitalize())} data: {html.escape(t["summary"])}</p>
+<ul class="rn-figs" aria-label="Totals">{figs_html}</ul>
+<h2 style="font-size:18px;margin:22px 0 8px">Tie-Outs</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs, {version} data"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col" class="n">Tracker</th><th scope="col" class="n">Database</th><th scope="col">Result</th></tr></thead><tbody>{ties}</tbody></table></div>
+<h2 style="font-size:18px;margin:22px 0 8px">Contracts by Decision Date</h2>
+<div class="rn-ctl"><div><label for="st-{version}">Status</label><select id="st-{version}">{opts}</select></div>
+<label class="only"><input type="checkbox" id="only-{version}"> Show only flagged rows</label></div>
+<p class="rn-count" id="count-{version}" role="status" aria-live="polite"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Contracts, {version} data"><table class="rt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>
+<p class="more"><a href="renewals_{version}.csv" download>Download all {len(t["rows"])} rows as CSV</a></p></div>""")
+    page = RENEW_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + BRIEF_CSS + RENEW_CSS, script=RENEW_SCRIPT, panels="\n".join(panels), shell=shell.open_shell("renewals"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(panels)
+
+
 CROSS_CSS = """
 .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:18px 0 8px}
 .cc label,.cc .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
@@ -772,4 +888,5 @@ write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
 print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
 print("wrote", build_crosscheck_page(), "cross-checker samples in", site / "crosscheck")
+print("wrote", build_renewals_page(), "renewal tracker panels in", site / "renewals" / "index.html")
 print("wrote", build_brief_page(), "morning brief panels in", site / "brief" / "index.html")
