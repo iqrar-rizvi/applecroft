@@ -1,8 +1,8 @@
 # Applecroft Heating and Cooling
 
-A made-up heating and cooling company with a year of made-up data, five seeded problems, and a script that finds them.
+A mock heating and cooling company with a year of mock data, five built-in problems, and a script that finds them.
 
-Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are invented. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
+Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are mock. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
 **[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Print preview →](https://iqrar-rizvi.github.io/applecroft/printform/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
@@ -12,7 +12,7 @@ Built with Claude (an AI assistant) and reviewed by me. All rights reserved.
 
 ## Start here
 
-- **What it is:** A made-up heating and cooling company with five seeded data faults, and the checks that find them.
+- **What it is:** A mock heating and cooling company with five built-in data faults, and the checks that find them.
 - **Open first:** [the live page](https://iqrar-rizvi.github.io/applecroft/)
 - **Run it:** `python serve.py`, then open http://localhost:8000
 
@@ -41,7 +41,7 @@ About 12 months (2025-01-01 to 2025-12-31). The data builds the same way every t
 
 Two versions of the same business:
 
-- **problem** has the five problems seeded in it.
+- **problem** has the five problems built in.
 - **fixed** has them repaired. Every check passes here.
 
 ## How to run
@@ -75,9 +75,9 @@ npm test                            # 96 browser and logic tests (page, crossche
 
 ## The five problems
 
-Each one is seeded a known number of times, so a check can be proven right.
+Each one is built in a known number of times, so a check can be proven right.
 
-| # | Problem | The check | Seeded | What the check finds on the problem data |
+| # | Problem | The check | Built in | What the check finds on the problem data |
 |---|---|---|---:|---|
 | 1 | **Revenue leak**: jobs finished but never invoiced | `completed_wo_without_invoice == 0` | 14 | 14 completed jobs, $13,844.06 before tax |
 | 2 | **Losing contract**: costs more to serve than it earns | `contracts_cost_over_revenue == 0` | 1 | SC047: cost $5,769.58, revenue $3,600.00 |
@@ -112,19 +112,19 @@ A quick calculation can go wrong here. If invoices are joined straight to paymen
 ## How the proof works
 
 - The expected counts (14, 1, 23, 1, 11) are written into the tests by hand, not read from the generator. Change the generator and the tests still expect the right answer.
-- Each check has a test that it fails on the problem data with exactly the seeded count, and passes on the fixed data.
-- Each check also has a test that repairs or breaks one seeded item on purpose (invoice one leaked job, reprice the contract, pay one old invoice, and so on) and sees the count move by one.
-- The tests also prove the data builds identically twice, both versions differ only where problems were seeded, and the JSON has what the page needs.
+- Each check has a test that it fails on the problem data with exactly the built-in count, and passes on the fixed data.
+- Each check also has a test that repairs or breaks one built-in item on purpose (invoice one leaked job, reprice the contract, pay one old invoice, and so on) and sees the count move by one.
+- The tests also prove the data builds identically twice, both versions differ only where problems were built in, and the JSON has what the page needs.
 
 ## Files
 
 ```
-generate.py            builds the data (seeded), seeds the problems
+generate.py            builds the data (seeded), builds in the problems
 check.py               the checks, console summary, JSON output
 view_model.py          turns the two check files into one model for the page (output/view_model.json)
 build_site.py          copies that model to site/, builds the SOP pages and the Reports page
 reportcheck.py         checks a report CSV against the SQL that should produce it
-renewals.py            the contract renewal tracker and its table: builds contract_renewals, four seeded billing dates, tie-outs, JSON output
+renewals.py            the contract renewal tracker and its table: builds contract_renewals, four built-in billing dates, tie-outs, JSON output
 brief.py               the service-manager morning brief: one green or red line per check, console summary, JSON output
 reports.py             the report library: four reports with tie-outs, console summary, JSON output
 extras.py              the four extra tables (recommendations, comments, discounts, contract visits)
@@ -139,19 +139,19 @@ tests/test_view_model.py  17 tests: the model matches the checks, the short caus
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
-tests/printform.logic.test.mjs  20 tests: the nine rules, each seeded sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
+tests/printform.logic.test.mjs  20 tests: the nine rules, each built-in sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
 tests/printform.test.mjs  8 browser tests: the clean form, all six samples, editing, the template list, the download, 44px buttons and phone width, contrast in both themes
-tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four seeded billing dates, the builder run twice, six deliberate breaks
+tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four built-in billing dates, the builder run twice, six deliberate breaks
 tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
 tests/brief.test.mjs   5 browser tests: Green and Red in words, the fixed and problem panels, 44px buttons, About, both themes
-tests/crosscheck.test.mjs  16 tests: the CSV reader, export detection, the 11 seeded gaps, totals that tie out, the samples known mistakes, the download, and six review cases (ragged rows, odd ids, bad totals, status case, dates, formula cells)
+tests/crosscheck.test.mjs  16 tests: the CSV reader, export detection, the 11 built-in gaps, totals that tie out, the samples known mistakes, the download, and six review cases (ragged rows, odd ids, bad totals, status case, dates, formula cells)
 tests/page.test.mjs    41 browser tests (six of them for the Reports page, the Cross-Checker and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/
 data/problem/          applecroft_problem.sqlite and csv/
 data/fixed/            applecroft_fixed.sqlite and csv/
 examples/              the sample report, a stale copy of it, and the query for the checker
-data/problems.json     the five problems, with illustrative causes and fixes, and the seeded ids
+data/problems.json     the five problems, with illustrative causes and fixes, and the built-in ids
 output/                checks_problem.json, checks_fixed.json, reports_problem.json, reports_fixed.json
 ```
 
@@ -170,13 +170,13 @@ Each fault has a one-page procedure in `sops/`: who does it, when, the steps, ho
 | Discounts Given | How much came off job prices, and why? | 140 ($21,994.14) | count, discount total, list price minus discount equals the invoice subtotal, every discounted job has an invoice |
 | Contract Visit Schedule | For each contract, which visits are done, cancelled, missed or to come? | 55 contracts | contract count, done visits equal completed maintenance jobs, no visit tied to another contract's job, no contract short of visits |
 
-All 15 tie-outs balance on the fixed data. On the problem data two do not: a comment whose author is not the job's technician, and a discounted job that has no invoice. Those are the seeded data-entry gap and revenue leak showing up in reports nobody built them for, which is what tie-outs are for. `python build_site.py` turns the results into `site/reports/index.html` (tie-out tables for both datasets, the first 12 rows, and a CSV download of every row).
+All 15 tie-outs balance on the fixed data. On the problem data two do not: a comment whose author is not the job's technician, and a discounted job that has no invoice. Those are the built-in data-entry gap and revenue leak showing up in reports nobody built them for, which is what tie-outs are for. `python build_site.py` turns the results into `site/reports/index.html` (tie-out tables for both datasets, the first 12 rows, and a CSV download of every row).
 
 The four extra tables come from `extras.py`, built from the clean business with their own random stream after the older tables, so no older row changed.
 
 ## Checking a report against its SQL
 
-`reportcheck.py` takes a report export (CSV) and the SQL that should produce it, runs the query on the made-up database (opened read-only; one SELECT only), and lists where they disagree.
+`reportcheck.py` takes a report export (CSV) and the SQL that should produce it, runs the query on the mock database (opened read-only; one SELECT only), and lists where they disagree.
 
 ```
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite
@@ -189,7 +189,7 @@ python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db dat
 | differs | same key, different value: the number differs by an amount, the text differs only in capitals or spacing, one side is blank, or different text |
 | duplicate | the same key appears twice in the report |
 
-Columns match by name (case and spacing ignored); rows match on `--key` (the first column by default; a comma list for a composite key). Numbers agree within half a cent. The exit code is 0 (match), 1 (differences) or 2 (could not check). `examples/` holds the Not Yet Quoted report exactly as the library writes it (`unquoted_good.csv`, which matches) and a stale copy with four mistakes added by hand (`unquoted_stale.csv`: one row dropped, one estimate $50 too high, one name in capitals, one made-up row), which the tool finds. The Reports page shows that result.
+Columns match by name (case and spacing ignored); rows match on `--key` (the first column by default; a comma list for a composite key). Numbers agree within half a cent. The exit code is 0 (match), 1 (differences) or 2 (could not check). `examples/` holds the Not Yet Quoted report exactly as the library writes it (`unquoted_good.csv`, which matches) and a stale copy with four mistakes added by hand (`unquoted_stale.csv`: one row dropped, one estimate $50 too high, one name in capitals, one mock row), which the tool finds. The Reports page shows that result.
 
 ## The cross-checker for finance staff
 
@@ -201,7 +201,7 @@ Columns match by name (case and spacing ignored); rows match on `--key` (the fir
 | Work orders | a completed job has a technician, a service item and a completed date that is not before it opened; work order id appears once | lines; completed jobs |
 | Service contracts | annual price above zero; at least one visit; end date after start date; contract id appears once | lines; sum of annual price |
 
-The export type is picked from the column names (change it if that is wrong). On the real problem export the work order rules find exactly the 11 seeded data entry gaps (6 no technician, 5 no service item); every line of the invoice and contract exports passes. **Load a Sample** cycles through three small files built by `build_site.py` (`site/crosscheck/samples/`): work orders from the problem data, 40 invoices with three mistakes added by hand (tax, total, due date; the total does not tie out), and 30 contracts with two mistakes. The rules live in `site/crosscheck/logic.js` with no libraries, and `tests/crosscheck.test.mjs` runs them without a browser.
+The export type is picked from the column names (change it if that is wrong). On the real problem export the work order rules find exactly the 11 built-in data entry gaps (6 no technician, 5 no service item); every line of the invoice and contract exports passes. **Load a Sample** cycles through three small files built by `build_site.py` (`site/crosscheck/samples/`): work orders from the problem data, 40 invoices with three mistakes added by hand (tax, total, due date; the total does not tie out), and 30 contracts with two mistakes. The rules live in `site/crosscheck/logic.js` with no libraries, and `tests/crosscheck.test.mjs` runs them without a browser.
 
 ## The service-manager morning brief
 
