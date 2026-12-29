@@ -1,0 +1,74 @@
+wo_id,customer_id,service_item_id,technician_id,contract_id,wo_type,status,opened_date,completed_date,summary
+WO00001,C021,SI0037,T07,,emergency,completed,2024-12-28,2025-01-01,Emergency call: unit down
+WO00041,C084,SI0163,T10,,repair,completed,2025-01-04,2025-01-04,Unit keeps shutting off
+WO00081,C075,SI0148,T07,,emergency,completed,2025-01-07,2025-01-08,After-hours leak
+WO00121,C071,SI0140,T03,SC021,maintenance,completed,2025-01-09,2025-01-12,Filter change and inspection
+WO00161,C108,SI0213,T01,,emergency,completed,2025-01-13,2025-01-16,Emergency call: no heat
+WO00194,C114,,T09,,repair,completed,2025-01-20,2025-01-20,Thermostat not responding
+WO00201,C072,SI0141,T02,,install,completed,2025-01-18,2025-01-21,New installation
+WO00241,C132,SI0262,T06,,repair,completed,2025-01-22,2025-01-27,Strange noise from the unit
+WO00281,C069,SI0138,T04,,repair,completed,2025-01-30,2025-02-02,No cooling
+WO00321,C072,SI0142,T07,,maintenance,completed,2025-02-07,2025-02-07,Yearly service visit
+WO00361,C150,SI0295,T04,,maintenance,cancelled,2025-02-09,,Yearly service visit
+WO00401,C126,SI0248,T02,,repair,completed,2025-02-16,2025-02-19,Water leak at the unit
+WO00441,C009,SI0016,T02,,emergency,completed,2025-02-22,2025-02-26,After-hours leak
+WO00481,C114,SI0225,T02,,install,completed,2025-02-25,2025-03-02,New installation
+WO00521,C066,SI0132,T11,,repair,completed,2025-03-05,2025-03-09,No heat
+WO00561,C093,SI0183,T04,,maintenance,completed,2025-03-14,2025-03-15,Yearly service visit
+WO00601,C099,SI0194,T03,,maintenance,completed,2025-03-19,2025-03-21,Yearly service visit
+WO00641,C075,SI0148,T08,,maintenance,completed,2025-03-23,2025-03-28,Yearly service visit
+WO00681,C105,SI0208,T03,,repair,completed,2025-04-03,2025-04-03,Thermostat not responding
+WO00721,C126,SI0249,T09,,repair,completed,2025-04-03,2025-04-08,Thermostat not responding
+WO00761,C075,SI0147,T02,,maintenance,completed,2025-04-15,2025-04-15,Seasonal tune-up
+WO00801,C099,SI0196,T07,SC041,maintenance,completed,2025-04-18,2025-04-20,Seasonal tune-up
+WO00841,C078,SI0151,T11,,repair,cancelled,2025-04-22,,No cooling
+WO00881,C039,SI0078,T08,,repair,completed,2025-05-03,2025-05-04,Thermostat not responding
+WO00921,C108,SI0212,T09,,install,completed,2025-05-07,2025-05-09,Replace unit
+WO00961,C084,SI0163,T07,,repair,completed,2025-05-15,2025-05-16,Unit keeps shutting off
+WO01001,C030,SI0060,T04,,repair,completed,2025-05-20,2025-05-24,Thermostat not responding
+WO01026,C108,,T09,,repair,completed,2025-05-26,2025-05-26,Unit keeps shutting off
+WO01041,C114,SI0226,T01,,repair,completed,2025-05-24,2025-05-28,No cooling
+WO01081,C015,SI0026,T06,,repair,completed,2025-06-02,2025-06-05,Strange noise from the unit
+WO01121,C084,SI0162,T10,,maintenance,completed,2025-06-10,2025-06-10,Filter change and inspection
+WO01161,C105,SI0209,T01,,repair,completed,2025-06-12,2025-06-16,No cooling
+WO01201,C147,SI0290,T07,,emergency,completed,2025-06-18,2025-06-23,Emergency call: unit down
+WO01241,C138,SI0275,T11,,repair,completed,2025-06-25,2025-06-28,No heat
+WO01269,C033,,T08,,repair,completed,2025-07-02,2025-07-02,No heat
+WO01281,C015,SI0025,T02,,repair,completed,2025-06-29,2025-07-04,Unit keeps shutting off
+WO01321,C037,SI0072,T01,SC015,maintenance,completed,2025-07-10,2025-07-10,Filter change and inspection
+WO01361,C054,SI0108,T04,,emergency,completed,2025-07-14,2025-07-15,Emergency call: no heat
+WO01401,C140,SI0278,T09,,repair,completed,2025-07-15,2025-07-20,Unit keeps shutting off
+WO01441,C147,SI0291,T12,,maintenance,completed,2025-07-22,2025-07-27,Filter change and inspection
+WO01481,C090,SI0177,T06,,repair,completed,2025-08-02,2025-08-03,Water leak at the unit
+WO01521,C144,SI0286,T04,,repair,cancelled,2025-08-07,,No cooling
+WO01554,C060,SI0123,,,maintenance,completed,2025-08-08,2025-08-13,Yearly service visit
+WO01561,C030,SI0060,T05,,repair,completed,2025-08-12,2025-08-14,No heat
+WO01601,C069,SI0138,T07,,repair,completed,2025-08-16,2025-08-19,Thermostat not responding
+WO01608,C036,SI0070,,,repair,completed,2025-08-18,2025-08-20,Unit keeps shutting off
+WO01641,C036,SI0070,T01,,emergency,completed,2025-08-23,2025-08-24,Emergency call: unit down
+WO01658,C060,SI0121,,,repair,completed,2025-08-23,2025-08-28,Strange noise from the unit
+WO01681,C041,SI0081,T07,,maintenance,completed,2025-08-28,2025-09-02,Filter change and inspection
+WO01721,C009,SI0016,T02,,maintenance,cancelled,2025-09-05,,Yearly service visit
+WO01761,C075,SI0148,T07,,repair,completed,2025-09-13,2025-09-14,Strange noise from the unit
+WO01801,C075,SI0145,T02,,repair,completed,2025-09-21,2025-09-21,No cooling
+WO01827,C012,,T12,,repair,completed,2025-09-24,2025-09-26,Unit keeps shutting off
+WO01838,C069,SI0138,,,repair,completed,2025-09-27,2025-09-28,No heat
+WO01841,C135,SI0270,T03,,maintenance,completed,2025-09-28,2025-09-28,Yearly service visit
+WO01881,C117,SI0232,T07,,maintenance,completed,2025-10-01,2025-10-04,Filter change and inspection
+WO01921,C041,SI0082,T03,,repair,completed,2025-10-05,2025-10-09,Thermostat not responding
+WO01961,C033,SI0065,T03,,repair,completed,2025-10-09,2025-10-13,Thermostat not responding
+WO01970,C012,,T02,,maintenance,completed,2025-10-10,2025-10-15,Seasonal tune-up
+WO02001,C126,SI0250,T11,,repair,completed,2025-10-15,2025-10-19,No heat
+WO02041,C030,SI0061,T07,,maintenance,completed,2025-10-23,2025-10-26,Yearly service visit
+WO02081,C087,SI0169,T07,,install,completed,2025-10-30,2025-11-01,New installation
+WO02121,C147,SI0291,T09,,repair,completed,2025-11-02,2025-11-07,Unit keeps shutting off
+WO02161,C081,SI0156,T08,,maintenance,completed,2025-11-15,2025-11-16,Yearly service visit
+WO02201,C048,SI0097,T08,,repair,completed,2025-11-20,2025-11-23,No heat
+WO02241,C099,SI0197,T08,,emergency,completed,2025-11-24,2025-11-28,Emergency call: no heat
+WO02261,C015,SI0026,,,maintenance,completed,2025-11-30,2025-12-02,Filter change and inspection
+WO02281,C137,SI0273,T06,,install,completed,2025-12-02,2025-12-04,Replace unit
+WO02321,C041,SI0082,T11,,maintenance,completed,2025-12-07,2025-12-11,Seasonal tune-up
+WO02361,C054,SI0107,T11,,maintenance,completed,2025-12-13,2025-12-18,Seasonal tune-up
+WO02401,C006,SI0010,T06,,repair,completed,2025-12-24,2025-12-25,Water leak at the unit
+WO02402,C027,SI0053,,,maintenance,completed,2025-12-21,2025-12-25,Yearly service visit
+WO02441,C114,SI0226,T09,,repair,completed,2025-12-28,2025-12-30,Unit keeps shutting off

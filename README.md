@@ -63,7 +63,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-node --test tests/page.test.mjs     # 39 tests
+npm test                            # 57 browser and logic tests (page.test.mjs and crosscheck.test.mjs)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -125,13 +125,14 @@ build_reports.py       writes output/applecroft_results.xlsx, applecroft_report.
 tools/make_pdf.mjs     prints the report to PDF with Chromium (Playwright)
 serve.py               serves site/ on this computer only
 sops/                  five SOP notes in Markdown, one per fault (the source)
-site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files
+site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files, crosscheck/ (page, logic.js, samples)
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
 tests/test_view_model.py  17 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
 tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
-tests/page.test.mjs    39 browser tests (four of them for the Reports page and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
+tests/crosscheck.test.mjs  16 tests: the CSV reader, export detection, the 11 seeded gaps, totals that tie out, the samples known mistakes, the download, and six review cases (ragged rows, odd ids, bad totals, status case, dates, formula cells)
+tests/page.test.mjs    41 browser tests (six of them for the Reports page, the Cross-Checker and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/
 data/problem/          applecroft_problem.sqlite and csv/
 data/fixed/            applecroft_fixed.sqlite and csv/
@@ -142,7 +143,7 @@ output/                checks_problem.json, checks_fixed.json, reports_problem.j
 
 ## SOP notes
 
-Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`. Both pages open inside the portfolio's page shell (`shell.py`: the same header with the name and icons, the same left list with QA Automation marked, and a row of buttons for Dashboard, SOPs, Reports, the code and About), so a visitor who clicks the portfolio card stays in the same site. The shell and the theme choice (the same `theme` key the portfolio uses) are written to `site/shell.css` and `site/shell.js`, and the dashboard's copy of the markup sits between its shell markers, so `python build_site.py` keeps the two pages identical. The command is shown in a terminal window with a Copy button. Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
+Each fault has a one-page procedure in `sops/`: who does it, when, the steps, how to prove it worked by running the check, and when to escalate (Escalation & exceptions), with its Related links to the other runbooks. `build_site.py` turns them into one runbook page, `site/sops/index.html`. Both pages open inside the portfolio's page shell (`shell.py`: the same header with the name and icons, the same left list with QA Automation marked, and a row of buttons for Dashboard, SOPs, Reports, Cross-Check, the code and About), so a visitor who clicks the portfolio card stays in the same site. The shell and the theme choice (the same `theme` key the portfolio uses) are written to `site/shell.css` and `site/shell.js`, and the dashboard's copy of the markup sits between its shell markers, so `python build_site.py` keeps the two pages identical. The command is shown in a terminal window with a Copy button. Each runbook is linked as `sops/#sop-<slug>`, and the Proof panel links to the one for the selected fault, which opens already selected. A test fails if a fault has no SOP, or if an SOP stops naming its own check.
 
 ## The report library
 
@@ -175,6 +176,18 @@ python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db dat
 | duplicate | the same key appears twice in the report |
 
 Columns match by name (case and spacing ignored); rows match on `--key` (the first column by default; a comma list for a composite key). Numbers agree within half a cent. The exit code is 0 (match), 1 (differences) or 2 (could not check). `examples/` holds the Not Yet Quoted report exactly as the library writes it (`unquoted_good.csv`, which matches) and a stale copy with four mistakes added by hand (`unquoted_stale.csv`: one row dropped, one estimate $50 too high, one name in capitals, one made-up row), which the tool finds. The Reports page shows that result.
+
+## The cross-checker for finance staff
+
+`site/crosscheck/` is a page for someone who has an export and needs to know which lines to chase. Pick a CSV file (it is read in the browser and never uploaded), and the page marks every line Pass or Fail against a few plain rules, says whether the file ties out to the totals you expect (type the line count or the total; blank skips it), and downloads only the failing lines with a reasons column.
+
+| Export | Line rules | Totals it can tie to |
+|---|---|---|
+| Invoices | tax is 13 percent of the subtotal; total is subtotal plus tax; due date is not before the invoice date; invoice id appears once | lines; sum of total |
+| Work orders | a completed job has a technician, a service item and a completed date that is not before it opened; work order id appears once | lines; completed jobs |
+| Service contracts | annual price above zero; at least one visit; end date after start date; contract id appears once | lines; sum of annual price |
+
+The export type is picked from the column names (change it if that is wrong). On the real problem export the work order rules find exactly the 11 seeded data entry gaps (6 no technician, 5 no service item); every line of the invoice and contract exports passes. **Load a Sample** cycles through three small files built by `build_site.py` (`site/crosscheck/samples/`): work orders from the problem data, 40 invoices with three mistakes added by hand (tax, total, due date; the total does not tie out), and 30 contracts with two mistakes. The rules live in `site/crosscheck/logic.js` with no libraries, and `tests/crosscheck.test.mjs` runs them without a browser.
 
 ## Excel and PDF
 

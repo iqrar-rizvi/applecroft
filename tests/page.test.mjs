@@ -528,8 +528,12 @@ test("the Reports page: four reports, tie-outs balance on fixed data and show tw
   }
 });
 
-test("every page links to the other two: Dashboard, SOPs and Reports", async () => {
-  for (const [url, here, hrefs] of [["", "Dashboard", { SOPs: "sops/", Reports: "reports/" }], ["sops/", "SOPs", { Dashboard: "../index.html", Reports: "../reports/" }], ["reports/", "Reports", { Dashboard: "../index.html", SOPs: "../sops/" }]]) {
+test("every page links to the other three: Dashboard, SOPs, Reports and Cross-Check", async () => {
+  for (const [url, here, hrefs] of [
+    ["", "Dashboard", { SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/" }],
+    ["sops/", "SOPs", { Dashboard: "../index.html", Reports: "../reports/", "Cross-Check": "../crosscheck/" }],
+    ["reports/", "Reports", { Dashboard: "../index.html", SOPs: "../sops/", "Cross-Check": "../crosscheck/" }],
+    ["crosscheck/", "Cross-Check", { Dashboard: "../index.html", SOPs: "../sops/", Reports: "../reports/" }]]) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(base + url);
@@ -566,5 +570,57 @@ test("the Reports page shows the report-versus-SQL example: the command copies, 
   await sec.locator(".copy").click();
   await page.waitForFunction(() => document.querySelector("#report-vs-sql .copy").textContent === "Copied \u2713", null, { timeout: 3000 });
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite");
+  await ctx.close();
+});
+
+test("the Cross-Checker page: a sample loads, lines are marked Pass or Fail in words, totals say Balanced or Unbalanced, red lines download, nothing overflows", async () => {
+  for (const w of [390, 1280]) {
+    const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    const requests = [];
+    page.on("request", (r) => requests.push(r.method() + " " + r.url()));
+    await page.goto(base + "crosscheck/");
+    assert.equal(await page.locator(".crumb .pb[aria-current=page]").innerText(), "Cross-Check");
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(await page.locator("#dl").isDisabled(), true, "nothing to download before a check");
+    // sample 1: work orders from the problem data (the 11 seeded gaps)
+    await page.click("#sample");
+    await page.locator("#summary").waitFor();
+    assert.match(await page.locator("#summary").innerText(), /^\d+ lines checked: \d+ Pass, 11 Fail\.$/);
+    assert.equal(await page.locator("#kind").inputValue(), "work_orders");
+    assert.equal(await page.locator(".st.ok").count(), 2, "both totals balance");
+    assert.equal(await page.locator("#lines tbody tr").count(), 11, "only the failing lines show at first");
+    for (const c of await page.locator("#lines td.fail, #lines td.pass").all()) assert.match(await c.innerText(), /Fail|Pass/);
+    await page.uncheck("#onlyred");
+    assert.ok((await page.locator("#lines tbody tr").count()) > 11);
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#dl")]);
+    assert.equal(dl.suggestedFilename(), "red-lines.csv");
+    const body = fs.readFileSync(await dl.path(), "utf8").trim().split("\n");
+    assert.equal(body.length, 12);
+    assert.ok(body[0].endsWith(",reasons"));
+    // sample 2: invoices, with an unbalanced total
+    await page.click("#sample");
+    await page.locator("#summary").filter({ hasText: "40 lines checked: 37 Pass, 3 Fail." }).waitFor();
+    assert.equal(await page.locator(".st.bad").count(), 1);
+    assert.match(await page.locator(".st.bad").innerText(), /Unbalanced/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `width ${w}`);
+    assert.deepEqual(requests.filter((r) => !r.startsWith("GET ")), [], "nothing is sent anywhere");
+    await ctx.close();
+  }
+});
+
+test("the Cross-Checker reads a chosen file in the browser, and says so plainly when the columns are wrong or the file is empty", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + "crosscheck/");
+  await page.setInputFiles("#file", path.join(site, "..", "data", "problem", "csv", "work_orders.csv"));
+  await page.locator("#summary").filter({ hasText: "2449 lines checked: 2438 Pass, 11 Fail." }).waitFor();
+  await page.setInputFiles("#file", { name: "x.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2\n") });
+  await page.locator("#out .err").filter({ hasText: "Choose what this export is" }).waitFor();
+  await page.selectOption("#kind", "invoices");
+  await page.click("#run");
+  assert.match(await page.locator("#out .err").innerText(), /missing the columns invoice_id/);
+  await page.setInputFiles("#file", { name: "e.csv", mimeType: "text/csv", buffer: Buffer.from("") });
+  await page.locator("#out .err").filter({ hasText: "That file is empty." }).waitFor();
   await ctx.close();
 });
