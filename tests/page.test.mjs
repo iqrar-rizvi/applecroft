@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "site");
 const MODEL = JSON.parse(fs.readFileSync(path.join(site, "view_model.json"), "utf8"));
-const TYPES = { ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css", ".js": "text/javascript" };
+const TYPES = { ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv" };
 
 let server, base, browser;
 let override = null; // a changed copy of the model for the deliberate-break tests
@@ -496,5 +496,61 @@ test("the header chips and the metadata strip: sample wording, a visible arrow, 
     }));
   }
   for (const t of tops) { assert.equal(t.dt, 1); assert.equal(t.dd, 1); assert.equal(t.chip, "chk"); }
+  await ctx.close();
+});
+
+test("the Reports page: four reports, tie-outs balance on fixed data and show two unbalanced on problem data, CSV links, no sideways scroll", async () => {
+  for (const w of [390, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + "reports/");
+    assert.equal(await page.locator(".crumb .pb[aria-current=page]").innerText(), "Reports");
+    assert.equal(await page.locator(".crumb .pb", { hasText: "Dashboard" }).getAttribute("href"), "../index.html");
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.deepEqual(await page.locator("section.rep h2").allInnerTexts(),
+      ["Service Recommendations Not Yet Quoted", "Technician Comments Log", "Discounts Given", "Contract Visit Schedule"]);
+    const lib = (v) => JSON.parse(fs.readFileSync(path.join(site, "..", "output", `reports_${v}.json`), "utf8")).reports.flatMap((r) => r.tie_outs);
+    const bad = lib("problem").filter((t) => !t.ok).length;
+    assert.equal(bad, 2, "two tie-outs are unbalanced on the problem data");
+    assert.equal(await page.locator(".st.bad").count(), bad);
+    assert.equal(await page.locator(".st.ok").count(), lib("fixed").length + lib("problem").length - bad);
+    // never colour alone: every status has words
+    for (const s of await page.locator(".st").all()) assert.match(await s.innerText(), /Balanced|Unbalanced/);
+    assert.equal(await page.locator("a[download]").count(), 4);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `width ${w}`);
+    await page.click("#aboutBtn");
+    assert.ok(await page.locator("#drawer").isVisible());
+    await page.keyboard.press("Escape");
+    assert.ok(!(await page.locator("#drawer").isVisible()));
+    const text = (await page.locator("main").innerText()).toLowerCase();
+    assert.ok(!text.includes("planted"));
+    await ctx.close();
+  }
+});
+
+test("every page links to the other two: Dashboard, SOPs and Reports", async () => {
+  for (const [url, here, hrefs] of [["", "Dashboard", { SOPs: "sops/", Reports: "reports/" }], ["sops/", "SOPs", { Dashboard: "../index.html", Reports: "../reports/" }], ["reports/", "Reports", { Dashboard: "../index.html", SOPs: "../sops/" }]]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(base + url);
+    assert.equal(await page.locator(".crumb .pb[aria-current=page]").innerText(), here);
+    for (const [name, href] of Object.entries(hrefs)) assert.equal(await page.locator(".crumb .pb", { hasText: name }).first().getAttribute("href"), href, `${here} -> ${name}`);
+    await ctx.close();
+  }
+});
+
+test("the report CSV downloads match the page's row counts", async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(base + "reports/");
+  const fixed = JSON.parse(fs.readFileSync(path.join(site, "..", "output", "reports_fixed.json"), "utf8")).reports;
+  assert.deepEqual(fixed.map((r) => r.rows.length), [50, 1091, 140, 55]);
+  for (const r of fixed) {
+    const res = await page.request.get(base + `reports/${r.id}.csv`);
+    assert.equal(res.status(), 200);
+    const body = (await res.text()).trim();
+    assert.ok(body.startsWith(r.columns.join(",")) || body.startsWith(`"${r.columns[0]}`), r.id);
+    assert.equal(body.split("\n").length - 1 >= r.rows.length, true, r.id);
+  }
   await ctx.close();
 });

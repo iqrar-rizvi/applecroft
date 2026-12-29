@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports · Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/roboto.woff2) format("woff2")}
+:root{--bg:#fff;--card:#fff;--surface-2:#f4f2ee;--line:#d3cfc8;--line-2:#aaa59b;--text:#14161a;--text-2:#2a2f37;--text-3:#444b56;--accent:#A94D2B;--accent-soft:rgba(169,77,43,.07);--accent-tint:rgba(169,77,43,.13);--pass:#14663a;--pass-soft:rgba(20,102,58,.10);--pass-line:rgba(20,102,58,.45);--fail:#a3200f;--fail-soft:rgba(163,32,15,.09);--fail-line:rgba(163,32,15,.45);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#1d4ed8;--info:#1b4fb8;--info-soft:rgba(27,79,184,.10);--info-line:rgba(27,79,184,.45);--overlay:rgba(14,16,19,.45);--hh:56px;--r:12px;--font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0e1013;--card:#15181d;--surface-2:#1b1f26;--line:#232832;--line-2:#4a515e;--text:#eceef2;--text-2:#e1e5ea;--text-3:#cdd2da;--accent:#d97757;--accent-soft:rgba(217,119,87,.08);--accent-tint:rgba(217,119,87,.18);--pass:#4ade80;--pass-soft:rgba(74,222,128,.11);--pass-line:rgba(74,222,128,.4);--fail:#ff8a80;--fail-soft:rgba(255,138,128,.11);--fail-line:rgba(255,138,128,.4);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#9dbcff;--info:#8db8ff;--info-soft:rgba(141,184,255,.12);--info-line:rgba(141,184,255,.45);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body,button,code,pre{font-family:var(--font)}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
+@media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}}
+/* the five runbooks as one row of numbered pills; on a phone the row scrolls sideways */
+.side{margin:12px 0 18px}
+.side ul{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.side li{flex:none}
+.side li a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.side li a:hover{color:var(--text);background:var(--surface-2)}
+.side li a[aria-current=true]{color:var(--accent);font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.side li a[aria-current=true] b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.side ul{scroll-behavior:auto}}
+.step-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:14.5px}
+.step-nav a{color:var(--text-2);text-decoration:none;max-width:48%}.step-nav a:hover{color:var(--accent)}
+.step-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
+/* runbook */
+.sop[hidden]{display:none}
+.sophead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+@media(max-width:560px){.sophead h1{font-size:30px}}
+.sophead p.sum{margin:0;color:var(--text-2);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--text-3);white-space:nowrap}
+.pl.prov{background:var(--surface-2)}
+.pl.delta b{font-weight:600}.pl.delta .r{color:var(--fail)}.pl.delta .g{color:var(--pass)}
+.pl.delta{background:var(--surface-2)}
+.pl.delta .arrow{color:var(--text);font-weight:700;font-size:15px;line-height:1;padding:0 3px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
+.meta div:first-child{border-left:0}
+.meta dt{font-size:12px;color:var(--text-3);margin:0}
+.meta dd{margin:0;font-weight:500;font-size:14.5px;line-height:22px}
+.meta code{font-size:13px;line-height:1.3;display:inline-block;vertical-align:middle}
+@media(max-width:899px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){grid-column:1/-1;border-left:0}.meta div:nth-child(4){grid-column:1/-1;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.meta code{overflow-wrap:anywhere}}
+.sop h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text)}
+.sop section{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:16px}
+.sop section p,.sop section li{color:var(--text-2);font-size:15px;line-height:1.6;margin:0 0 6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>div+div{border-left:1px solid var(--line);padding-left:24px;margin-left:24px}}
+@media(max-width:759px){.split>div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}}
+.split section,.foot section{padding:0;border:0;margin:0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:10px}
+.checklist li::before{content:"";flex:none;width:6px;height:6px;margin:10px 7px 0 5px;border-radius:50%;background:var(--text-3)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.steps li>span{flex:1;min-width:0}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.sop ul.plain{margin:0;padding-left:20px}.sop ul.plain li::marker{color:var(--text-3)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+@media(min-width:760px){.foot{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}.foot>div+div{border-left:1px solid var(--line);padding-left:24px}}
+code.chk{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:.9em;font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.term{border:1px solid #3c3c3c;border-radius:10px;overflow:hidden;background:#1e1e1e;margin:8px 0 10px}
+.termbar{display:flex;align-items:center;gap:6px;background:#252526;border-bottom:1px solid #3c3c3c;padding:6px 8px 6px 12px;color:#9da0a6;font-size:13px}
+.termbar i{width:10px;height:10px;border-radius:50%;flex:none}
+.termbar i:nth-child(1){background:#ff5f57}.termbar i:nth-child(2){background:#febc2e}.termbar i:nth-child(3){background:#28c840}
+.termbar span{margin-left:8px;flex:1;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre.cmd{margin:0;padding:12px 14px;font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:14px;line-height:1.6;color:#d4d4d4;white-space:pre-wrap;overflow-wrap:anywhere;background:#1e1e1e}
+pre.cmd .ex{color:#9da0a6;user-select:none}pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
+.copy{flex:none;border:1px solid #4a4a4a;background:#2d2d2d;color:#d4d4d4;border-radius:6px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:#3a3a3a}
+.foot a{color:var(--accent);text-underline-offset:3px}
+footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
+/* About drawer, same as the dashboard */
+.ov{position:fixed;inset:0;background:var(--overlay);z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);min-height:var(--hh)}
+.dhead h2{margin:0;font-size:18px;font-weight:600}
+.dbody{padding:4px 20px 28px;overflow:auto}
+.dbody p,.dbody li{font-size:15px;color:var(--text-2);margin:12px 0 0}
+.dbody ul{padding-left:20px;margin:0}.dbody b{color:var(--text)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.rhead{margin-top:18px}
+.rhead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.rhead p{margin:0 0 10px;color:var(--text-2);font-size:16px;max-width:70ch}
+.rep{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.rep h2{font-size:22px;margin:0 0 4px}
+.rep .q{margin:0 0 6px;color:var(--text-2)}
+.rep .sum{margin:0 0 14px;font-weight:500}
+.rep h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.wrap:focus-visible{outline:3px solid var(--focus)}
+table.rt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.rt th,table.rt td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+table.rt tr:last-child td{border-bottom:0}
+table.rt td.n,table.rt th.n{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok,#2e7d4f)}.st.bad{color:var(--accent)}
+.more{margin:8px 0 0;color:var(--text-3);font-size:14px}
+.more a{color:var(--accent);text-underline-offset:3px}
+</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<!-- shell:start -->
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="https://iqrar-rizvi.github.io/">Iqrar Rizvi</a>
+<div class="hicons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="mcheck" class="mcheck" aria-describedby="check-why"><label for="mans" id="mq">What is 4 + 3?</label><input id="mans" inputmode="numeric" autocomplete="off" aria-describedby="merr"><button class="mbtn" type="submit">Verify</button><span id="merr" class="merr" role="alert"></span></form>
+<div class="mreveal" id="mreveal" hidden><span class="maddr" id="maddr"></span><button class="mbtn" id="mcopy" type="button">Copy</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="https://iqrar-rizvi.github.io/#about">About Me</a><a class="item" href="https://iqrar-rizvi.github.io/#operations">Operations</a><a class="item" href="https://iqrar-rizvi.github.io/#enablement">Enablement</a><a class="item" aria-current="true" href="https://iqrar-rizvi.github.io/#qa">QA Automation</a><a class="item" href="https://iqrar-rizvi.github.io/#training">Training</a><a class="item" href="https://iqrar-rizvi.github.io/#try">Projects</a><a class="item" href="https://iqrar-rizvi.github.io/#art">Art</a></nav>
+<div class="content" id="main">
+<p class="crumb"><a class="pb" href="../index.html">Dashboard</a><a class="pb" href="../sops/">SOPs</a><a class="pb" aria-current="page" href="index.html">Reports</a><a class="pb alt" id="gh" href="https://github.com/iqrar-rizvi/applecroft" target="_blank" rel="noopener">Code, data and tests <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a><button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></p>
+<!-- shell:end -->
+<main>
+<div class="rhead"><h1>Report Library</h1>
+<p>The first four reports for Applecroft, each tied out to the database: every total in a report is compared with the same total taken straight from the data. Fixed data balances. The problem data shows where the seeded faults reach these reports.</p></div>
+<section class="rep" id="recommendations_not_quoted" aria-labelledby="h-recommendations_not_quoted">
+<h2 id="h-recommendations_not_quoted">Service Recommendations Not Yet Quoted</h2>
+<p class="q">Which jobs ended with a recommended repair that nobody has quoted yet, and how long has each waited?</p>
+<p class="sum">50 recommendations worth $76,719.50 have no quote; 40 have waited more than 90 days.</p>
+<h3>Tie-outs</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs for Service Recommendations Not Yet Quoted"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col">Fixed data: report vs database</th><th scope="col">Problem data: report vs database</th></tr></thead><tbody><tr><th scope="row">Recommendations listed</th><td>50 vs 50 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>50 vs 50 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Estimate total (dollars)</th><td>76,719.50 vs 76,719.50 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>76,719.50 vs 76,719.50 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Not-quoted rows that have a quote date (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr></tbody></table></div>
+
+<h3>First 12 of 50 rows (fixed data)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Rows of Service Recommendations Not Yet Quoted"><table class="rt"><thead><tr><th scope="col">Recommendation</th><th scope="col">Job</th><th scope="col">Customer</th><th scope="col">Equipment</th><th scope="col">Recommended</th><th scope="col">What was recommended</th><th scope="col" class="n">Estimate ($)</th><th scope="col" class="n">Days waiting</th></tr></thead><tbody><tr><td>REC0005</td><td>WO00058</td><td>Liam Underhill</td><td>heat pump (Northfield)</td><td>2025-01-05</td><td>Seal and rebalance the supply ducts</td><td class="n">712.13</td><td class="n">360</td></tr><tr><td>REC0006</td><td>WO00068</td><td>Ridge Medical Clinic</td><td>split system (Ridgeline)</td><td>2025-01-06</td><td>Clean the evaporator coil</td><td class="n">385.11</td><td class="n">359</td></tr><tr><td>REC0007</td><td>WO00077</td><td>Dana Santos</td><td>boiler (Birchwood)</td><td>2025-01-08</td><td>Replace the run capacitor and contactor</td><td class="n">183.70</td><td class="n">357</td></tr><tr><td>REC0010</td><td>WO00105</td><td>Orchard Daycare</td><td>rooftop unit (Northfield)</td><td>2025-01-10</td><td>Replace the flame sensor and igniter</td><td class="n">367.30</td><td class="n">355</td></tr><tr><td>REC0013</td><td>WO00135</td><td>Farah Fraser</td><td>central air (Ridgeline)</td><td>2025-01-13</td><td>Replace the heat exchanger</td><td class="n">4,430.11</td><td class="n">352</td></tr><tr><td>REC0015</td><td>WO00156</td><td>Maple Seniors Residence</td><td>split system (Northfield)</td><td>2025-01-15</td><td>Replace the furnace</td><td class="n">8,111.42</td><td class="n">350</td></tr><tr><td>REC0018</td><td>WO00198</td><td>Birch Hardware Store</td><td>furnace (Lakeshore)</td><td>2025-01-21</td><td>Add a condensate safety switch</td><td class="n">218.39</td><td class="n">344</td></tr><tr><td>REC0022</td><td>WO00231</td><td>Granite Hardware Store</td><td>make-up air unit (Northfield)</td><td>2025-01-25</td><td>Replace the run capacitor and contactor</td><td class="n">214.00</td><td class="n">340</td></tr><tr><td>REC0023</td><td>WO00270</td><td>Elm Seniors Residence</td><td>boiler (Lakeshore)</td><td>2025-01-31</td><td>Clean the evaporator coil</td><td class="n">226.11</td><td class="n">334</td></tr><tr><td>REC0025</td><td>WO00307</td><td>Pine Seniors Residence</td><td>split system (Lakeshore)</td><td>2025-02-06</td><td>Seal and rebalance the supply ducts</td><td class="n">1,164.13</td><td class="n">328</td></tr><tr><td>REC0032</td><td>WO00373</td><td>Mill Hardware Store</td><td>make-up air unit (Birchwood)</td><td>2025-02-14</td><td>Clean the evaporator coil</td><td class="n">440.15</td><td class="n">320</td></tr><tr><td>REC0036</td><td>WO00399</td><td>Station Daycare</td><td>furnace (Lakeshore)</td><td>2025-02-19</td><td>Add a condensate safety switch</td><td class="n">236.81</td><td class="n">315</td></tr></tbody></table></div>
+<p class="more"><a href="recommendations_not_quoted.csv" download>Download all 50 rows as CSV</a></p>
+</section>
+<section class="rep" id="technician_comments" aria-labelledby="h-technician_comments">
+<h2 id="h-technician_comments">Technician Comments Log</h2>
+<p class="q">What did technicians write on the jobs they closed, in date order, so the office can follow up?</p>
+<p class="sum">1091 comments from 12 technicians; Beth Kowalski wrote the most (108).</p>
+<h3>Tie-outs</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs for Technician Comments Log"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col">Fixed data: report vs database</th><th scope="col">Problem data: report vs database</th></tr></thead><tbody><tr><th scope="row">Comments listed</th><td>1,091 vs 1,091 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>1,091 vs 1,091 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Comments added up by technician</th><td>1,091 vs 1,091 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>1,091 vs 1,091 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Comments written by someone other than the job&#x27;s technician (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>1 vs 0 <span class="st bad"><span aria-hidden="true">✗</span> Unbalanced</span></td></tr><tr><th scope="row">Comments on jobs that are not completed (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr></tbody></table></div>
+
+<h3>First 12 of 1091 rows (fixed data)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Rows of Technician Comments Log"><table class="rt"><thead><tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col">Technician</th><th scope="col">Customer</th><th scope="col">Comment</th></tr></thead><tbody><tr><td>2025-01-01</td><td>WO00001</td><td>Beth Kowalski</td><td>Quarry School Annex</td><td>Found a small refrigerant leak; told the customer the cost to repair.</td></tr><tr><td>2025-01-01</td><td>WO00001</td><td>Beth Kowalski</td><td>Quarry School Annex</td><td>Customer was not home; neighbour let us in with their permission.</td></tr><tr><td>2025-01-01</td><td>WO00004</td><td>Farah Walsh</td><td>Heron Office Block</td><td>Filter was very dirty; showed the customer how to change it.</td></tr><tr><td>2025-01-01</td><td>WO00006</td><td>Yara Abbott</td><td>Harbour Hardware Store</td><td>Customer was not home; neighbour let us in with their permission.</td></tr><tr><td>2025-01-01</td><td>WO00006</td><td>Yara Abbott</td><td>Harbour Hardware Store</td><td>Unit is near the end of its life; mentioned replacement options.</td></tr><tr><td>2025-01-01</td><td>WO00009</td><td>Beth Grant</td><td>Ridge Dental Office</td><td>Gate code needed; customer will leave it in the notes.</td></tr><tr><td>2025-01-01</td><td>WO00009</td><td>Beth Grant</td><td>Ridge Dental Office</td><td>Noisy blower; recommended a motor check next visit.</td></tr><tr><td>2025-01-02</td><td>WO00011</td><td>Pedro Rowe</td><td>Birch School Annex</td><td>Needed a part that was not on the truck; second visit booked.</td></tr><tr><td>2025-01-02</td><td>WO00012</td><td>Sam Bishop</td><td>Ibrahim Grant</td><td>Customer wants an evening slot next time.</td></tr><tr><td>2025-01-02</td><td>WO00020</td><td>Pedro Rowe</td><td>Heron Bakery</td><td>Found a small refrigerant leak; told the customer the cost to repair.</td></tr><tr><td>2025-01-03</td><td>WO00025</td><td>Elias Hughes</td><td>Birch School Annex</td><td>Customer wants an evening slot next time.</td></tr><tr><td>2025-01-03</td><td>WO00025</td><td>Elias Hughes</td><td>Birch School Annex</td><td>Gate code needed; customer will leave it in the notes.</td></tr></tbody></table></div>
+<p class="more"><a href="technician_comments.csv" download>Download all 1091 rows as CSV</a></p>
+</section>
+<section class="rep" id="discounts_given" aria-labelledby="h-discounts_given">
+<h2 id="h-discounts_given">Discounts Given</h2>
+<p class="q">How much was taken off job prices, for which reasons, and does every discount match an invoice?</p>
+<p class="sum">140 discounts worth $21,994.14; the most money went to &quot;Loyalty discount&quot;.</p>
+<h3>Tie-outs</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs for Discounts Given"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col">Fixed data: report vs database</th><th scope="col">Problem data: report vs database</th></tr></thead><tbody><tr><th scope="row">Discounts listed</th><td>140 vs 140 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>140 vs 140 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Discount total (dollars)</th><td>21,994.14 vs 21,994.14 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>21,994.14 vs 21,994.14 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">List price minus discount equals the invoice subtotal (dollars)</th><td>202,785.99 vs 202,785.99 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>202,056.43 vs 202,056.43 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Discounted jobs with no invoice (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>1 vs 0 <span class="st bad"><span aria-hidden="true">✗</span> Unbalanced</span></td></tr></tbody></table></div>
+<h3>By reason</h3><div class="wrap"><table class="rt"><caption class="sr">Discounts by reason</caption><thead><tr><th scope="col">Reason</th><th scope="col" class="n">Discounts</th><th scope="col" class="n">Amount ($)</th></tr></thead><tbody><tr><td>Goodwill</td><td class="n">47</td><td class="n">6,966.25</td></tr><tr><td>Loyalty discount</td><td class="n">35</td><td class="n">9,143.23</td></tr><tr><td>Price match</td><td class="n">34</td><td class="n">3,614.86</td></tr><tr><td>Seasonal promotion</td><td class="n">24</td><td class="n">2,269.80</td></tr></tbody></table></div>
+<h3>First 12 of 140 rows (fixed data)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Rows of Discounts Given"><table class="rt"><thead><tr><th scope="col">Discount</th><th scope="col">Job</th><th scope="col">Customer</th><th scope="col">Reason</th><th scope="col" class="n">List price ($)</th><th scope="col" class="n">Discount ($)</th><th scope="col" class="n">Percent (%)</th></tr></thead><tbody><tr><td>DSC0001</td><td>WO00002</td><td>Pine Apartments</td><td>Goodwill</td><td class="n">500.53</td><td class="n">25.03</td><td class="n">5.0</td></tr><tr><td>DSC0002</td><td>WO00021</td><td>Granite Dental Office</td><td>Goodwill</td><td class="n">1,078.10</td><td class="n">107.81</td><td class="n">10.0</td></tr><tr><td>DSC0003</td><td>WO00031</td><td>Wes Cardinal</td><td>Price match</td><td class="n">674.62</td><td class="n">33.73</td><td class="n">5.0</td></tr><tr><td>DSC0004</td><td>WO00064</td><td>Birch Hardware Store</td><td>Goodwill</td><td class="n">1,296.48</td><td class="n">64.82</td><td class="n">5.0</td></tr><tr><td>DSC0005</td><td>WO00074</td><td>Cedar Seniors Residence</td><td>Loyalty discount</td><td class="n">1,187.96</td><td class="n">59.40</td><td class="n">5.0</td></tr><tr><td>DSC0006</td><td>WO00103</td><td>Pine Restaurant</td><td>Loyalty discount</td><td class="n">10,288.34</td><td class="n">1,028.83</td><td class="n">10.0</td></tr><tr><td>DSC0007</td><td>WO00115</td><td>Orchard Restaurant</td><td>Loyalty discount</td><td class="n">403.76</td><td class="n">60.56</td><td class="n">15.0</td></tr><tr><td>DSC0008</td><td>WO00133</td><td>Orchard Daycare</td><td>Price match</td><td class="n">941.23</td><td class="n">47.06</td><td class="n">5.0</td></tr><tr><td>DSC0009</td><td>WO00138</td><td>Birch Apartments</td><td>Seasonal promotion</td><td class="n">876.48</td><td class="n">131.47</td><td class="n">15.0</td></tr><tr><td>DSC0010</td><td>WO00148</td><td>Ridge Warehouse</td><td>Loyalty discount</td><td class="n">952.55</td><td class="n">142.88</td><td class="n">15.0</td></tr><tr><td>DSC0011</td><td>WO00174</td><td>Quarry Warehouse</td><td>Goodwill</td><td class="n">1,466.96</td><td class="n">220.04</td><td class="n">15.0</td></tr><tr><td>DSC0012</td><td>WO00212</td><td>Birch School Annex</td><td>Price match</td><td class="n">1,075.09</td><td class="n">161.26</td><td class="n">15.0</td></tr></tbody></table></div>
+<p class="more"><a href="discounts_given.csv" download>Download all 140 rows as CSV</a></p>
+</section>
+<section class="rep" id="contract_visit_schedule" aria-labelledby="h-contract_visit_schedule">
+<h2 id="h-contract_visit_schedule">Contract Visit Schedule</h2>
+<p class="q">For each maintenance contract, how many visits are included, done, cancelled, missed or still to come?</p>
+<p class="sum">55 contracts, 139 visits done, 0 missed.</p>
+<h3>Tie-outs</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Tie-outs for Contract Visit Schedule"><table class="rt"><thead><tr><th scope="col">Check</th><th scope="col">Fixed data: report vs database</th><th scope="col">Problem data: report vs database</th></tr></thead><tbody><tr><th scope="row">Contracts listed</th><td>55 vs 55 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>55 vs 55 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Visits done equal completed contract maintenance jobs</th><td>139 vs 139 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>139 vs 139 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Visits tied to a job from a different contract (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr><tr><th scope="row">Contracts with fewer visits scheduled than they include (should be 0)</th><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td><td>0 vs 0 <span class="st ok"><span aria-hidden="true">✓</span> Balanced</span></td></tr></tbody></table></div>
+
+<h3>First 12 of 55 rows (fixed data)</h3>
+<div class="wrap" tabindex="0" role="region" aria-label="Rows of Contract Visit Schedule"><table class="rt"><thead><tr><th scope="col">Contract</th><th scope="col">Customer</th><th scope="col">Plan</th><th scope="col" class="n">Included</th><th scope="col" class="n">Scheduled</th><th scope="col" class="n">Done</th><th scope="col" class="n">Cancelled</th><th scope="col" class="n">Missed</th><th scope="col" class="n">To come</th><th scope="col">Next visit</th></tr></thead><tbody><tr><td>SC001</td><td>Ibrahim Grant</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC002</td><td>Vera Santos</td><td>Comfort</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC003</td><td>Elias Walsh</td><td>Comfort</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC004</td><td>Hannah Tremblay</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC005</td><td>Sam Bishop</td><td>Comfort</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC006</td><td>Aiden Kowalski</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC007</td><td>Farah Ellison</td><td>Comfort</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC008</td><td>Aiden Tremblay</td><td>Comfort</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC009</td><td>Elias Bishop</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC010</td><td>Beth Ellison</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC011</td><td>Noel Jansen</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr><tr><td>SC012</td><td>Elias Santos</td><td>Basic</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td></td></tr></tbody></table></div>
+<p class="more"><a href="contract_visit_schedule.csv" download>Download all 55 rows as CSV</a></p>
+</section>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+</div>
+</div>
+<footer class="site"><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Reports</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">✕</span></button></div>
+ <div class="dbody">
+  <p>A report library is a set of named reports that anyone can run the same way. Each one here has tie-outs so you can trust the total.</p>
+  <ul>
+   <li><b>Tie-out:</b> the report total next to the database total. Equal means Balanced; different means Unbalanced.</li>
+   <li><b>Fixed and problem data:</b> the same business with and without the five seeded faults.</li>
+   <li><b>Run it yourself:</b> <code class="chk">python reports.py data/fixed/applecroft_fixed.sqlite</code></li>
+  </ul>
+ </div>
+</aside>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var last;
+function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
+$('#aboutBtn').onclick=openD;$('#dclose').onclick=closeD;$('#ov').onclick=closeD;
+document.addEventListener('keydown',function(e){if($('#drawer').hidden)return;if(e.key==='Escape'){closeD();return}
+ if(e.key==='Tab'){var f=$('#drawer').querySelectorAll('button,a[href]');var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+</script>
+</body>
+</html>

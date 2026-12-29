@@ -1,0 +1,1092 @@
+Date,Job,Technician,Customer,Comment
+2025-01-01,WO00001,Beth Kowalski,Quarry School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-01,WO00001,Beth Kowalski,Quarry School Annex,Customer was not home; neighbour let us in with their permission.
+2025-01-01,WO00004,Farah Walsh,Heron Office Block,Filter was very dirty; showed the customer how to change it.
+2025-01-01,WO00006,Yara Abbott,Harbour Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-01-01,WO00006,Yara Abbott,Harbour Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-01,WO00009,Beth Grant,Ridge Dental Office,Gate code needed; customer will leave it in the notes.
+2025-01-01,WO00009,Beth Grant,Ridge Dental Office,Noisy blower; recommended a motor check next visit.
+2025-01-02,WO00011,Pedro Rowe,Birch School Annex,Needed a part that was not on the truck; second visit booked.
+2025-01-02,WO00012,Sam Bishop,Ibrahim Grant,Customer wants an evening slot next time.
+2025-01-02,WO00020,Pedro Rowe,Heron Bakery,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-03,WO00025,Elias Hughes,Birch School Annex,Customer wants an evening slot next time.
+2025-01-03,WO00025,Elias Hughes,Birch School Annex,Gate code needed; customer will leave it in the notes.
+2025-01-03,WO00027,Aiden Patel,Pine Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-01-03,WO00027,Aiden Patel,Pine Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-01-03,WO00028,Gordon Kowalski,Pedro Walsh,Needed a part that was not on the truck; second visit booked.
+2025-01-03,WO00028,Gordon Kowalski,Pedro Walsh,Everything checked out; next tune-up due in the fall.
+2025-01-03,WO00029,Elias Hughes,Mill Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-01-03,WO00030,Aiden Patel,Cedar Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-01-03,WO00032,Yara Abbott,Kayla Mercer,Customer was not home; neighbour let us in with their permission.
+2025-01-03,WO00032,Yara Abbott,Kayla Mercer,Filter was very dirty; showed the customer how to change it.
+2025-01-04,WO00037,Beth Kowalski,Noel Jansen,Filter was very dirty; showed the customer how to change it.
+2025-01-04,WO00037,Beth Kowalski,Noel Jansen,Customer asked for a quote on a new unit.
+2025-01-04,WO00038,Aiden Patel,Cedar Medical Clinic,Thermostat battery low; replaced it at no charge.
+2025-01-04,WO00042,Elias Hughes,Harbour Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-01-04,WO00045,Pedro Rowe,Quarry Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-01-04,WO00046,Aiden Patel,Quarry Warehouse,Customer wants an evening slot next time.
+2025-01-04,WO00046,Aiden Patel,Quarry Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-05,WO00049,Elias Hughes,Fairway Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-01-05,WO00058,Farah Walsh,Liam Underhill,Unit is near the end of its life; mentioned replacement options.
+2025-01-05,WO00060,Beth Grant,Elm Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-05,WO00062,Beth Kowalski,Bayview Church Hall,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-05,WO00062,Beth Kowalski,Bayview Church Hall,Customer wants an evening slot next time.
+2025-01-05,WO00063,Pedro Rowe,Maple Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-06,WO00067,Ibrahim Lavoie,Heron Bakery,Customer asked for a quote on a new unit.
+2025-01-07,WO00069,Yara Abbott,Bayview Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-01-07,WO00069,Yara Abbott,Bayview Seniors Residence,Customer wants an evening slot next time.
+2025-01-07,WO00072,Yara Abbott,Farah Tremblay,Customer was not home; neighbour let us in with their permission.
+2025-01-07,WO00073,Farah Walsh,Tara Kowalski,Everything checked out; next tune-up due in the fall.
+2025-01-07,WO00073,Farah Walsh,Tara Kowalski,Customer wants an evening slot next time.
+2025-01-07,WO00076,Sam Bishop,Pine School Annex,Customer was not home; neighbour let us in with their permission.
+2025-01-08,WO00078,Yara Abbott,Kayla Kowalski,Gate code needed; customer will leave it in the notes.
+2025-01-08,WO00078,Yara Abbott,Kayla Kowalski,Unit is near the end of its life; mentioned replacement options.
+2025-01-08,WO00080,Pedro Rowe,Heron Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-01-08,WO00084,Gordon Kowalski,Pine School Annex,Thermostat battery low; replaced it at no charge.
+2025-01-09,WO00088,Yara Abbott,Bayview Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-01-09,WO00089,Ibrahim Lavoie,Dana Underhill,Customer asked for a quote on a new unit.
+2025-01-09,WO00093,Aiden Patel,Orchard Daycare,Customer asked for a quote on a new unit.
+2025-01-09,WO00097,Gordon Kowalski,Heron Bakery,Condensate line was blocked; cleared it and tested the drain.
+2025-01-09,WO00097,Gordon Kowalski,Heron Bakery,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-10,WO00107,Beth Kowalski,Granite Dental Office,Everything checked out; next tune-up due in the fall.
+2025-01-10,WO00108,Gordon Kowalski,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-01-10,WO00108,Gordon Kowalski,Granite Dental Office,Gate code needed; customer will leave it in the notes.
+2025-01-11,WO00118,Beth Kowalski,Cedar Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-01-12,WO00124,Yara Abbott,Cedar Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-01-12,WO00124,Yara Abbott,Cedar Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-01-13,WO00131,Farah Walsh,Cedar Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-13,WO00131,Farah Walsh,Cedar Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-13,WO00136,Beth Kowalski,Farah Ellison,Needed a part that was not on the truck; second visit booked.
+2025-01-14,WO00141,Farah Walsh,Carlos Tremblay,Noisy blower; recommended a motor check next visit.
+2025-01-14,WO00143,Beth Grant,Quinn Patel,Unit is near the end of its life; mentioned replacement options.
+2025-01-14,WO00143,Beth Grant,Quinn Patel,Needed a part that was not on the truck; second visit booked.
+2025-01-15,WO00146,Yara Abbott,Birch Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-01-15,WO00147,Yara Abbott,Bayview Apartments,Filter was very dirty; showed the customer how to change it.
+2025-01-15,WO00147,Yara Abbott,Bayview Apartments,Noisy blower; recommended a motor check next visit.
+2025-01-15,WO00149,Aiden Patel,Liam Nolan,Customer was not home; neighbour let us in with their permission.
+2025-01-15,WO00149,Aiden Patel,Liam Nolan,Unit is near the end of its life; mentioned replacement options.
+2025-01-15,WO00152,Ibrahim Lavoie,Birch Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-01-15,WO00153,Sam Bishop,Heron Bakery,Gate code needed; customer will leave it in the notes.
+2025-01-15,WO00153,Sam Bishop,Heron Bakery,Thermostat battery low; replaced it at no charge.
+2025-01-15,WO00154,Ibrahim Lavoie,Cedar Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-01-16,WO00158,Ibrahim Lavoie,Aiden Tremblay,Customer wants an evening slot next time.
+2025-01-17,WO00167,Beth Kowalski,Pine Apartments,Needed a part that was not on the truck; second visit booked.
+2025-01-17,WO00168,Farah Walsh,Tara Mercer,Customer wants an evening slot next time.
+2025-01-17,WO00174,Beth Grant,Quarry Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-01-18,WO00177,Gordon Kowalski,Mill Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-01-18,WO00179,Beth Grant,Olivia Ellison,Everything checked out; next tune-up due in the fall.
+2025-01-18,WO00181,Farah Walsh,Pine School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-01-19,WO00183,Beth Kowalski,Hannah Walsh,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-19,WO00184,Beth Kowalski,Station School Annex,Gate code needed; customer will leave it in the notes.
+2025-01-20,WO00187,Elias Hughes,Liam Ellison,Needed a part that was not on the truck; second visit booked.
+2025-01-20,WO00193,Aiden Patel,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-01-20,WO00195,Elias Hughes,Cedar Daycare,Needed a part that was not on the truck; second visit booked.
+2025-01-20,WO00195,Elias Hughes,Cedar Daycare,Filter was very dirty; showed the customer how to change it.
+2025-01-20,WO00196,Aiden Patel,Quarry Warehouse,Customer wants an evening slot next time.
+2025-01-20,WO00196,Aiden Patel,Quarry Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-01-21,WO00201,Elias Hughes,Ridge Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-21,WO00203,Beth Kowalski,Cedar Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-01-21,WO00203,Beth Kowalski,Cedar Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-22,WO00206,Ibrahim Lavoie,Birch Hardware Store,Customer wants an evening slot next time.
+2025-01-22,WO00211,Aiden Patel,Pine School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-22,WO00211,Aiden Patel,Pine School Annex,Everything checked out; next tune-up due in the fall.
+2025-01-23,WO00213,Ibrahim Lavoie,Orchard Restaurant,Thermostat battery low; replaced it at no charge.
+2025-01-24,WO00218,Beth Kowalski,Fairway Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-01-24,WO00221,Beth Grant,Elm Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-01-25,WO00223,Elias Hughes,Quarry School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-25,WO00223,Elias Hughes,Quarry School Annex,Gate code needed; customer will leave it in the notes.
+2025-01-25,WO00225,Sam Bishop,Orchard Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-01-25,WO00226,Pedro Rowe,Mill Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-01-25,WO00226,Pedro Rowe,Mill Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-25,WO00227,Sam Bishop,Orchard Hardware Store,Customer wants an evening slot next time.
+2025-01-25,WO00228,Yara Abbott,Orchard Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-01-25,WO00228,Yara Abbott,Orchard Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-01-25,WO00231,Ibrahim Lavoie,Granite Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-01-26,WO00237,Gordon Kowalski,Ridge Dental Office,Thermostat battery low; replaced it at no charge.
+2025-01-26,WO00237,Gordon Kowalski,Ridge Dental Office,Gate code needed; customer will leave it in the notes.
+2025-01-27,WO00238,Pedro Rowe,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-01-27,WO00238,Pedro Rowe,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-01-27,WO00240,Beth Kowalski,Quarry Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-28,WO00245,Ibrahim Lavoie,Orchard Restaurant,Customer asked for a quote on a new unit.
+2025-01-28,WO00245,Ibrahim Lavoie,Orchard Restaurant,Thermostat battery low; replaced it at no charge.
+2025-01-28,WO00247,Elias Hughes,Mill Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-01-28,WO00250,Yara Abbott,Ridge Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-01-28,WO00250,Yara Abbott,Ridge Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-01-28,WO00251,Gordon Kowalski,Ridge Medical Clinic,Noisy blower; recommended a motor check next visit.
+2025-01-29,WO00256,Yara Abbott,Farah Ellison,Thermostat battery low; replaced it at no charge.
+2025-01-30,WO00260,Yara Abbott,Station Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-30,WO00261,Pedro Rowe,Cedar Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-30,WO00261,Pedro Rowe,Cedar Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-01-30,WO00265,Aiden Patel,Ridge Dental Office,Found a small refrigerant leak; told the customer the cost to repair.
+2025-01-31,WO00266,Beth Grant,Cedar Office Block,Customer wants an evening slot next time.
+2025-01-31,WO00269,Beth Grant,Heron Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-01-31,WO00269,Beth Grant,Heron Office Block,Customer wants an evening slot next time.
+2025-02-01,WO00272,Aiden Patel,Pine Restaurant,Condensate line was blocked; cleared it and tested the drain.
+2025-02-01,WO00272,Aiden Patel,Pine Restaurant,Customer asked for a quote on a new unit.
+2025-02-02,WO00280,Aiden Patel,Bayview Apartments,Found a small refrigerant leak; told the customer the cost to repair.
+2025-02-02,WO00283,Sam Bishop,Station School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-02-03,WO00284,Sam Bishop,Mill School Annex,Everything checked out; next tune-up due in the fall.
+2025-02-03,WO00284,Sam Bishop,Mill School Annex,Customer wants an evening slot next time.
+2025-02-03,WO00285,Elias Hughes,Cedar Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-02-03,WO00286,Farah Walsh,Ridge Hardware Store,Customer wants an evening slot next time.
+2025-02-03,WO00288,Farah Walsh,Orchard Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-02-03,WO00293,Elias Hughes,Bayview Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-02-04,WO00300,Elias Hughes,Cedar Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-02-04,WO00300,Elias Hughes,Cedar Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-02-04,WO00301,Elias Hughes,Cedar Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-02-05,WO00302,Elias Hughes,Bayview Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-02-06,WO00308,Ibrahim Lavoie,Cedar Medical Clinic,Filter was very dirty; showed the customer how to change it.
+2025-02-06,WO00309,Beth Kowalski,Elm Apartments,Condensate line was blocked; cleared it and tested the drain.
+2025-02-06,WO00309,Beth Kowalski,Elm Apartments,Condensate line was blocked; cleared it and tested the drain.
+2025-02-06,WO00312,Aiden Patel,Granite Dental Office,Everything checked out; next tune-up due in the fall.
+2025-02-06,WO00314,Ibrahim Lavoie,Quarry Warehouse,Customer asked for a quote on a new unit.
+2025-02-06,WO00315,Aiden Patel,Quarry Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-02-06,WO00315,Aiden Patel,Quarry Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-02-07,WO00319,Ibrahim Lavoie,Orchard Restaurant,Noisy blower; recommended a motor check next visit.
+2025-02-07,WO00324,Gordon Kowalski,Birch Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-02-08,WO00330,Farah Walsh,Pine Seniors Residence,Customer asked for a quote on a new unit.
+2025-02-09,WO00341,Gordon Kowalski,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-02-09,WO00341,Gordon Kowalski,Pine Seniors Residence,Customer asked for a quote on a new unit.
+2025-02-10,WO00346,Ibrahim Lavoie,Orchard Restaurant,Gate code needed; customer will leave it in the notes.
+2025-02-10,WO00352,Gordon Kowalski,Bayview Church Hall,Customer wants an evening slot next time.
+2025-02-10,WO00352,Gordon Kowalski,Bayview Church Hall,Customer was not home; neighbour let us in with their permission.
+2025-02-11,WO00353,Aiden Patel,Hannah Voss,Noisy blower; recommended a motor check next visit.
+2025-02-11,WO00357,Beth Grant,Jules Dubois,Unit is near the end of its life; mentioned replacement options.
+2025-02-11,WO00357,Beth Grant,Jules Dubois,Needed a part that was not on the truck; second visit booked.
+2025-02-13,WO00364,Farah Walsh,Fairway Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-02-14,WO00373,Pedro Rowe,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-02-14,WO00376,Beth Grant,Ridge Medical Clinic,Everything checked out; next tune-up due in the fall.
+2025-02-14,WO00376,Beth Grant,Ridge Medical Clinic,Noisy blower; recommended a motor check next visit.
+2025-02-15,WO00380,Beth Grant,Cedar Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-02-16,WO00383,Sam Bishop,Pine Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-02-16,WO00384,Pedro Rowe,Heron Bakery,Noisy blower; recommended a motor check next visit.
+2025-02-16,WO00385,Elias Hughes,Elm Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-02-17,WO00388,Aiden Patel,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-02-17,WO00388,Aiden Patel,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-02-17,WO00393,Beth Grant,Quarry Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-02-18,WO00397,Yara Abbott,Heron Hardware Store,Customer asked for a quote on a new unit.
+2025-02-19,WO00400,Ibrahim Lavoie,Heron Bakery,Customer was not home; neighbour let us in with their permission.
+2025-02-19,WO00401,Elias Hughes,Granite Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-02-20,WO00402,Farah Walsh,Fairway Warehouse,Noisy blower; recommended a motor check next visit.
+2025-02-20,WO00402,Farah Walsh,Fairway Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-02-20,WO00405,Ibrahim Lavoie,Birch Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-02-20,WO00405,Ibrahim Lavoie,Birch Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-02-20,WO00406,Elias Hughes,Quarry Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-02-21,WO00409,Gordon Kowalski,Pine Restaurant,Customer wants an evening slot next time.
+2025-02-21,WO00410,Yara Abbott,Ridge Warehouse,Gate code needed; customer will leave it in the notes.
+2025-02-21,WO00414,Beth Grant,Ridge Medical Clinic,Filter was very dirty; showed the customer how to change it.
+2025-02-22,WO00417,Yara Abbott,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-02-22,WO00417,Yara Abbott,Fairway Warehouse,Customer wants an evening slot next time.
+2025-02-22,WO00420,Beth Grant,Elm Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-02-22,WO00421,Elias Hughes,Pine Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-02-22,WO00421,Elias Hughes,Pine Warehouse,Thermostat battery low; replaced it at no charge.
+2025-02-24,WO00433,Yara Abbott,Station Daycare,Condensate line was blocked; cleared it and tested the drain.
+2025-02-24,WO00433,Yara Abbott,Station Daycare,Noisy blower; recommended a motor check next visit.
+2025-02-25,WO00438,Sam Bishop,Heron Bakery,Customer was not home; neighbour let us in with their permission.
+2025-02-26,WO00442,Aiden Patel,Pine Restaurant,Everything checked out; next tune-up due in the fall.
+2025-02-26,WO00446,Yara Abbott,Heron Office Block,Noisy blower; recommended a motor check next visit.
+2025-02-26,WO00446,Yara Abbott,Heron Office Block,Gate code needed; customer will leave it in the notes.
+2025-02-26,WO00447,Aiden Patel,Elm Apartments,Customer asked for a quote on a new unit.
+2025-02-26,WO00450,Farah Walsh,Granite Dental Office,Everything checked out; next tune-up due in the fall.
+2025-02-26,WO00450,Farah Walsh,Granite Dental Office,Filter was very dirty; showed the customer how to change it.
+2025-02-27,WO00454,Beth Kowalski,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-02-27,WO00456,Yara Abbott,Pine Warehouse,Customer asked for a quote on a new unit.
+2025-02-27,WO00456,Yara Abbott,Pine Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-02-28,WO00461,Yara Abbott,Ridge Office Block,Filter was very dirty; showed the customer how to change it.
+2025-02-28,WO00462,Gordon Kowalski,Cedar Hardware Store,Customer asked for a quote on a new unit.
+2025-02-28,WO00463,Gordon Kowalski,Orchard Daycare,Thermostat battery low; replaced it at no charge.
+2025-02-28,WO00468,Beth Kowalski,Heron Bakery,Needed a part that was not on the truck; second visit booked.
+2025-02-28,WO00468,Beth Kowalski,Heron Bakery,Noisy blower; recommended a motor check next visit.
+2025-02-28,WO00469,Elias Hughes,Quarry Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-02-28,WO00469,Elias Hughes,Quarry Warehouse,Thermostat battery low; replaced it at no charge.
+2025-03-01,WO00472,Beth Grant,Mill Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-03-01,WO00474,Beth Kowalski,Harbour Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-03-01,WO00474,Beth Kowalski,Harbour Warehouse,Customer wants an evening slot next time.
+2025-03-01,WO00475,Elias Hughes,Harbour Warehouse,Thermostat battery low; replaced it at no charge.
+2025-03-01,WO00476,Sam Bishop,Orchard Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-03-01,WO00477,Ibrahim Lavoie,Jules Kowalski,Condensate line was blocked; cleared it and tested the drain.
+2025-03-01,WO00478,Yara Abbott,Station School Annex,Everything checked out; next tune-up due in the fall.
+2025-03-01,WO00478,Yara Abbott,Station School Annex,Customer asked for a quote on a new unit.
+2025-03-02,WO00479,Gordon Kowalski,Mill School Annex,Needed a part that was not on the truck; second visit booked.
+2025-03-02,WO00480,Sam Bishop,Ridge Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-03-02,WO00480,Sam Bishop,Ridge Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-03-02,WO00483,Ibrahim Lavoie,Maple Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-03-03,WO00487,Beth Grant,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-03-03,WO00487,Beth Grant,Pine Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-03-03,WO00488,Elias Hughes,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-03-03,WO00488,Elias Hughes,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-03-03,WO00489,Ibrahim Lavoie,Birch Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-03-03,WO00489,Ibrahim Lavoie,Birch Seniors Residence,Customer asked for a quote on a new unit.
+2025-03-03,WO00490,Farah Walsh,Pine Daycare,Thermostat battery low; replaced it at no charge.
+2025-03-03,WO00491,Pedro Rowe,Bayview Church Hall,Gate code needed; customer will leave it in the notes.
+2025-03-04,WO00495,Tara Tremblay,Bayview Apartments,Gate code needed; customer will leave it in the notes.
+2025-03-04,WO00496,Elias Hughes,Orchard Restaurant,Customer asked for a quote on a new unit.
+2025-03-04,WO00496,Elias Hughes,Orchard Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-03-05,WO00500,Pedro Rowe,Mill Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-03-05,WO00500,Pedro Rowe,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-03-06,WO00502,Pedro Rowe,Bayview Seniors Residence,Customer wants an evening slot next time.
+2025-03-06,WO00503,Gordon Kowalski,Pine Apartments,Everything checked out; next tune-up due in the fall.
+2025-03-06,WO00503,Gordon Kowalski,Pine Apartments,Needed a part that was not on the truck; second visit booked.
+2025-03-06,WO00505,Beth Grant,Pedro Walsh,Needed a part that was not on the truck; second visit booked.
+2025-03-07,WO00510,Yara Abbott,Birch Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-03-07,WO00512,Yara Abbott,Elm Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-03-07,WO00512,Yara Abbott,Elm Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-03-08,WO00518,Pedro Rowe,Harbour Hardware Store,Customer asked for a quote on a new unit.
+2025-03-09,WO00521,Tara Tremblay,Elm Apartments,Condensate line was blocked; cleared it and tested the drain.
+2025-03-09,WO00521,Tara Tremblay,Elm Apartments,Noisy blower; recommended a motor check next visit.
+2025-03-10,WO00524,Beth Grant,Mill School Annex,Needed a part that was not on the truck; second visit booked.
+2025-03-10,WO00524,Beth Grant,Mill School Annex,Thermostat battery low; replaced it at no charge.
+2025-03-11,WO00532,Aiden Patel,Station Daycare,Everything checked out; next tune-up due in the fall.
+2025-03-12,WO00539,Beth Kowalski,Pine Warehouse,Everything checked out; next tune-up due in the fall.
+2025-03-12,WO00539,Beth Kowalski,Pine Warehouse,Noisy blower; recommended a motor check next visit.
+2025-03-13,WO00547,Beth Kowalski,Pine Warehouse,Noisy blower; recommended a motor check next visit.
+2025-03-13,WO00547,Beth Kowalski,Pine Warehouse,Noisy blower; recommended a motor check next visit.
+2025-03-13,WO00548,Beth Kowalski,Olivia Voss,Needed a part that was not on the truck; second visit booked.
+2025-03-13,WO00548,Beth Kowalski,Olivia Voss,Gate code needed; customer will leave it in the notes.
+2025-03-14,WO00550,Farah Walsh,Orchard Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-03-14,WO00550,Farah Walsh,Orchard Restaurant,Found a small refrigerant leak; told the customer the cost to repair.
+2025-03-14,WO00552,Sam Bishop,Harbour Warehouse,Customer asked for a quote on a new unit.
+2025-03-14,WO00552,Sam Bishop,Harbour Warehouse,Gate code needed; customer will leave it in the notes.
+2025-03-15,WO00559,Yara Abbott,Harbour Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-03-16,WO00567,Beth Grant,Elm Apartments,Condensate line was blocked; cleared it and tested the drain.
+2025-03-16,WO00571,Elias Hughes,Station School Annex,Filter was very dirty; showed the customer how to change it.
+2025-03-17,WO00573,Tara Tremblay,Birch Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-03-17,WO00574,Tara Tremblay,Orchard Hardware Store,Customer wants an evening slot next time.
+2025-03-18,WO00581,Yara Abbott,Granite Dental Office,Customer wants an evening slot next time.
+2025-03-19,WO00584,Beth Grant,Mill Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-03-19,WO00585,Pedro Rowe,Pine Warehouse,Thermostat battery low; replaced it at no charge.
+2025-03-19,WO00585,Pedro Rowe,Pine Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-03-19,WO00586,Ibrahim Lavoie,Cedar Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-03-20,WO00594,Aiden Patel,Heron Bakery,Unit is near the end of its life; mentioned replacement options.
+2025-03-20,WO00595,Beth Grant,Cedar Daycare,Gate code needed; customer will leave it in the notes.
+2025-03-20,WO00595,Beth Grant,Cedar Daycare,Everything checked out; next tune-up due in the fall.
+2025-03-21,WO00598,Elias Hughes,Mill School Annex,Customer asked for a quote on a new unit.
+2025-03-21,WO00599,Farah Walsh,Mill Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-03-21,WO00599,Farah Walsh,Mill Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-03-21,WO00600,Ibrahim Lavoie,Quarry Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-03-21,WO00600,Ibrahim Lavoie,Quarry Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-03-21,WO00601,Aiden Patel,Pine Daycare,Customer was not home; neighbour let us in with their permission.
+2025-03-21,WO00601,Aiden Patel,Pine Daycare,Thermostat battery low; replaced it at no charge.
+2025-03-21,WO00603,Sam Bishop,Heron Bakery,Needed a part that was not on the truck; second visit booked.
+2025-03-21,WO00604,Sam Bishop,Bayview Church Hall,Thermostat battery low; replaced it at no charge.
+2025-03-21,WO00604,Sam Bishop,Bayview Church Hall,Everything checked out; next tune-up due in the fall.
+2025-03-22,WO00609,Beth Kowalski,Ridge Warehouse,Customer asked for a quote on a new unit.
+2025-03-22,WO00610,Gordon Kowalski,Aiden Tremblay,Customer was not home; neighbour let us in with their permission.
+2025-03-22,WO00610,Gordon Kowalski,Aiden Tremblay,Noisy blower; recommended a motor check next visit.
+2025-03-22,WO00611,Ibrahim Lavoie,Birch Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-03-22,WO00613,Beth Kowalski,Elm Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-03-23,WO00615,Aiden Patel,Birch Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-03-23,WO00617,Beth Grant,Cedar Daycare,Customer wants an evening slot next time.
+2025-03-23,WO00620,Yara Abbott,Maple Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-03-25,WO00626,Beth Grant,Harbour Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-03-25,WO00628,Aiden Patel,Orchard Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-03-25,WO00628,Aiden Patel,Orchard Hardware Store,Customer wants an evening slot next time.
+2025-03-26,WO00630,Elias Hughes,Olivia Abbott,Customer was not home; neighbour let us in with their permission.
+2025-03-28,WO00637,Ibrahim Lavoie,Pine Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-03-28,WO00638,Beth Kowalski,Pine Apartments,Customer wants an evening slot next time.
+2025-03-28,WO00641,Yara Abbott,Pine Warehouse,Customer asked for a quote on a new unit.
+2025-03-28,WO00641,Yara Abbott,Pine Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-03-28,WO00644,Gordon Kowalski,Mill Dental Office,Everything checked out; next tune-up due in the fall.
+2025-03-28,WO00646,Farah Walsh,Granite Dental Office,Customer wants an evening slot next time.
+2025-03-29,WO00648,Farah Walsh,Cedar Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-03-29,WO00648,Farah Walsh,Cedar Office Block,Noisy blower; recommended a motor check next visit.
+2025-03-29,WO00653,Beth Grant,Bayview Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-03-30,WO00654,Gordon Kowalski,Pine Restaurant,Unit is near the end of its life; mentioned replacement options.
+2025-03-30,WO00657,Elias Hughes,Cedar Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-03-30,WO00659,Sam Bishop,Quarry Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-03-30,WO00661,Sam Bishop,Orchard Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-03-30,WO00664,Beth Kowalski,Bayview Church Hall,Condensate line was blocked; cleared it and tested the drain.
+2025-03-31,WO00665,Beth Grant,Birch Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-03-31,WO00668,Farah Walsh,Quarry Seniors Residence,Customer wants an evening slot next time.
+2025-03-31,WO00669,Elias Hughes,Ridge Medical Clinic,Customer asked for a quote on a new unit.
+2025-04-01,WO00670,Sam Bishop,Ridge Office Block,Noisy blower; recommended a motor check next visit.
+2025-04-01,WO00670,Sam Bishop,Ridge Office Block,Thermostat battery low; replaced it at no charge.
+2025-04-01,WO00671,Tara Tremblay,Ridge Medical Clinic,Noisy blower; recommended a motor check next visit.
+2025-04-01,WO00671,Tara Tremblay,Ridge Medical Clinic,Customer asked for a quote on a new unit.
+2025-04-01,WO00672,Beth Grant,Birch Office Block,Customer wants an evening slot next time.
+2025-04-01,WO00673,Tara Tremblay,Bayview Church Hall,Needed a part that was not on the truck; second visit booked.
+2025-04-01,WO00673,Tara Tremblay,Bayview Church Hall,Gate code needed; customer will leave it in the notes.
+2025-04-03,WO00677,Yara Abbott,Birch School Annex,Needed a part that was not on the truck; second visit booked.
+2025-04-03,WO00684,Beth Grant,Ridge Dental Office,Gate code needed; customer will leave it in the notes.
+2025-04-04,WO00685,Gordon Kowalski,Ridge Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-04-04,WO00685,Gordon Kowalski,Ridge Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-04-04,WO00688,Ibrahim Lavoie,Mill Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-04-05,WO00691,Gordon Kowalski,Birch School Annex,Customer was not home; neighbour let us in with their permission.
+2025-04-05,WO00695,Ibrahim Lavoie,Harbour Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-04-06,WO00701,Aiden Patel,Quarry Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-04-06,WO00702,Tara Tremblay,Quinn Dubois,Thermostat battery low; replaced it at no charge.
+2025-04-06,WO00706,Aiden Patel,Maple Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-04-07,WO00707,Gordon Kowalski,Birch Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-04-07,WO00708,Farah Walsh,Mill School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-04-07,WO00709,Pedro Rowe,Station Daycare,Customer asked for a quote on a new unit.
+2025-04-07,WO00710,Farah Walsh,Elm Apartments,Customer was not home; neighbour let us in with their permission.
+2025-04-07,WO00710,Farah Walsh,Elm Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-04-08,WO00720,Yara Abbott,Cedar Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-04-08,WO00720,Yara Abbott,Cedar Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-04-08,WO00721,Gordon Kowalski,Granite Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-04-08,WO00723,Beth Kowalski,Ridge Dental Office,Customer asked for a quote on a new unit.
+2025-04-09,WO00725,Aiden Patel,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-04-09,WO00728,Ibrahim Lavoie,Heron Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-04-09,WO00728,Ibrahim Lavoie,Heron Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-04-10,WO00731,Beth Grant,Orchard Restaurant,Noisy blower; recommended a motor check next visit.
+2025-04-10,WO00733,Sam Bishop,Pine Warehouse,Gate code needed; customer will leave it in the notes.
+2025-04-10,WO00734,Beth Kowalski,Jules Dubois,Condensate line was blocked; cleared it and tested the drain.
+2025-04-11,WO00739,Beth Grant,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-04-11,WO00739,Beth Grant,Granite Dental Office,Customer wants an evening slot next time.
+2025-04-12,WO00741,Elias Hughes,Mill School Annex,Noisy blower; recommended a motor check next visit.
+2025-04-12,WO00746,Elias Hughes,Aiden Jansen,Gate code needed; customer will leave it in the notes.
+2025-04-12,WO00746,Elias Hughes,Aiden Jansen,Filter was very dirty; showed the customer how to change it.
+2025-04-12,WO00748,Aiden Patel,Granite Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-04-13,WO00750,Ibrahim Lavoie,Hannah Walsh,Found a small refrigerant leak; told the customer the cost to repair.
+2025-04-13,WO00752,Beth Grant,Orchard Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-04-14,WO00754,Yara Abbott,Bayview Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-04-14,WO00754,Yara Abbott,Bayview Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-04-14,WO00755,Aiden Patel,Cedar Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-04-14,WO00758,Farah Walsh,Heron Bakery,Needed a part that was not on the truck; second visit booked.
+2025-04-15,WO00764,Elias Hughes,Maple Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-04-16,WO00765,Yara Abbott,Bayview Apartments,Thermostat battery low; replaced it at no charge.
+2025-04-16,WO00765,Yara Abbott,Bayview Apartments,Thermostat battery low; replaced it at no charge.
+2025-04-16,WO00766,Pedro Rowe,Birch School Annex,Filter was very dirty; showed the customer how to change it.
+2025-04-16,WO00770,Ibrahim Lavoie,Heron Bakery,Customer wants an evening slot next time.
+2025-04-17,WO00776,Beth Grant,Cedar Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-04-17,WO00778,Tara Tremblay,Orchard Hardware Store,Customer asked for a quote on a new unit.
+2025-04-17,WO00779,Aiden Patel,Granite Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-04-17,WO00779,Aiden Patel,Granite Hardware Store,Customer wants an evening slot next time.
+2025-04-18,WO00782,Aiden Patel,Ridge Warehouse,Noisy blower; recommended a motor check next visit.
+2025-04-18,WO00785,Aiden Patel,Station Daycare,Thermostat battery low; replaced it at no charge.
+2025-04-18,WO00785,Aiden Patel,Station Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-04-19,WO00788,Ibrahim Lavoie,Mill School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-04-21,WO00805,Farah Walsh,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-04-21,WO00806,Aiden Patel,Mill Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-04-21,WO00806,Aiden Patel,Mill Church Hall,Customer was not home; neighbour let us in with their permission.
+2025-04-22,WO00814,Yara Abbott,Harbour Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-04-23,WO00817,Aiden Patel,Elm Apartments,Needed a part that was not on the truck; second visit booked.
+2025-04-24,WO00820,Yara Abbott,Bayview Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-04-24,WO00824,Gordon Kowalski,Yara Kowalski,Gate code needed; customer will leave it in the notes.
+2025-04-24,WO00825,Beth Kowalski,Cedar Medical Clinic,Unit is near the end of its life; mentioned replacement options.
+2025-04-24,WO00825,Beth Kowalski,Cedar Medical Clinic,Thermostat battery low; replaced it at no charge.
+2025-04-25,WO00829,Ibrahim Lavoie,Gordon Rowe,Customer was not home; neighbour let us in with their permission.
+2025-04-26,WO00832,Tara Tremblay,Heron Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-04-26,WO00839,Sam Bishop,Beth Kowalski,Customer wants an evening slot next time.
+2025-04-27,WO00842,Sam Bishop,Orchard Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-04-28,WO00845,Yara Abbott,Ridge Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-04-28,WO00846,Yara Abbott,Quarry Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-04-28,WO00847,Tara Tremblay,Granite Dental Office,Everything checked out; next tune-up due in the fall.
+2025-04-28,WO00847,Tara Tremblay,Granite Dental Office,Unit is near the end of its life; mentioned replacement options.
+2025-04-30,WO00852,Sam Bishop,Cedar Medical Clinic,Customer asked for a quote on a new unit.
+2025-04-30,WO00856,Sam Bishop,Granite Hardware Store,Customer asked for a quote on a new unit.
+2025-04-30,WO00856,Sam Bishop,Granite Hardware Store,Customer asked for a quote on a new unit.
+2025-04-30,WO00857,Beth Grant,Fairway Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-05-01,WO00860,Ibrahim Lavoie,Birch School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-01,WO00863,Beth Grant,Lakeview Dental Office,Gate code needed; customer will leave it in the notes.
+2025-05-01,WO00864,Sam Bishop,Harbour Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-05-01,WO00865,Yara Abbott,Cedar Daycare,Needed a part that was not on the truck; second visit booked.
+2025-05-01,WO00865,Yara Abbott,Cedar Daycare,Filter was very dirty; showed the customer how to change it.
+2025-05-02,WO00867,Gordon Kowalski,Heron Office Block,Noisy blower; recommended a motor check next visit.
+2025-05-02,WO00867,Gordon Kowalski,Heron Office Block,Everything checked out; next tune-up due in the fall.
+2025-05-02,WO00868,Gordon Kowalski,Dana Rowe,Customer wants an evening slot next time.
+2025-05-02,WO00868,Gordon Kowalski,Dana Rowe,Gate code needed; customer will leave it in the notes.
+2025-05-02,WO00870,Beth Grant,Elm Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-05-02,WO00871,Pedro Rowe,Elm Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-05-03,WO00873,Ibrahim Lavoie,Birch Apartments,Customer was not home; neighbour let us in with their permission.
+2025-05-03,WO00873,Ibrahim Lavoie,Birch Apartments,Thermostat battery low; replaced it at no charge.
+2025-05-03,WO00875,Aiden Patel,Pine Apartments,Customer wants an evening slot next time.
+2025-05-03,WO00875,Aiden Patel,Pine Apartments,Customer asked for a quote on a new unit.
+2025-05-03,WO00876,Pedro Rowe,Pine Warehouse,Gate code needed; customer will leave it in the notes.
+2025-05-04,WO00888,Aiden Patel,Heron Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-05-05,WO00889,Aiden Patel,Heron Bakery,Filter was very dirty; showed the customer how to change it.
+2025-05-05,WO00889,Aiden Patel,Heron Bakery,Thermostat battery low; replaced it at no charge.
+2025-05-07,WO00902,Sam Bishop,Heron Bakery,Thermostat battery low; replaced it at no charge.
+2025-05-07,WO00903,Beth Kowalski,Olivia Voss,Customer was not home; neighbour let us in with their permission.
+2025-05-08,WO00908,Ibrahim Lavoie,Cedar Medical Clinic,Unit is near the end of its life; mentioned replacement options.
+2025-05-09,WO00917,Ibrahim Lavoie,Birch School Annex,Thermostat battery low; replaced it at no charge.
+2025-05-09,WO00921,Gordon Kowalski,Granite Dental Office,Customer wants an evening slot next time.
+2025-05-09,WO00922,Sam Bishop,Tara Kowalski,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-09,WO00922,Sam Bishop,Tara Kowalski,Customer asked for a quote on a new unit.
+2025-05-10,WO00925,Beth Kowalski,Quarry School Annex,Needed a part that was not on the truck; second visit booked.
+2025-05-10,WO00925,Beth Kowalski,Quarry School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-05-11,WO00932,Ibrahim Lavoie,Station Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-11,WO00932,Ibrahim Lavoie,Station Daycare,Thermostat battery low; replaced it at no charge.
+2025-05-11,WO00934,Pedro Rowe,Ridge Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-05-12,WO00936,Beth Kowalski,Birch Apartments,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-12,WO00936,Beth Kowalski,Birch Apartments,Everything checked out; next tune-up due in the fall.
+2025-05-13,WO00942,Pedro Rowe,Station School Annex,Thermostat battery low; replaced it at no charge.
+2025-05-13,WO00945,Yara Abbott,Ridge Dental Office,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-14,WO00948,Pedro Rowe,Station Daycare,Condensate line was blocked; cleared it and tested the drain.
+2025-05-15,WO00951,Beth Grant,Pine Restaurant,Noisy blower; recommended a motor check next visit.
+2025-05-15,WO00951,Beth Grant,Pine Restaurant,Noisy blower; recommended a motor check next visit.
+2025-05-15,WO00952,Sam Bishop,Quarry School Annex,Filter was very dirty; showed the customer how to change it.
+2025-05-15,WO00955,Aiden Patel,Elm Apartments,Gate code needed; customer will leave it in the notes.
+2025-05-15,WO00956,Sam Bishop,Dana Fraser,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-15,WO00957,Sam Bishop,Cedar Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-05-15,WO00957,Sam Bishop,Cedar Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-05-16,WO00961,Beth Kowalski,Quarry Seniors Residence,Customer wants an evening slot next time.
+2025-05-18,WO00968,Ibrahim Lavoie,Yara Kowalski,Thermostat battery low; replaced it at no charge.
+2025-05-18,WO00968,Ibrahim Lavoie,Yara Kowalski,Thermostat battery low; replaced it at no charge.
+2025-05-18,WO00972,Sam Bishop,Ridge Medical Clinic,Unit is near the end of its life; mentioned replacement options.
+2025-05-18,WO00972,Sam Bishop,Ridge Medical Clinic,Noisy blower; recommended a motor check next visit.
+2025-05-19,WO00974,Pedro Rowe,Bayview Apartments,Noisy blower; recommended a motor check next visit.
+2025-05-19,WO00977,Yara Abbott,Harbour Warehouse,Everything checked out; next tune-up due in the fall.
+2025-05-21,WO00987,Ibrahim Lavoie,Pine Restaurant,Unit is near the end of its life; mentioned replacement options.
+2025-05-21,WO00989,Elias Hughes,Ridge Medical Clinic,Thermostat battery low; replaced it at no charge.
+2025-05-22,WO00991,Pedro Rowe,Elm Apartments,Needed a part that was not on the truck; second visit booked.
+2025-05-22,WO00992,Elias Hughes,Mill Dental Office,Everything checked out; next tune-up due in the fall.
+2025-05-23,WO00995,Ibrahim Lavoie,Cedar Office Block,Thermostat battery low; replaced it at no charge.
+2025-05-23,WO00995,Ibrahim Lavoie,Cedar Office Block,Unit is near the end of its life; mentioned replacement options.
+2025-05-23,WO00996,Beth Kowalski,Mill Dental Office,Everything checked out; next tune-up due in the fall.
+2025-05-23,WO00996,Beth Kowalski,Mill Dental Office,Customer asked for a quote on a new unit.
+2025-05-23,WO00998,Elias Hughes,Maple Seniors Residence,Customer asked for a quote on a new unit.
+2025-05-24,WO01004,Farah Walsh,Cedar Medical Clinic,Everything checked out; next tune-up due in the fall.
+2025-05-24,WO01004,Farah Walsh,Cedar Medical Clinic,Thermostat battery low; replaced it at no charge.
+2025-05-24,WO01006,Aiden Patel,Ridge Hardware Store,Customer asked for a quote on a new unit.
+2025-05-24,WO01006,Aiden Patel,Ridge Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-05-25,WO01012,Gordon Kowalski,Pine Apartments,Everything checked out; next tune-up due in the fall.
+2025-05-25,WO01012,Gordon Kowalski,Pine Apartments,Filter was very dirty; showed the customer how to change it.
+2025-05-25,WO01017,Gordon Kowalski,Pine Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-25,WO01018,Pedro Rowe,Birch Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-05-25,WO01018,Pedro Rowe,Birch Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-05-26,WO01024,Sam Bishop,Birch School Annex,Customer was not home; neighbour let us in with their permission.
+2025-05-26,WO01025,Aiden Patel,Fairway Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-05-26,WO01025,Aiden Patel,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-05-26,WO01026,Gordon Kowalski,Granite Dental Office,Filter was very dirty; showed the customer how to change it.
+2025-05-27,WO01031,Beth Kowalski,Orchard Daycare,Condensate line was blocked; cleared it and tested the drain.
+2025-05-27,WO01032,Tara Tremblay,Harbour Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-05-27,WO01032,Tara Tremblay,Harbour Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-05-28,WO01037,Beth Grant,Cedar Medical Clinic,Customer wants an evening slot next time.
+2025-05-28,WO01039,Pedro Rowe,Orchard Restaurant,Gate code needed; customer will leave it in the notes.
+2025-05-28,WO01040,Gordon Kowalski,Mill Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-05-28,WO01041,Pedro Rowe,Cedar Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-05-29,WO01043,Ibrahim Lavoie,Granite Hardware Store,Customer wants an evening slot next time.
+2025-05-29,WO01044,Yara Abbott,Birch Office Block,Thermostat battery low; replaced it at no charge.
+2025-05-30,WO01047,Gordon Kowalski,Quarry Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-05-31,WO01050,Sam Bishop,Pine Apartments,Condensate line was blocked; cleared it and tested the drain.
+2025-06-01,WO01055,Elias Hughes,Station Daycare,Noisy blower; recommended a motor check next visit.
+2025-06-01,WO01055,Elias Hughes,Station Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-01,WO01056,Beth Kowalski,Cedar Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-01,WO01056,Beth Kowalski,Cedar Daycare,Filter was very dirty; showed the customer how to change it.
+2025-06-01,WO01057,Yara Abbott,Station School Annex,Customer wants an evening slot next time.
+2025-06-02,WO01059,Elias Hughes,Ridge Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-02,WO01059,Elias Hughes,Ridge Warehouse,Everything checked out; next tune-up due in the fall.
+2025-06-02,WO01064,Beth Kowalski,Cedar Daycare,Gate code needed; customer will leave it in the notes.
+2025-06-02,WO01065,Beth Kowalski,Quarry Warehouse,Customer asked for a quote on a new unit.
+2025-06-02,WO01066,Gordon Kowalski,Fairway Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-06-02,WO01066,Gordon Kowalski,Fairway Hardware Store,Customer asked for a quote on a new unit.
+2025-06-03,WO01070,Pedro Rowe,Station School Annex,Customer asked for a quote on a new unit.
+2025-06-03,WO01071,Beth Kowalski,Bayview Church Hall,Customer was not home; neighbour let us in with their permission.
+2025-06-04,WO01078,Sam Bishop,Olivia Voss,Customer asked for a quote on a new unit.
+2025-06-04,WO01079,Elias Hughes,Quarry Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-06-05,WO01081,Ibrahim Lavoie,Bayview Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-06-05,WO01086,Tara Tremblay,Harbour Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-06-06,WO01088,Beth Kowalski,Cedar Office Block,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-06,WO01089,Pedro Rowe,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-06-06,WO01089,Pedro Rowe,Fairway Warehouse,Gate code needed; customer will leave it in the notes.
+2025-06-06,WO01090,Farah Walsh,Carlos Ellison,Noisy blower; recommended a motor check next visit.
+2025-06-07,WO01098,Pedro Rowe,Mill Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-06-07,WO01100,Ibrahim Lavoie,Granite Dental Office,Customer wants an evening slot next time.
+2025-06-08,WO01107,Beth Kowalski,Orchard Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-06-08,WO01110,Sam Bishop,Pine School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-06-09,WO01112,Elias Hughes,Heron Office Block,Customer asked for a quote on a new unit.
+2025-06-09,WO01115,Tara Tremblay,Elm Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-06-10,WO01120,Beth Kowalski,Hannah Walsh,Noisy blower; recommended a motor check next visit.
+2025-06-10,WO01120,Beth Kowalski,Hannah Walsh,Customer was not home; neighbour let us in with their permission.
+2025-06-10,WO01121,Beth Grant,Quarry Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-06-10,WO01121,Beth Grant,Quarry Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-06-11,WO01123,Pedro Rowe,Bayview Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-06-11,WO01125,Beth Grant,Cedar Office Block,Customer wants an evening slot next time.
+2025-06-11,WO01126,Tara Tremblay,Cedar Office Block,Filter was very dirty; showed the customer how to change it.
+2025-06-12,WO01131,Beth Grant,Mill Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-06-13,WO01141,Aiden Patel,Birch Office Block,Filter was very dirty; showed the customer how to change it.
+2025-06-13,WO01141,Aiden Patel,Birch Office Block,Everything checked out; next tune-up due in the fall.
+2025-06-14,WO01144,Ibrahim Lavoie,Cedar Office Block,Noisy blower; recommended a motor check next visit.
+2025-06-14,WO01146,Pedro Rowe,Mill Church Hall,Everything checked out; next tune-up due in the fall.
+2025-06-14,WO01149,Elias Hughes,Station School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-14,WO01151,Farah Walsh,Fairway Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-06-15,WO01152,Farah Walsh,Pine Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-06-15,WO01153,Pedro Rowe,Cedar Office Block,Gate code needed; customer will leave it in the notes.
+2025-06-15,WO01155,Beth Grant,Wes Ionescu,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-15,WO01157,Aiden Patel,Station School Annex,Customer was not home; neighbour let us in with their permission.
+2025-06-15,WO01157,Aiden Patel,Station School Annex,Everything checked out; next tune-up due in the fall.
+2025-06-16,WO01158,Gordon Kowalski,Station Daycare,Customer wants an evening slot next time.
+2025-06-16,WO01159,Gordon Kowalski,Quarry Seniors Residence,Customer wants an evening slot next time.
+2025-06-16,WO01161,Pedro Rowe,Heron Bakery,Customer asked for a quote on a new unit.
+2025-06-16,WO01162,Elias Hughes,Ridge Medical Clinic,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-16,WO01162,Elias Hughes,Ridge Medical Clinic,Customer was not home; neighbour let us in with their permission.
+2025-06-16,WO01165,Beth Grant,Maple Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-06-18,WO01175,Pedro Rowe,Harbour Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-06-18,WO01175,Pedro Rowe,Harbour Warehouse,Everything checked out; next tune-up due in the fall.
+2025-06-19,WO01177,Sam Bishop,Orchard Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-06-19,WO01178,Beth Kowalski,Bayview Church Hall,Needed a part that was not on the truck; second visit booked.
+2025-06-20,WO01180,Yara Abbott,Birch Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-06-20,WO01181,Farah Walsh,Mill Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-06-20,WO01183,Beth Grant,Harbour Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-06-20,WO01185,Beth Kowalski,Station School Annex,Customer asked for a quote on a new unit.
+2025-06-20,WO01186,Yara Abbott,Tara Santos,Customer wants an evening slot next time.
+2025-06-20,WO01186,Yara Abbott,Tara Santos,Customer wants an evening slot next time.
+2025-06-21,WO01189,Farah Walsh,Orchard Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-06-21,WO01190,Beth Grant,Heron Bakery,Customer wants an evening slot next time.
+2025-06-22,WO01196,Ibrahim Lavoie,Pine Daycare,Filter was very dirty; showed the customer how to change it.
+2025-06-22,WO01196,Ibrahim Lavoie,Pine Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-06-22,WO01197,Aiden Patel,Fairway Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-06-23,WO01199,Ibrahim Lavoie,Mill School Annex,Everything checked out; next tune-up due in the fall.
+2025-06-23,WO01200,Yara Abbott,Cedar Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-06-23,WO01200,Yara Abbott,Cedar Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-06-24,WO01203,Sam Bishop,Bayview Apartments,Filter was very dirty; showed the customer how to change it.
+2025-06-24,WO01204,Beth Kowalski,Birch School Annex,Gate code needed; customer will leave it in the notes.
+2025-06-24,WO01204,Beth Kowalski,Birch School Annex,Customer asked for a quote on a new unit.
+2025-06-24,WO01206,Vera Jansen,Orchard Restaurant,Customer asked for a quote on a new unit.
+2025-06-25,WO01212,Tara Tremblay,Pine Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-06-25,WO01217,Beth Kowalski,Heron Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-06-26,WO01219,Ibrahim Lavoie,Bayview Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-06-26,WO01220,Beth Grant,Bayview Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-06-27,WO01230,Elias Hughes,Olivia Voss,Unit is near the end of its life; mentioned replacement options.
+2025-06-28,WO01234,Farah Walsh,Ridge Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-06-28,WO01238,Gordon Kowalski,Heron Bakery,Condensate line was blocked; cleared it and tested the drain.
+2025-06-28,WO01238,Gordon Kowalski,Heron Bakery,Gate code needed; customer will leave it in the notes.
+2025-06-28,WO01241,Tara Tremblay,Fairway Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-06-28,WO01241,Tara Tremblay,Fairway Hardware Store,Customer asked for a quote on a new unit.
+2025-06-29,WO01244,Ibrahim Lavoie,Elm Apartments,Customer asked for a quote on a new unit.
+2025-06-29,WO01245,Ibrahim Lavoie,Pine Warehouse,Noisy blower; recommended a motor check next visit.
+2025-06-30,WO01252,Pedro Rowe,Lakeview Dental Office,Needed a part that was not on the truck; second visit booked.
+2025-06-30,WO01253,Sam Bishop,Mill Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-06-30,WO01258,Beth Kowalski,Pine School Annex,Customer wants an evening slot next time.
+2025-07-01,WO01261,Vera Jansen,Heron Office Block,Filter was very dirty; showed the customer how to change it.
+2025-07-01,WO01263,Beth Kowalski,Quarry Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-07-02,WO01272,Yara Abbott,Pine Daycare,Customer asked for a quote on a new unit.
+2025-07-02,WO01273,Farah Walsh,Orchard Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-07-02,WO01273,Farah Walsh,Orchard Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-07-02,WO01274,Elias Hughes,Elm Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-07-02,WO01275,Yara Abbott,Birch Office Block,Customer wants an evening slot next time.
+2025-07-03,WO01278,Tara Tremblay,Harbour Warehouse,Gate code needed; customer will leave it in the notes.
+2025-07-04,WO01284,Vera Jansen,Mill Church Hall,Needed a part that was not on the truck; second visit booked.
+2025-07-04,WO01286,Farah Walsh,Heron Bakery,Gate code needed; customer will leave it in the notes.
+2025-07-04,WO01286,Farah Walsh,Heron Bakery,Thermostat battery low; replaced it at no charge.
+2025-07-06,WO01294,Aiden Patel,Cedar Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-07-07,WO01299,Tara Tremblay,Pine Restaurant,Customer wants an evening slot next time.
+2025-07-07,WO01299,Tara Tremblay,Pine Restaurant,Noisy blower; recommended a motor check next visit.
+2025-07-07,WO01300,Beth Kowalski,Ridge Warehouse,Customer asked for a quote on a new unit.
+2025-07-07,WO01300,Beth Kowalski,Ridge Warehouse,Noisy blower; recommended a motor check next visit.
+2025-07-07,WO01304,Ibrahim Lavoie,Quarry Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-07-08,WO01308,Yara Abbott,Cedar Office Block,Noisy blower; recommended a motor check next visit.
+2025-07-08,WO01309,Pedro Rowe,Mill Church Hall,Thermostat battery low; replaced it at no charge.
+2025-07-08,WO01309,Pedro Rowe,Mill Church Hall,Everything checked out; next tune-up due in the fall.
+2025-07-08,WO01312,Aiden Patel,Birch Seniors Residence,Customer wants an evening slot next time.
+2025-07-09,WO01315,Sam Bishop,Pine Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-07-09,WO01315,Sam Bishop,Pine Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-07-09,WO01318,Farah Walsh,Cedar Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-07-09,WO01319,Beth Grant,Quarry Warehouse,Gate code needed; customer will leave it in the notes.
+2025-07-10,WO01321,Pedro Rowe,Wes Hughes,Customer wants an evening slot next time.
+2025-07-10,WO01321,Pedro Rowe,Wes Hughes,Unit is near the end of its life; mentioned replacement options.
+2025-07-10,WO01323,Gordon Kowalski,Heron Bakery,Customer asked for a quote on a new unit.
+2025-07-10,WO01324,Beth Grant,Quarry Warehouse,Customer asked for a quote on a new unit.
+2025-07-10,WO01324,Beth Grant,Quarry Warehouse,Noisy blower; recommended a motor check next visit.
+2025-07-11,WO01326,Vera Jansen,Hannah Rowe,Condensate line was blocked; cleared it and tested the drain.
+2025-07-11,WO01330,Elias Hughes,Mill Hardware Store,Customer wants an evening slot next time.
+2025-07-12,WO01334,Tara Tremblay,Pine Restaurant,Customer was not home; neighbour let us in with their permission.
+2025-07-12,WO01335,Sam Bishop,Ridge Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-07-13,WO01339,Aiden Patel,Quarry School Annex,Filter was very dirty; showed the customer how to change it.
+2025-07-13,WO01340,Sam Bishop,Cedar Office Block,Needed a part that was not on the truck; second visit booked.
+2025-07-13,WO01340,Sam Bishop,Cedar Office Block,Everything checked out; next tune-up due in the fall.
+2025-07-13,WO01341,Ibrahim Lavoie,Liam Nolan,Filter was very dirty; showed the customer how to change it.
+2025-07-13,WO01341,Ibrahim Lavoie,Liam Nolan,Noisy blower; recommended a motor check next visit.
+2025-07-13,WO01342,Tara Tremblay,Aiden Tremblay,Customer asked for a quote on a new unit.
+2025-07-13,WO01346,Ibrahim Lavoie,Bayview Church Hall,Filter was very dirty; showed the customer how to change it.
+2025-07-13,WO01346,Ibrahim Lavoie,Bayview Church Hall,Everything checked out; next tune-up due in the fall.
+2025-07-14,WO01348,Sam Bishop,Bayview Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-07-14,WO01352,Beth Kowalski,Cedar Hardware Store,Customer asked for a quote on a new unit.
+2025-07-14,WO01353,Gordon Kowalski,Birch Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-07-14,WO01353,Gordon Kowalski,Birch Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-07-14,WO01354,Gordon Kowalski,Cedar Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-07-14,WO01354,Gordon Kowalski,Cedar Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-07-14,WO01357,Farah Walsh,Birch Office Block,Customer asked for a quote on a new unit.
+2025-07-15,WO01360,Aiden Patel,Vera Jansen,Customer asked for a quote on a new unit.
+2025-07-15,WO01365,Yara Abbott,Station School Annex,Customer wants an evening slot next time.
+2025-07-15,WO01365,Yara Abbott,Station School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-07-15,WO01366,Gordon Kowalski,Birch Office Block,Gate code needed; customer will leave it in the notes.
+2025-07-18,WO01377,Gordon Kowalski,Ibrahim Santos,Everything checked out; next tune-up due in the fall.
+2025-07-18,WO01378,Sam Bishop,Ibrahim Santos,Found a small refrigerant leak; told the customer the cost to repair.
+2025-07-18,WO01378,Sam Bishop,Ibrahim Santos,Gate code needed; customer will leave it in the notes.
+2025-07-18,WO01380,Pedro Rowe,Orchard Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-07-18,WO01380,Pedro Rowe,Orchard Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-07-20,WO01392,Beth Kowalski,Station Daycare,Thermostat battery low; replaced it at no charge.
+2025-07-20,WO01394,Pedro Rowe,Pine Warehouse,Gate code needed; customer will leave it in the notes.
+2025-07-20,WO01394,Pedro Rowe,Pine Warehouse,Noisy blower; recommended a motor check next visit.
+2025-07-20,WO01395,Elias Hughes,Birch Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-07-20,WO01397,Beth Grant,Cedar Daycare,Customer asked for a quote on a new unit.
+2025-07-20,WO01397,Beth Grant,Cedar Daycare,Thermostat battery low; replaced it at no charge.
+2025-07-20,WO01399,Tara Tremblay,Station School Annex,Thermostat battery low; replaced it at no charge.
+2025-07-20,WO01400,Sam Bishop,Station School Annex,Customer wants an evening slot next time.
+2025-07-20,WO01400,Sam Bishop,Station School Annex,Filter was very dirty; showed the customer how to change it.
+2025-07-20,WO01401,Gordon Kowalski,Mina Cardinal,Customer asked for a quote on a new unit.
+2025-07-20,WO01401,Gordon Kowalski,Mina Cardinal,Needed a part that was not on the truck; second visit booked.
+2025-07-21,WO01402,Yara Abbott,Elias Walsh,Unit is near the end of its life; mentioned replacement options.
+2025-07-21,WO01402,Yara Abbott,Elias Walsh,Unit is near the end of its life; mentioned replacement options.
+2025-07-21,WO01404,Sam Bishop,Heron Bakery,Customer was not home; neighbour let us in with their permission.
+2025-07-21,WO01404,Sam Bishop,Heron Bakery,Filter was very dirty; showed the customer how to change it.
+2025-07-22,WO01409,Vera Jansen,Heron Office Block,Thermostat battery low; replaced it at no charge.
+2025-07-22,WO01412,Vera Jansen,Birch Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-07-23,WO01419,Ibrahim Lavoie,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-07-23,WO01419,Ibrahim Lavoie,Mill Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-07-23,WO01420,Beth Kowalski,Cedar Daycare,Gate code needed; customer will leave it in the notes.
+2025-07-23,WO01422,Vera Jansen,Maple Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-07-23,WO01422,Vera Jansen,Maple Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-07-24,WO01425,Beth Kowalski,Farah Tremblay,Needed a part that was not on the truck; second visit booked.
+2025-07-24,WO01425,Beth Kowalski,Farah Tremblay,Needed a part that was not on the truck; second visit booked.
+2025-07-25,WO01433,Vera Jansen,Quinn Okafor,Found a small refrigerant leak; told the customer the cost to repair.
+2025-07-25,WO01434,Aiden Patel,Quarry Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-07-26,WO01435,Yara Abbott,Mill Dental Office,Gate code needed; customer will leave it in the notes.
+2025-07-26,WO01436,Yara Abbott,Pine School Annex,Customer wants an evening slot next time.
+2025-07-27,WO01437,Ibrahim Lavoie,Bayview Apartments,Unit is near the end of its life; mentioned replacement options.
+2025-07-28,WO01443,Aiden Patel,Station Daycare,Filter was very dirty; showed the customer how to change it.
+2025-07-30,WO01450,Aiden Patel,Mill School Annex,Gate code needed; customer will leave it in the notes.
+2025-07-30,WO01454,Pedro Rowe,Granite Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-07-31,WO01458,Ibrahim Lavoie,Cedar Office Block,Thermostat battery low; replaced it at no charge.
+2025-07-31,WO01458,Ibrahim Lavoie,Cedar Office Block,Customer asked for a quote on a new unit.
+2025-07-31,WO01461,Tara Tremblay,Cedar Daycare,Thermostat battery low; replaced it at no charge.
+2025-07-31,WO01461,Tara Tremblay,Cedar Daycare,Gate code needed; customer will leave it in the notes.
+2025-07-31,WO01462,Aiden Patel,Fairway Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-07-31,WO01462,Aiden Patel,Fairway Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-08-02,WO01475,Vera Jansen,Station School Annex,Customer asked for a quote on a new unit.
+2025-08-03,WO01477,Tara Tremblay,Mill Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-08-03,WO01479,Pedro Rowe,Birch Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-08-03,WO01480,Gordon Kowalski,Beth Quigley,Noisy blower; recommended a motor check next visit.
+2025-08-03,WO01482,Sam Bishop,Cedar Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-04,WO01487,Sam Bishop,Heron Office Block,Customer asked for a quote on a new unit.
+2025-08-04,WO01487,Sam Bishop,Heron Office Block,Needed a part that was not on the truck; second visit booked.
+2025-08-04,WO01489,Beth Grant,Ridge Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-08-04,WO01490,Ibrahim Lavoie,Elm Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-08-04,WO01491,Ibrahim Lavoie,Sam Lavoie,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-04,WO01491,Ibrahim Lavoie,Sam Lavoie,Unit is near the end of its life; mentioned replacement options.
+2025-08-05,WO01495,Farah Walsh,Pine Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-05,WO01495,Farah Walsh,Pine Warehouse,Thermostat battery low; replaced it at no charge.
+2025-08-06,WO01506,Vera Jansen,Ridge Medical Clinic,Condensate line was blocked; cleared it and tested the drain.
+2025-08-06,WO01506,Vera Jansen,Ridge Medical Clinic,Thermostat battery low; replaced it at no charge.
+2025-08-07,WO01509,Ibrahim Lavoie,Pine Apartments,Needed a part that was not on the truck; second visit booked.
+2025-08-07,WO01509,Ibrahim Lavoie,Pine Apartments,Customer wants an evening slot next time.
+2025-08-07,WO01510,Vera Jansen,Ridge Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-08-07,WO01512,Aiden Patel,Pine School Annex,Noisy blower; recommended a motor check next visit.
+2025-08-08,WO01516,Beth Kowalski,Orchard Restaurant,Filter was very dirty; showed the customer how to change it.
+2025-08-08,WO01516,Beth Kowalski,Orchard Restaurant,Thermostat battery low; replaced it at no charge.
+2025-08-08,WO01519,Pedro Rowe,Heron Bakery,Gate code needed; customer will leave it in the notes.
+2025-08-08,WO01519,Pedro Rowe,Heron Bakery,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-08,WO01520,Gordon Kowalski,Fairway Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-08-09,WO01527,Yara Abbott,Quinn Patel,Thermostat battery low; replaced it at no charge.
+2025-08-09,WO01529,Tara Tremblay,Granite Dental Office,Unit is near the end of its life; mentioned replacement options.
+2025-08-09,WO01529,Tara Tremblay,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-08-09,WO01530,Tara Tremblay,Cedar Daycare,Condensate line was blocked; cleared it and tested the drain.
+2025-08-09,WO01530,Tara Tremblay,Cedar Daycare,Everything checked out; next tune-up due in the fall.
+2025-08-10,WO01534,Gordon Kowalski,Pine Apartments,Needed a part that was not on the truck; second visit booked.
+2025-08-11,WO01544,Pedro Rowe,Elias Dubois,Filter was very dirty; showed the customer how to change it.
+2025-08-11,WO01544,Pedro Rowe,Elias Dubois,Condensate line was blocked; cleared it and tested the drain.
+2025-08-12,WO01549,Beth Kowalski,Lakeview Dental Office,Customer asked for a quote on a new unit.
+2025-08-13,WO01555,Vera Jansen,Quarry Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-08-13,WO01555,Vera Jansen,Quarry Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-08-13,WO01557,Sam Bishop,Pine Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-13,WO01557,Sam Bishop,Pine Daycare,Filter was very dirty; showed the customer how to change it.
+2025-08-13,WO01558,Pedro Rowe,Ridge Medical Clinic,Customer asked for a quote on a new unit.
+2025-08-14,WO01561,Sam Bishop,Fairway Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-08-14,WO01561,Sam Bishop,Fairway Warehouse,Noisy blower; recommended a motor check next visit.
+2025-08-14,WO01563,Gordon Kowalski,Mill Dental Office,Needed a part that was not on the truck; second visit booked.
+2025-08-14,WO01568,Ibrahim Lavoie,Tara Abbott,Customer wants an evening slot next time.
+2025-08-15,WO01570,Tara Tremblay,Dana Santos,Customer wants an evening slot next time.
+2025-08-15,WO01570,Tara Tremblay,Dana Santos,Customer wants an evening slot next time.
+2025-08-15,WO01572,Gordon Kowalski,Ridge Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-08-15,WO01574,Aiden Patel,Elm Apartments,Filter was very dirty; showed the customer how to change it.
+2025-08-16,WO01577,Beth Kowalski,Mill Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-08-17,WO01583,Vera Jansen,Bayview Apartments,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-17,WO01587,Farah Walsh,Orchard Daycare,Customer was not home; neighbour let us in with their permission.
+2025-08-18,WO01591,Beth Kowalski,Pine Apartments,Filter was very dirty; showed the customer how to change it.
+2025-08-18,WO01591,Beth Kowalski,Pine Apartments,Filter was very dirty; showed the customer how to change it.
+2025-08-18,WO01593,Farah Walsh,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-08-19,WO01601,Beth Kowalski,Cedar Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-08-19,WO01604,Ibrahim Lavoie,Tara Cardinal,Thermostat battery low; replaced it at no charge.
+2025-08-20,WO01608,Elias Hughes,Ridge Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-08-21,WO01617,Farah Walsh,Birch School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-08-21,WO01618,Tara Tremblay,Pine Apartments,Noisy blower; recommended a motor check next visit.
+2025-08-21,WO01620,Pedro Rowe,Station Daycare,Customer wants an evening slot next time.
+2025-08-21,WO01621,Aiden Patel,Quarry Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-08-21,WO01622,Elias Hughes,Ridge Medical Clinic,Customer was not home; neighbour let us in with their permission.
+2025-08-21,WO01623,Aiden Patel,Quarry Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-08-21,WO01623,Aiden Patel,Quarry Warehouse,Noisy blower; recommended a motor check next visit.
+2025-08-22,WO01625,Beth Kowalski,Bayview Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-08-22,WO01625,Beth Kowalski,Bayview Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-08-22,WO01627,Ibrahim Lavoie,Harbour Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-08-22,WO01630,Gordon Kowalski,Granite Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-08-23,WO01635,Sam Bishop,Birch Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-08-23,WO01636,Yara Abbott,Pine School Annex,Customer wants an evening slot next time.
+2025-08-24,WO01640,Aiden Patel,Cedar Office Block,Needed a part that was not on the truck; second visit booked.
+2025-08-24,WO01642,Elias Hughes,Orchard Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-08-24,WO01642,Elias Hughes,Orchard Daycare,Everything checked out; next tune-up due in the fall.
+2025-08-27,WO01654,Sam Bishop,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-08-27,WO01654,Sam Bishop,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-08-27,WO01655,Gordon Kowalski,Vera Yamada,Everything checked out; next tune-up due in the fall.
+2025-08-27,WO01657,Ibrahim Lavoie,Heron Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-08-28,WO01659,Beth Grant,Elm Apartments,Noisy blower; recommended a motor check next visit.
+2025-08-28,WO01660,Pedro Rowe,Pine Warehouse,Customer asked for a quote on a new unit.
+2025-08-29,WO01664,Farah Walsh,Quarry Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-08-30,WO01668,Beth Grant,Cedar Hardware Store,Customer asked for a quote on a new unit.
+2025-08-31,WO01669,Gordon Kowalski,Pine Restaurant,Condensate line was blocked; cleared it and tested the drain.
+2025-09-01,WO01675,Ibrahim Lavoie,Quarry Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-09-01,WO01675,Ibrahim Lavoie,Quarry Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-09-01,WO01676,Yara Abbott,Granite Dental Office,Customer wants an evening slot next time.
+2025-09-01,WO01676,Yara Abbott,Granite Dental Office,Noisy blower; recommended a motor check next visit.
+2025-09-01,WO01678,Pedro Rowe,Heron Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-09-02,WO01679,Vera Jansen,Birch Apartments,Customer asked for a quote on a new unit.
+2025-09-02,WO01682,Pedro Rowe,Ridge Office Block,Needed a part that was not on the truck; second visit booked.
+2025-09-02,WO01682,Pedro Rowe,Ridge Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-09-02,WO01685,Beth Kowalski,Heron Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-09-02,WO01685,Beth Kowalski,Heron Office Block,Customer asked for a quote on a new unit.
+2025-09-04,WO01688,Beth Grant,Cedar Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-09-04,WO01688,Beth Grant,Cedar Hardware Store,Filter was very dirty; showed the customer how to change it.
+2025-09-04,WO01689,Pedro Rowe,Orchard Daycare,Noisy blower; recommended a motor check next visit.
+2025-09-04,WO01692,Beth Kowalski,Maple Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-09-04,WO01692,Beth Kowalski,Maple Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-05,WO01695,Pedro Rowe,Ridge Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-09-05,WO01696,Beth Kowalski,Orchard Restaurant,Noisy blower; recommended a motor check next visit.
+2025-09-06,WO01704,Elias Hughes,Pine Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-09-06,WO01704,Elias Hughes,Pine Restaurant,Customer was not home; neighbour let us in with their permission.
+2025-09-06,WO01705,Beth Kowalski,Rosa Rowe,Condensate line was blocked; cleared it and tested the drain.
+2025-09-06,WO01705,Beth Kowalski,Rosa Rowe,Thermostat battery low; replaced it at no charge.
+2025-09-06,WO01708,Yara Abbott,Fairway Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-09-06,WO01708,Yara Abbott,Fairway Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-09-06,WO01709,Vera Jansen,Ridge Dental Office,Condensate line was blocked; cleared it and tested the drain.
+2025-09-07,WO01712,Beth Grant,Elm Apartments,Everything checked out; next tune-up due in the fall.
+2025-09-08,WO01717,Sam Bishop,Mill Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-09-08,WO01717,Sam Bishop,Mill Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-09-09,WO01722,Vera Jansen,Rosa Fraser,Customer was not home; neighbour let us in with their permission.
+2025-09-09,WO01723,Tara Tremblay,Harbour Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-09-09,WO01723,Tara Tremblay,Harbour Warehouse,Customer wants an evening slot next time.
+2025-09-09,WO01724,Pedro Rowe,Quarry Seniors Residence,Customer was not home; neighbour let us in with their permission.
+2025-09-09,WO01728,Yara Abbott,Sam Kowalski,Gate code needed; customer will leave it in the notes.
+2025-09-10,WO01730,Yara Abbott,Mill School Annex,Filter was very dirty; showed the customer how to change it.
+2025-09-10,WO01730,Yara Abbott,Mill School Annex,Customer was not home; neighbour let us in with their permission.
+2025-09-10,WO01731,Aiden Patel,Ridge Warehouse,Thermostat battery low; replaced it at no charge.
+2025-09-10,WO01732,Pedro Rowe,Ridge Office Block,Customer was not home; neighbour let us in with their permission.
+2025-09-11,WO01738,Pedro Rowe,Heron Office Block,Unit is near the end of its life; mentioned replacement options.
+2025-09-11,WO01739,Vera Jansen,Mill Hardware Store,Customer asked for a quote on a new unit.
+2025-09-11,WO01743,Sam Bishop,Ridge Dental Office,Filter was very dirty; showed the customer how to change it.
+2025-09-12,WO01748,Sam Bishop,Quarry Seniors Residence,Customer wants an evening slot next time.
+2025-09-12,WO01748,Sam Bishop,Quarry Seniors Residence,Customer wants an evening slot next time.
+2025-09-12,WO01749,Gordon Kowalski,Birch Seniors Residence,Customer wants an evening slot next time.
+2025-09-12,WO01751,Vera Jansen,Bayview Church Hall,Noisy blower; recommended a motor check next visit.
+2025-09-13,WO01752,Aiden Patel,Heron Office Block,Everything checked out; next tune-up due in the fall.
+2025-09-13,WO01756,Gordon Kowalski,Pine Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-13,WO01756,Gordon Kowalski,Pine Daycare,Gate code needed; customer will leave it in the notes.
+2025-09-13,WO01758,Tara Tremblay,Fairway Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-09-13,WO01758,Tara Tremblay,Fairway Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-09-14,WO01760,Ibrahim Lavoie,Heron Office Block,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-14,WO01760,Ibrahim Lavoie,Heron Office Block,Needed a part that was not on the truck; second visit booked.
+2025-09-14,WO01761,Beth Kowalski,Pine Warehouse,Customer asked for a quote on a new unit.
+2025-09-14,WO01763,Ibrahim Lavoie,Pine School Annex,Needed a part that was not on the truck; second visit booked.
+2025-09-15,WO01765,Pedro Rowe,Ridge Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-09-15,WO01767,Tara Tremblay,Elm Apartments,Customer was not home; neighbour let us in with their permission.
+2025-09-15,WO01767,Tara Tremblay,Elm Apartments,Noisy blower; recommended a motor check next visit.
+2025-09-15,WO01770,Vera Jansen,Quarry Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-09-15,WO01770,Vera Jansen,Quarry Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-09-15,WO01771,Vera Jansen,Pine School Annex,Noisy blower; recommended a motor check next visit.
+2025-09-15,WO01772,Beth Kowalski,Fairway Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-09-15,WO01772,Beth Kowalski,Fairway Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-09-16,WO01774,Elias Hughes,Ridge Medical Clinic,Everything checked out; next tune-up due in the fall.
+2025-09-16,WO01776,Gordon Kowalski,Pine School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-16,WO01776,Gordon Kowalski,Pine School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-09-16,WO01777,Pedro Rowe,Bayview Church Hall,Customer wants an evening slot next time.
+2025-09-17,WO01778,Aiden Patel,Orchard Daycare,Needed a part that was not on the truck; second visit booked.
+2025-09-17,WO01778,Aiden Patel,Orchard Daycare,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-18,WO01782,Elias Hughes,Quarry School Annex,Needed a part that was not on the truck; second visit booked.
+2025-09-18,WO01782,Elias Hughes,Quarry School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-09-18,WO01783,Pedro Rowe,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-09-18,WO01784,Beth Grant,Mill Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-09-18,WO01784,Beth Grant,Mill Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-19,WO01789,Pedro Rowe,Bayview Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-09-19,WO01790,Tara Tremblay,Elm Seniors Residence,Customer asked for a quote on a new unit.
+2025-09-19,WO01792,Gordon Kowalski,Station School Annex,Everything checked out; next tune-up due in the fall.
+2025-09-21,WO01799,Elias Hughes,Birch School Annex,Customer wants an evening slot next time.
+2025-09-21,WO01800,Farah Walsh,Birch School Annex,Noisy blower; recommended a motor check next visit.
+2025-09-21,WO01801,Elias Hughes,Pine Warehouse,Everything checked out; next tune-up due in the fall.
+2025-09-21,WO01801,Elias Hughes,Pine Warehouse,Customer asked for a quote on a new unit.
+2025-09-22,WO01804,Elias Hughes,Bayview Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-09-23,WO01809,Yara Abbott,Birch Apartments,Needed a part that was not on the truck; second visit booked.
+2025-09-23,WO01810,Farah Walsh,Quinn Tremblay,Unit is near the end of its life; mentioned replacement options.
+2025-09-24,WO01815,Farah Walsh,Bayview Apartments,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-25,WO01820,Yara Abbott,Bayview Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-09-25,WO01823,Gordon Kowalski,Station Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-09-25,WO01824,Aiden Patel,Pine Warehouse,Customer wants an evening slot next time.
+2025-09-25,WO01824,Aiden Patel,Pine Warehouse,Customer wants an evening slot next time.
+2025-09-26,WO01826,Beth Kowalski,Bayview Apartments,Noisy blower; recommended a motor check next visit.
+2025-09-26,WO01826,Beth Kowalski,Bayview Apartments,Customer was not home; neighbour let us in with their permission.
+2025-09-26,WO01828,Aiden Patel,Heron Office Block,Customer asked for a quote on a new unit.
+2025-09-26,WO01828,Aiden Patel,Heron Office Block,Gate code needed; customer will leave it in the notes.
+2025-09-26,WO01830,Beth Kowalski,Birch Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-09-27,WO01831,Pedro Rowe,Pine Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-09-27,WO01831,Pedro Rowe,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-09-28,WO01835,Aiden Patel,Dana Santos,Needed a part that was not on the truck; second visit booked.
+2025-09-28,WO01839,Elias Hughes,Mill Dental Office,Filter was very dirty; showed the customer how to change it.
+2025-09-28,WO01842,Pedro Rowe,Birch Office Block,Noisy blower; recommended a motor check next visit.
+2025-09-28,WO01842,Pedro Rowe,Birch Office Block,Everything checked out; next tune-up due in the fall.
+2025-09-28,WO01843,Beth Kowalski,Bayview Church Hall,Found a small refrigerant leak; told the customer the cost to repair.
+2025-09-29,WO01845,Beth Kowalski,Station Daycare,Noisy blower; recommended a motor check next visit.
+2025-09-29,WO01846,Elias Hughes,Pine Daycare,Customer was not home; neighbour let us in with their permission.
+2025-09-29,WO01846,Elias Hughes,Pine Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-09-29,WO01848,Beth Kowalski,Fairway Hardware Store,Customer asked for a quote on a new unit.
+2025-09-30,WO01852,Vera Jansen,Mill Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-09-30,WO01856,Gordon Kowalski,Cedar Daycare,Customer was not home; neighbour let us in with their permission.
+2025-09-30,WO01856,Gordon Kowalski,Cedar Daycare,Customer asked for a quote on a new unit.
+2025-09-30,WO01858,Yara Abbott,Station School Annex,Needed a part that was not on the truck; second visit booked.
+2025-10-01,WO01860,Beth Grant,Cedar Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-10-01,WO01861,Farah Walsh,Mill Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-10-01,WO01861,Farah Walsh,Mill Church Hall,Everything checked out; next tune-up due in the fall.
+2025-10-01,WO01864,Farah Walsh,Ridge Dental Office,Customer wants an evening slot next time.
+2025-10-01,WO01864,Farah Walsh,Ridge Dental Office,Unit is near the end of its life; mentioned replacement options.
+2025-10-02,WO01868,Farah Walsh,Orchard Daycare,Gate code needed; customer will leave it in the notes.
+2025-10-04,WO01879,Sam Bishop,Cedar Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-05,WO01884,Vera Jansen,Bayview Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-10-05,WO01885,Beth Kowalski,Ibrahim Grant,Customer asked for a quote on a new unit.
+2025-10-05,WO01888,Farah Walsh,Orchard Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-05,WO01888,Farah Walsh,Orchard Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-10-05,WO01889,Farah Walsh,Station School Annex,Everything checked out; next tune-up due in the fall.
+2025-10-06,WO01892,Farah Walsh,Yara Ionescu,Thermostat battery low; replaced it at no charge.
+2025-10-06,WO01892,Farah Walsh,Yara Ionescu,Everything checked out; next tune-up due in the fall.
+2025-10-06,WO01894,Elias Hughes,Sam Quigley,Thermostat battery low; replaced it at no charge.
+2025-10-06,WO01895,Tara Tremblay,Ridge Office Block,Thermostat battery low; replaced it at no charge.
+2025-10-06,WO01901,Pedro Rowe,Pine School Annex,Customer was not home; neighbour let us in with their permission.
+2025-10-06,WO01901,Pedro Rowe,Pine School Annex,Unit is near the end of its life; mentioned replacement options.
+2025-10-06,WO01902,Beth Kowalski,Birch Office Block,Customer asked for a quote on a new unit.
+2025-10-07,WO01903,Sam Bishop,Cedar Daycare,Customer wants an evening slot next time.
+2025-10-07,WO01904,Farah Walsh,Cedar Daycare,Everything checked out; next tune-up due in the fall.
+2025-10-07,WO01904,Farah Walsh,Cedar Daycare,Customer asked for a quote on a new unit.
+2025-10-07,WO01905,Ibrahim Lavoie,Quarry Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-10-08,WO01908,Elias Hughes,Ridge Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-08,WO01909,Vera Jansen,Pine Seniors Residence,Customer wants an evening slot next time.
+2025-10-08,WO01911,Aiden Patel,Birch Seniors Residence,Customer asked for a quote on a new unit.
+2025-10-08,WO01913,Aiden Patel,Elm Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-10-08,WO01913,Aiden Patel,Elm Seniors Residence,Thermostat battery low; replaced it at no charge.
+2025-10-08,WO01915,Pedro Rowe,Granite Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-10-09,WO01917,Aiden Patel,Birch Apartments,Customer asked for a quote on a new unit.
+2025-10-09,WO01921,Aiden Patel,Carlos Tremblay,Thermostat battery low; replaced it at no charge.
+2025-10-09,WO01923,Ibrahim Lavoie,Ridge Medical Clinic,Everything checked out; next tune-up due in the fall.
+2025-10-09,WO01923,Ibrahim Lavoie,Ridge Medical Clinic,Filter was very dirty; showed the customer how to change it.
+2025-10-09,WO01928,Sam Bishop,Heron Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-10-09,WO01928,Sam Bishop,Heron Hardware Store,Customer asked for a quote on a new unit.
+2025-10-10,WO01930,Gordon Kowalski,Mill School Annex,Noisy blower; recommended a motor check next visit.
+2025-10-10,WO01930,Gordon Kowalski,Mill School Annex,Customer wants an evening slot next time.
+2025-10-10,WO01932,Sam Bishop,Cedar Medical Clinic,Customer was not home; neighbour let us in with their permission.
+2025-10-10,WO01935,Ibrahim Lavoie,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-10-10,WO01937,Pedro Rowe,Cedar Daycare,Noisy blower; recommended a motor check next visit.
+2025-10-10,WO01939,Ibrahim Lavoie,Pine School Annex,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-10,WO01939,Ibrahim Lavoie,Pine School Annex,Noisy blower; recommended a motor check next visit.
+2025-10-11,WO01945,Tara Tremblay,Pine Warehouse,Thermostat battery low; replaced it at no charge.
+2025-10-11,WO01950,Beth Kowalski,Farah Fraser,Everything checked out; next tune-up due in the fall.
+2025-10-11,WO01950,Beth Kowalski,Farah Fraser,Noisy blower; recommended a motor check next visit.
+2025-10-11,WO01951,Tara Tremblay,Station School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-10-12,WO01955,Beth Kowalski,Harbour Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-12,WO01958,Vera Jansen,Bayview Church Hall,Condensate line was blocked; cleared it and tested the drain.
+2025-10-12,WO01958,Vera Jansen,Bayview Church Hall,Unit is near the end of its life; mentioned replacement options.
+2025-10-13,WO01961,Aiden Patel,Mill School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-10-13,WO01961,Aiden Patel,Mill School Annex,Thermostat battery low; replaced it at no charge.
+2025-10-13,WO01964,Elias Hughes,Heron Restaurant,Condensate line was blocked; cleared it and tested the drain.
+2025-10-14,WO01966,Farah Walsh,Pine Restaurant,Unit is near the end of its life; mentioned replacement options.
+2025-10-15,WO01975,Aiden Patel,Granite Dental Office,Condensate line was blocked; cleared it and tested the drain.
+2025-10-16,WO01982,Tara Tremblay,Pine Daycare,Everything checked out; next tune-up due in the fall.
+2025-10-16,WO01984,Gordon Kowalski,Granite Dental Office,Customer asked for a quote on a new unit.
+2025-10-16,WO01984,Gordon Kowalski,Granite Dental Office,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-16,WO01985,Sam Bishop,Station School Annex,Noisy blower; recommended a motor check next visit.
+2025-10-18,WO01995,Elias Hughes,Pine Apartments,Needed a part that was not on the truck; second visit booked.
+2025-10-18,WO01997,Pedro Rowe,Ridge Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-18,WO01997,Pedro Rowe,Ridge Hardware Store,Customer asked for a quote on a new unit.
+2025-10-19,WO01998,Beth Kowalski,Birch Apartments,Thermostat battery low; replaced it at no charge.
+2025-10-19,WO01998,Beth Kowalski,Birch Apartments,Customer asked for a quote on a new unit.
+2025-10-19,WO02001,Tara Tremblay,Granite Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-10-20,WO02003,Elias Hughes,Heron Office Block,Customer asked for a quote on a new unit.
+2025-10-21,WO02008,Tara Tremblay,Quarry Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-10-21,WO02010,Beth Grant,Orchard Hardware Store,Customer asked for a quote on a new unit.
+2025-10-21,WO02010,Beth Grant,Orchard Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-10-21,WO02012,Ibrahim Lavoie,Cedar Daycare,Needed a part that was not on the truck; second visit booked.
+2025-10-21,WO02012,Ibrahim Lavoie,Cedar Daycare,Customer asked for a quote on a new unit.
+2025-10-22,WO02014,Farah Walsh,Birch School Annex,Customer was not home; neighbour let us in with their permission.
+2025-10-22,WO02014,Farah Walsh,Birch School Annex,Customer asked for a quote on a new unit.
+2025-10-22,WO02015,Yara Abbott,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-10-22,WO02017,Vera Jansen,Aiden Mercer,Filter was very dirty; showed the customer how to change it.
+2025-10-22,WO02019,Tara Tremblay,Pine Warehouse,Customer wants an evening slot next time.
+2025-10-22,WO02020,Ibrahim Lavoie,Quarry Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-10-23,WO02021,Sam Bishop,Liam Ellison,Needed a part that was not on the truck; second visit booked.
+2025-10-23,WO02022,Yara Abbott,Pine Restaurant,Customer wants an evening slot next time.
+2025-10-23,WO02022,Yara Abbott,Pine Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-10-23,WO02024,Pedro Rowe,Ridge Office Block,Filter was very dirty; showed the customer how to change it.
+2025-10-23,WO02026,Tara Tremblay,Birch Seniors Residence,Unit is near the end of its life; mentioned replacement options.
+2025-10-24,WO02030,Beth Grant,Cedar Office Block,Condensate line was blocked; cleared it and tested the drain.
+2025-10-24,WO02032,Gordon Kowalski,Granite Dental Office,Customer was not home; neighbour let us in with their permission.
+2025-10-24,WO02032,Gordon Kowalski,Granite Dental Office,Gate code needed; customer will leave it in the notes.
+2025-10-24,WO02034,Aiden Patel,Pine School Annex,Noisy blower; recommended a motor check next visit.
+2025-10-25,WO02036,Sam Bishop,Pine Restaurant,Customer wants an evening slot next time.
+2025-10-25,WO02036,Sam Bishop,Pine Restaurant,Unit is near the end of its life; mentioned replacement options.
+2025-10-25,WO02038,Aiden Patel,Station Daycare,Noisy blower; recommended a motor check next visit.
+2025-10-25,WO02040,Vera Jansen,Elm Seniors Residence,Everything checked out; next tune-up due in the fall.
+2025-10-26,WO02043,Tara Tremblay,Orchard Restaurant,Customer wants an evening slot next time.
+2025-10-26,WO02044,Beth Grant,Cedar Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-10-26,WO02044,Beth Grant,Cedar Hardware Store,Customer wants an evening slot next time.
+2025-10-26,WO02047,Farah Walsh,Quarry Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-10-27,WO02048,Sam Bishop,Quarry School Annex,Needed a part that was not on the truck; second visit booked.
+2025-10-27,WO02048,Sam Bishop,Quarry School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-10-28,WO02055,Sam Bishop,Tara Kowalski,Customer asked for a quote on a new unit.
+2025-10-29,WO02057,Vera Jansen,Birch Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-10-29,WO02058,Aiden Patel,Yara Dubois,Noisy blower; recommended a motor check next visit.
+2025-10-30,WO02068,Sam Bishop,Ridge Dental Office,Noisy blower; recommended a motor check next visit.
+2025-10-31,WO02069,Aiden Patel,Quarry Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-10-31,WO02073,Sam Bishop,Granite Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-10-31,WO02074,Farah Walsh,Birch Office Block,Everything checked out; next tune-up due in the fall.
+2025-11-01,WO02075,Vera Jansen,Ibrahim Grant,Customer asked for a quote on a new unit.
+2025-11-01,WO02077,Sam Bishop,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-11-01,WO02077,Sam Bishop,Fairway Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-11-01,WO02080,Gordon Kowalski,Elm Apartments,Thermostat battery low; replaced it at no charge.
+2025-11-01,WO02084,Ibrahim Lavoie,Maple Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-11-03,WO02093,Farah Walsh,Heron Office Block,Unit is near the end of its life; mentioned replacement options.
+2025-11-03,WO02095,Beth Kowalski,Quarry Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-11-05,WO02102,Pedro Rowe,Pine Apartments,Everything checked out; next tune-up due in the fall.
+2025-11-05,WO02105,Pedro Rowe,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-11-05,WO02105,Pedro Rowe,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-11-05,WO02107,Vera Jansen,Pine Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-11-05,WO02109,Tara Tremblay,Tara Nolan,Noisy blower; recommended a motor check next visit.
+2025-11-06,WO02113,Vera Jansen,Ridge Warehouse,Customer asked for a quote on a new unit.
+2025-11-06,WO02115,Ibrahim Lavoie,Tara Cardinal,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-07,WO02117,Sam Bishop,Ridge Warehouse,Thermostat battery low; replaced it at no charge.
+2025-11-07,WO02118,Gordon Kowalski,Ridge Medical Clinic,Customer wants an evening slot next time.
+2025-11-07,WO02118,Gordon Kowalski,Ridge Medical Clinic,Filter was very dirty; showed the customer how to change it.
+2025-11-07,WO02121,Gordon Kowalski,Ridge Dental Office,Thermostat battery low; replaced it at no charge.
+2025-11-08,WO02122,Pedro Rowe,Bayview Apartments,Customer wants an evening slot next time.
+2025-11-08,WO02124,Vera Jansen,Elm Seniors Residence,Customer wants an evening slot next time.
+2025-11-09,WO02127,Pedro Rowe,Cedar Medical Clinic,Gate code needed; customer will leave it in the notes.
+2025-11-09,WO02128,Pedro Rowe,Heron Office Block,Customer was not home; neighbour let us in with their permission.
+2025-11-09,WO02131,Elias Hughes,Cedar Seniors Residence,Customer wants an evening slot next time.
+2025-11-09,WO02131,Elias Hughes,Cedar Seniors Residence,Condensate line was blocked; cleared it and tested the drain.
+2025-11-10,WO02132,Beth Grant,Pine Apartments,Customer asked for a quote on a new unit.
+2025-11-10,WO02133,Farah Walsh,Gordon Rowe,Noisy blower; recommended a motor check next visit.
+2025-11-12,WO02140,Gordon Kowalski,Fairway Warehouse,Everything checked out; next tune-up due in the fall.
+2025-11-13,WO02150,Ibrahim Lavoie,Cedar Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-11-14,WO02157,Tara Tremblay,Fairway Hardware Store,Thermostat battery low; replaced it at no charge.
+2025-11-16,WO02159,Farah Walsh,Pine Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-16,WO02160,Elias Hughes,Heron Office Block,Everything checked out; next tune-up due in the fall.
+2025-11-16,WO02160,Elias Hughes,Heron Office Block,Unit is near the end of its life; mentioned replacement options.
+2025-11-16,WO02164,Yara Abbott,Heron Bakery,Gate code needed; customer will leave it in the notes.
+2025-11-17,WO02171,Tara Tremblay,Ridge Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-11-17,WO02171,Tara Tremblay,Ridge Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-11-17,WO02172,Beth Grant,Mill Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-17,WO02173,Beth Kowalski,Harbour Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-17,WO02173,Beth Kowalski,Harbour Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-11-17,WO02175,Gordon Kowalski,Elm Seniors Residence,Gate code needed; customer will leave it in the notes.
+2025-11-17,WO02175,Gordon Kowalski,Elm Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-11-17,WO02177,Tara Tremblay,Heron Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-11-17,WO02177,Tara Tremblay,Heron Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-17,WO02178,Vera Jansen,Heron Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-11-19,WO02185,Yara Abbott,Birch Office Block,Thermostat battery low; replaced it at no charge.
+2025-11-19,WO02185,Yara Abbott,Birch Office Block,Everything checked out; next tune-up due in the fall.
+2025-11-19,WO02186,Beth Grant,Heron Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-11-20,WO02187,Gordon Kowalski,Pine Restaurant,Gate code needed; customer will leave it in the notes.
+2025-11-20,WO02187,Gordon Kowalski,Pine Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-11-20,WO02188,Aiden Patel,Fairway Warehouse,Filter was very dirty; showed the customer how to change it.
+2025-11-20,WO02188,Aiden Patel,Fairway Warehouse,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-20,WO02189,Aiden Patel,Pine Seniors Residence,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-20,WO02189,Aiden Patel,Pine Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-11-21,WO02191,Yara Abbott,Pine Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-11-21,WO02191,Yara Abbott,Pine Restaurant,Thermostat battery low; replaced it at no charge.
+2025-11-21,WO02193,Beth Grant,Ridge Office Block,Everything checked out; next tune-up due in the fall.
+2025-11-21,WO02195,Farah Walsh,Station Daycare,Customer was not home; neighbour let us in with their permission.
+2025-11-22,WO02198,Pedro Rowe,Fairway Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-11-22,WO02198,Pedro Rowe,Fairway Warehouse,Noisy blower; recommended a motor check next visit.
+2025-11-22,WO02199,Vera Jansen,Granite Hardware Store,Needed a part that was not on the truck; second visit booked.
+2025-11-24,WO02209,Beth Kowalski,Wes Hughes,Gate code needed; customer will leave it in the notes.
+2025-11-24,WO02209,Beth Kowalski,Wes Hughes,Condensate line was blocked; cleared it and tested the drain.
+2025-11-24,WO02211,Gordon Kowalski,Heron Restaurant,Needed a part that was not on the truck; second visit booked.
+2025-11-24,WO02213,Sam Bishop,Cedar Daycare,Needed a part that was not on the truck; second visit booked.
+2025-11-24,WO02214,Pedro Rowe,Pine School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-11-25,WO02220,Beth Kowalski,Mill Dental Office,Everything checked out; next tune-up due in the fall.
+2025-11-26,WO02224,Vera Jansen,Pine Warehouse,Needed a part that was not on the truck; second visit booked.
+2025-11-26,WO02224,Vera Jansen,Pine Warehouse,Gate code needed; customer will leave it in the notes.
+2025-11-26,WO02225,Beth Grant,Pine Daycare,Thermostat battery low; replaced it at no charge.
+2025-11-26,WO02227,Yara Abbott,Station School Annex,Noisy blower; recommended a motor check next visit.
+2025-11-26,WO02227,Yara Abbott,Station School Annex,Customer was not home; neighbour let us in with their permission.
+2025-11-27,WO02229,Aiden Patel,Noel Jansen,Needed a part that was not on the truck; second visit booked.
+2025-11-27,WO02231,Aiden Patel,Mill Dental Office,Unit is near the end of its life; mentioned replacement options.
+2025-11-28,WO02235,Elias Hughes,Pine Apartments,Found a small refrigerant leak; told the customer the cost to repair.
+2025-11-28,WO02235,Elias Hughes,Pine Apartments,Customer asked for a quote on a new unit.
+2025-11-28,WO02237,Gordon Kowalski,Ridge Hardware Store,Customer asked for a quote on a new unit.
+2025-11-28,WO02239,Pedro Rowe,Quarry Seniors Residence,Noisy blower; recommended a motor check next visit.
+2025-11-28,WO02241,Yara Abbott,Pine Daycare,Customer asked for a quote on a new unit.
+2025-11-30,WO02248,Gordon Kowalski,Lakeview Dental Office,Customer wants an evening slot next time.
+2025-11-30,WO02248,Gordon Kowalski,Lakeview Dental Office,Noisy blower; recommended a motor check next visit.
+2025-11-30,WO02250,Aiden Patel,Granite Dental Office,Noisy blower; recommended a motor check next visit.
+2025-11-30,WO02250,Aiden Patel,Granite Dental Office,Needed a part that was not on the truck; second visit booked.
+2025-11-30,WO02252,Sam Bishop,Quarry Warehouse,Everything checked out; next tune-up due in the fall.
+2025-12-01,WO02254,Tara Tremblay,Elm Apartments,Everything checked out; next tune-up due in the fall.
+2025-12-01,WO02257,Vera Jansen,Station School Annex,Thermostat battery low; replaced it at no charge.
+2025-12-03,WO02269,Vera Jansen,Bayview Apartments,Customer asked for a quote on a new unit.
+2025-12-04,WO02273,Beth Grant,Mill School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-12-04,WO02273,Beth Grant,Mill School Annex,Customer wants an evening slot next time.
+2025-12-05,WO02282,Vera Jansen,Birch School Annex,Gate code needed; customer will leave it in the notes.
+2025-12-05,WO02283,Gordon Kowalski,Station Daycare,Gate code needed; customer will leave it in the notes.
+2025-12-05,WO02283,Gordon Kowalski,Station Daycare,Customer was not home; neighbour let us in with their permission.
+2025-12-05,WO02284,Pedro Rowe,Mill Hardware Store,Customer wants an evening slot next time.
+2025-12-05,WO02285,Farah Walsh,Aiden Mercer,Noisy blower; recommended a motor check next visit.
+2025-12-05,WO02287,Ibrahim Lavoie,Mill Dental Office,Filter was very dirty; showed the customer how to change it.
+2025-12-06,WO02294,Sam Bishop,Harbour Hardware Store,Noisy blower; recommended a motor check next visit.
+2025-12-07,WO02297,Beth Grant,Ridge Office Block,Thermostat battery low; replaced it at no charge.
+2025-12-07,WO02298,Beth Grant,Pedro Walsh,Needed a part that was not on the truck; second visit booked.
+2025-12-07,WO02299,Aiden Patel,Ridge Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-12-07,WO02302,Gordon Kowalski,Ridge Dental Office,Everything checked out; next tune-up due in the fall.
+2025-12-08,WO02303,Tara Tremblay,Birch Hardware Store,Customer was not home; neighbour let us in with their permission.
+2025-12-08,WO02305,Elias Hughes,Station Daycare,Customer was not home; neighbour let us in with their permission.
+2025-12-08,WO02306,Sam Bishop,Heron Restaurant,Customer was not home; neighbour let us in with their permission.
+2025-12-08,WO02306,Sam Bishop,Heron Restaurant,Customer asked for a quote on a new unit.
+2025-12-09,WO02311,Farah Walsh,Quarry Warehouse,Customer was not home; neighbour let us in with their permission.
+2025-12-09,WO02311,Farah Walsh,Quarry Warehouse,Condensate line was blocked; cleared it and tested the drain.
+2025-12-09,WO02312,Gordon Kowalski,Granite Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-12-10,WO02317,Beth Grant,Heron Hardware Store,Found a small refrigerant leak; told the customer the cost to repair.
+2025-12-12,WO02323,Sam Bishop,Heron Office Block,Noisy blower; recommended a motor check next visit.
+2025-12-12,WO02323,Sam Bishop,Heron Office Block,Gate code needed; customer will leave it in the notes.
+2025-12-12,WO02324,Beth Grant,Pine Daycare,Thermostat battery low; replaced it at no charge.
+2025-12-12,WO02324,Beth Grant,Pine Daycare,Needed a part that was not on the truck; second visit booked.
+2025-12-13,WO02328,Pedro Rowe,Pine Apartments,Everything checked out; next tune-up due in the fall.
+2025-12-13,WO02329,Beth Grant,Ridge Office Block,Customer asked for a quote on a new unit.
+2025-12-13,WO02336,Farah Walsh,Pine School Annex,Needed a part that was not on the truck; second visit booked.
+2025-12-14,WO02341,Vera Jansen,Orchard Hardware Store,Condensate line was blocked; cleared it and tested the drain.
+2025-12-14,WO02341,Vera Jansen,Orchard Hardware Store,Unit is near the end of its life; mentioned replacement options.
+2025-12-15,WO02342,Pedro Rowe,Jules Voss,Thermostat battery low; replaced it at no charge.
+2025-12-15,WO02342,Pedro Rowe,Jules Voss,Needed a part that was not on the truck; second visit booked.
+2025-12-15,WO02344,Vera Jansen,Vera Mercer,Customer wants an evening slot next time.
+2025-12-16,WO02349,Farah Walsh,Granite Hardware Store,Customer asked for a quote on a new unit.
+2025-12-16,WO02349,Farah Walsh,Granite Hardware Store,Customer wants an evening slot next time.
+2025-12-16,WO02350,Yara Abbott,Vera Mercer,Filter was very dirty; showed the customer how to change it.
+2025-12-17,WO02353,Elias Hughes,Heron Office Block,Found a small refrigerant leak; told the customer the cost to repair.
+2025-12-17,WO02355,Ibrahim Lavoie,Orchard Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-12-17,WO02356,Gordon Kowalski,Rosa Voss,Condensate line was blocked; cleared it and tested the drain.
+2025-12-18,WO02364,Ibrahim Lavoie,Granite Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-12-18,WO02364,Ibrahim Lavoie,Granite Hardware Store,Gate code needed; customer will leave it in the notes.
+2025-12-19,WO02366,Beth Grant,Orchard Daycare,Unit is near the end of its life; mentioned replacement options.
+2025-12-19,WO02367,Yara Abbott,Ridge Medical Clinic,Condensate line was blocked; cleared it and tested the drain.
+2025-12-19,WO02367,Yara Abbott,Ridge Medical Clinic,Noisy blower; recommended a motor check next visit.
+2025-12-19,WO02368,Yara Abbott,Station School Annex,Customer asked for a quote on a new unit.
+2025-12-19,WO02368,Yara Abbott,Station School Annex,Customer was not home; neighbour let us in with their permission.
+2025-12-20,WO02371,Beth Grant,Mill Hardware Store,Everything checked out; next tune-up due in the fall.
+2025-12-20,WO02373,Yara Abbott,Quarry Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-12-20,WO02374,Vera Jansen,Station School Annex,Customer wants an evening slot next time.
+2025-12-20,WO02375,Gordon Kowalski,Aiden Nolan,Condensate line was blocked; cleared it and tested the drain.
+2025-12-21,WO02378,Tara Tremblay,Fairway Warehouse,Gate code needed; customer will leave it in the notes.
+2025-12-21,WO02378,Tara Tremblay,Fairway Warehouse,Unit is near the end of its life; mentioned replacement options.
+2025-12-21,WO02379,Tara Tremblay,Lakeview Dental Office,Found a small refrigerant leak; told the customer the cost to repair.
+2025-12-21,WO02383,Yara Abbott,Pine School Annex,Condensate line was blocked; cleared it and tested the drain.
+2025-12-23,WO02389,Vera Jansen,Ridge Office Block,Customer was not home; neighbour let us in with their permission.
+2025-12-23,WO02390,Tara Tremblay,Farah Ionescu,Thermostat battery low; replaced it at no charge.
+2025-12-23,WO02390,Tara Tremblay,Farah Ionescu,Everything checked out; next tune-up due in the fall.
+2025-12-23,WO02394,Gordon Kowalski,Ridge Medical Clinic,Everything checked out; next tune-up due in the fall.
+2025-12-23,WO02395,Beth Kowalski,Ridge Medical Clinic,Unit is near the end of its life; mentioned replacement options.
+2025-12-24,WO02396,Vera Jansen,Lakeview Dental Office,Everything checked out; next tune-up due in the fall.
+2025-12-25,WO02401,Ibrahim Lavoie,Birch Hardware Store,Customer asked for a quote on a new unit.
+2025-12-25,WO02404,Yara Abbott,Elias Ionescu,Customer asked for a quote on a new unit.
+2025-12-25,WO02410,Ibrahim Lavoie,Ridge Dental Office,Thermostat battery low; replaced it at no charge.
+2025-12-25,WO02410,Ibrahim Lavoie,Ridge Dental Office,Gate code needed; customer will leave it in the notes.
+2025-12-26,WO02415,Vera Jansen,Quarry Seniors Residence,Filter was very dirty; showed the customer how to change it.
+2025-12-26,WO02415,Vera Jansen,Quarry Seniors Residence,Needed a part that was not on the truck; second visit booked.
+2025-12-28,WO02424,Yara Abbott,Ridge Office Block,Found a small refrigerant leak; told the customer the cost to repair.
+2025-12-28,WO02424,Yara Abbott,Ridge Office Block,Customer wants an evening slot next time.
+2025-12-28,WO02426,Vera Jansen,Heron Restaurant,Noisy blower; recommended a motor check next visit.
+2025-12-28,WO02426,Vera Jansen,Heron Restaurant,Noisy blower; recommended a motor check next visit.
+2025-12-30,WO02440,Farah Walsh,Heron Restaurant,Condensate line was blocked; cleared it and tested the drain.
+2025-12-30,WO02440,Farah Walsh,Heron Restaurant,Condensate line was blocked; cleared it and tested the drain.

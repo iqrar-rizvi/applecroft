@@ -1,0 +1,1092 @@
+comment_id,wo_id,technician_id,comment_date,comment
+CMT00001,WO00001,T07,2025-01-01,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00002,WO00001,T07,2025-01-01,Customer was not home; neighbour let us in with their permission.
+CMT00003,WO00004,T04,2025-01-01,Filter was very dirty; showed the customer how to change it.
+CMT00004,WO00006,T08,2025-01-01,Customer was not home; neighbour let us in with their permission.
+CMT00005,WO00006,T08,2025-01-01,Unit is near the end of its life; mentioned replacement options.
+CMT00006,WO00009,T10,2025-01-01,Gate code needed; customer will leave it in the notes.
+CMT00007,WO00009,T10,2025-01-01,Noisy blower; recommended a motor check next visit.
+CMT00008,WO00011,T01,2025-01-02,Needed a part that was not on the truck; second visit booked.
+CMT00009,WO00012,T05,2025-01-02,Customer wants an evening slot next time.
+CMT00010,WO00020,T01,2025-01-02,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00011,WO00025,T02,2025-01-03,Customer wants an evening slot next time.
+CMT00012,WO00025,T02,2025-01-03,Gate code needed; customer will leave it in the notes.
+CMT00013,WO00027,T03,2025-01-03,Thermostat battery low; replaced it at no charge.
+CMT00014,WO00027,T03,2025-01-03,Everything checked out; next tune-up due in the fall.
+CMT00015,WO00028,T09,2025-01-03,Needed a part that was not on the truck; second visit booked.
+CMT00016,WO00028,T09,2025-01-03,Everything checked out; next tune-up due in the fall.
+CMT00017,WO00029,T02,2025-01-03,Needed a part that was not on the truck; second visit booked.
+CMT00018,WO00030,T03,2025-01-03,Customer was not home; neighbour let us in with their permission.
+CMT00019,WO00032,T08,2025-01-03,Customer was not home; neighbour let us in with their permission.
+CMT00020,WO00032,T08,2025-01-03,Filter was very dirty; showed the customer how to change it.
+CMT00021,WO00037,T07,2025-01-04,Filter was very dirty; showed the customer how to change it.
+CMT00022,WO00037,T07,2025-01-04,Customer asked for a quote on a new unit.
+CMT00023,WO00038,T03,2025-01-04,Thermostat battery low; replaced it at no charge.
+CMT00024,WO00042,T02,2025-01-04,Needed a part that was not on the truck; second visit booked.
+CMT00025,WO00045,T01,2025-01-04,Customer was not home; neighbour let us in with their permission.
+CMT00026,WO00046,T03,2025-01-04,Customer wants an evening slot next time.
+CMT00027,WO00046,T03,2025-01-04,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00028,WO00049,T02,2025-01-05,Customer was not home; neighbour let us in with their permission.
+CMT00029,WO00058,T04,2025-01-05,Unit is near the end of its life; mentioned replacement options.
+CMT00030,WO00060,T10,2025-01-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00031,WO00062,T07,2025-01-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00032,WO00062,T07,2025-01-05,Customer wants an evening slot next time.
+CMT00033,WO00063,T01,2025-01-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00034,WO00067,T06,2025-01-06,Customer asked for a quote on a new unit.
+CMT00035,WO00069,T08,2025-01-07,Condensate line was blocked; cleared it and tested the drain.
+CMT00036,WO00069,T08,2025-01-07,Customer wants an evening slot next time.
+CMT00037,WO00072,T08,2025-01-07,Customer was not home; neighbour let us in with their permission.
+CMT00038,WO00073,T04,2025-01-07,Everything checked out; next tune-up due in the fall.
+CMT00039,WO00073,T04,2025-01-07,Customer wants an evening slot next time.
+CMT00040,WO00076,T05,2025-01-07,Customer was not home; neighbour let us in with their permission.
+CMT00041,WO00078,T08,2025-01-08,Gate code needed; customer will leave it in the notes.
+CMT00042,WO00078,T08,2025-01-08,Unit is near the end of its life; mentioned replacement options.
+CMT00043,WO00080,T01,2025-01-08,Condensate line was blocked; cleared it and tested the drain.
+CMT00044,WO00084,T09,2025-01-08,Thermostat battery low; replaced it at no charge.
+CMT00045,WO00088,T08,2025-01-09,Unit is near the end of its life; mentioned replacement options.
+CMT00046,WO00089,T06,2025-01-09,Customer asked for a quote on a new unit.
+CMT00047,WO00093,T03,2025-01-09,Customer asked for a quote on a new unit.
+CMT00048,WO00097,T09,2025-01-09,Condensate line was blocked; cleared it and tested the drain.
+CMT00049,WO00097,T09,2025-01-09,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00050,WO00107,T07,2025-01-10,Everything checked out; next tune-up due in the fall.
+CMT00051,WO00108,T09,2025-01-10,Customer was not home; neighbour let us in with their permission.
+CMT00052,WO00108,T09,2025-01-10,Gate code needed; customer will leave it in the notes.
+CMT00053,WO00118,T07,2025-01-11,Noisy blower; recommended a motor check next visit.
+CMT00054,WO00124,T08,2025-01-12,Noisy blower; recommended a motor check next visit.
+CMT00055,WO00124,T08,2025-01-12,Condensate line was blocked; cleared it and tested the drain.
+CMT00056,WO00131,T04,2025-01-13,Unit is near the end of its life; mentioned replacement options.
+CMT00057,WO00131,T04,2025-01-13,Unit is near the end of its life; mentioned replacement options.
+CMT00058,WO00136,T07,2025-01-13,Needed a part that was not on the truck; second visit booked.
+CMT00059,WO00141,T04,2025-01-14,Noisy blower; recommended a motor check next visit.
+CMT00060,WO00143,T10,2025-01-14,Unit is near the end of its life; mentioned replacement options.
+CMT00061,WO00143,T10,2025-01-14,Needed a part that was not on the truck; second visit booked.
+CMT00062,WO00146,T08,2025-01-15,Everything checked out; next tune-up due in the fall.
+CMT00063,WO00147,T08,2025-01-15,Filter was very dirty; showed the customer how to change it.
+CMT00064,WO00147,T08,2025-01-15,Noisy blower; recommended a motor check next visit.
+CMT00065,WO00149,T03,2025-01-15,Customer was not home; neighbour let us in with their permission.
+CMT00066,WO00149,T03,2025-01-15,Unit is near the end of its life; mentioned replacement options.
+CMT00067,WO00152,T06,2025-01-15,Unit is near the end of its life; mentioned replacement options.
+CMT00068,WO00153,T05,2025-01-15,Gate code needed; customer will leave it in the notes.
+CMT00069,WO00153,T05,2025-01-15,Thermostat battery low; replaced it at no charge.
+CMT00070,WO00154,T06,2025-01-15,Unit is near the end of its life; mentioned replacement options.
+CMT00071,WO00158,T06,2025-01-16,Customer wants an evening slot next time.
+CMT00072,WO00167,T07,2025-01-17,Needed a part that was not on the truck; second visit booked.
+CMT00073,WO00168,T04,2025-01-17,Customer wants an evening slot next time.
+CMT00074,WO00174,T10,2025-01-17,Filter was very dirty; showed the customer how to change it.
+CMT00075,WO00177,T09,2025-01-18,Condensate line was blocked; cleared it and tested the drain.
+CMT00076,WO00179,T10,2025-01-18,Everything checked out; next tune-up due in the fall.
+CMT00077,WO00181,T04,2025-01-18,Unit is near the end of its life; mentioned replacement options.
+CMT00078,WO00183,T07,2025-01-19,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00079,WO00184,T07,2025-01-19,Gate code needed; customer will leave it in the notes.
+CMT00080,WO00187,T02,2025-01-20,Needed a part that was not on the truck; second visit booked.
+CMT00081,WO00193,T03,2025-01-20,Customer was not home; neighbour let us in with their permission.
+CMT00082,WO00195,T02,2025-01-20,Needed a part that was not on the truck; second visit booked.
+CMT00083,WO00195,T02,2025-01-20,Filter was very dirty; showed the customer how to change it.
+CMT00084,WO00196,T03,2025-01-20,Customer wants an evening slot next time.
+CMT00085,WO00196,T03,2025-01-20,Unit is near the end of its life; mentioned replacement options.
+CMT00086,WO00201,T02,2025-01-21,Unit is near the end of its life; mentioned replacement options.
+CMT00087,WO00203,T07,2025-01-21,Everything checked out; next tune-up due in the fall.
+CMT00088,WO00203,T07,2025-01-21,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00089,WO00206,T06,2025-01-22,Customer wants an evening slot next time.
+CMT00090,WO00211,T03,2025-01-22,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00091,WO00211,T03,2025-01-22,Everything checked out; next tune-up due in the fall.
+CMT00092,WO00213,T06,2025-01-23,Thermostat battery low; replaced it at no charge.
+CMT00093,WO00218,T07,2025-01-24,Customer was not home; neighbour let us in with their permission.
+CMT00094,WO00221,T10,2025-01-24,Thermostat battery low; replaced it at no charge.
+CMT00095,WO00223,T02,2025-01-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00096,WO00223,T02,2025-01-25,Gate code needed; customer will leave it in the notes.
+CMT00097,WO00225,T05,2025-01-25,Needed a part that was not on the truck; second visit booked.
+CMT00098,WO00226,T01,2025-01-25,Condensate line was blocked; cleared it and tested the drain.
+CMT00099,WO00226,T01,2025-01-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00100,WO00227,T05,2025-01-25,Customer wants an evening slot next time.
+CMT00101,WO00228,T08,2025-01-25,Filter was very dirty; showed the customer how to change it.
+CMT00102,WO00228,T08,2025-01-25,Thermostat battery low; replaced it at no charge.
+CMT00103,WO00231,T06,2025-01-25,Filter was very dirty; showed the customer how to change it.
+CMT00104,WO00237,T09,2025-01-26,Thermostat battery low; replaced it at no charge.
+CMT00105,WO00237,T09,2025-01-26,Gate code needed; customer will leave it in the notes.
+CMT00106,WO00238,T01,2025-01-27,Filter was very dirty; showed the customer how to change it.
+CMT00107,WO00238,T01,2025-01-27,Customer wants an evening slot next time.
+CMT00108,WO00240,T07,2025-01-27,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00109,WO00245,T06,2025-01-28,Customer asked for a quote on a new unit.
+CMT00110,WO00245,T06,2025-01-28,Thermostat battery low; replaced it at no charge.
+CMT00111,WO00247,T02,2025-01-28,Needed a part that was not on the truck; second visit booked.
+CMT00112,WO00250,T08,2025-01-28,Gate code needed; customer will leave it in the notes.
+CMT00113,WO00250,T08,2025-01-28,Thermostat battery low; replaced it at no charge.
+CMT00114,WO00251,T09,2025-01-28,Noisy blower; recommended a motor check next visit.
+CMT00115,WO00256,T08,2025-01-29,Thermostat battery low; replaced it at no charge.
+CMT00116,WO00260,T08,2025-01-30,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00117,WO00261,T01,2025-01-30,Unit is near the end of its life; mentioned replacement options.
+CMT00118,WO00261,T01,2025-01-30,Unit is near the end of its life; mentioned replacement options.
+CMT00119,WO00265,T03,2025-01-30,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00120,WO00266,T10,2025-01-31,Customer wants an evening slot next time.
+CMT00121,WO00269,T10,2025-01-31,Condensate line was blocked; cleared it and tested the drain.
+CMT00122,WO00269,T10,2025-01-31,Customer wants an evening slot next time.
+CMT00123,WO00272,T03,2025-02-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00124,WO00272,T03,2025-02-01,Customer asked for a quote on a new unit.
+CMT00125,WO00280,T03,2025-02-02,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00126,WO00283,T05,2025-02-02,Condensate line was blocked; cleared it and tested the drain.
+CMT00127,WO00284,T05,2025-02-03,Everything checked out; next tune-up due in the fall.
+CMT00128,WO00284,T05,2025-02-03,Customer wants an evening slot next time.
+CMT00129,WO00285,T02,2025-02-03,Filter was very dirty; showed the customer how to change it.
+CMT00130,WO00286,T04,2025-02-03,Customer wants an evening slot next time.
+CMT00131,WO00288,T04,2025-02-03,Needed a part that was not on the truck; second visit booked.
+CMT00132,WO00293,T02,2025-02-03,Unit is near the end of its life; mentioned replacement options.
+CMT00133,WO00300,T02,2025-02-04,Everything checked out; next tune-up due in the fall.
+CMT00134,WO00300,T02,2025-02-04,Noisy blower; recommended a motor check next visit.
+CMT00135,WO00301,T02,2025-02-04,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00136,WO00302,T02,2025-02-05,Unit is near the end of its life; mentioned replacement options.
+CMT00137,WO00308,T06,2025-02-06,Filter was very dirty; showed the customer how to change it.
+CMT00138,WO00309,T07,2025-02-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00139,WO00309,T07,2025-02-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00140,WO00312,T03,2025-02-06,Everything checked out; next tune-up due in the fall.
+CMT00141,WO00314,T06,2025-02-06,Customer asked for a quote on a new unit.
+CMT00142,WO00315,T03,2025-02-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00143,WO00315,T03,2025-02-06,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00144,WO00319,T06,2025-02-07,Noisy blower; recommended a motor check next visit.
+CMT00145,WO00324,T09,2025-02-07,Noisy blower; recommended a motor check next visit.
+CMT00146,WO00330,T04,2025-02-08,Customer asked for a quote on a new unit.
+CMT00147,WO00341,T09,2025-02-09,Filter was very dirty; showed the customer how to change it.
+CMT00148,WO00341,T09,2025-02-09,Customer asked for a quote on a new unit.
+CMT00149,WO00346,T06,2025-02-10,Gate code needed; customer will leave it in the notes.
+CMT00150,WO00352,T09,2025-02-10,Customer wants an evening slot next time.
+CMT00151,WO00352,T09,2025-02-10,Customer was not home; neighbour let us in with their permission.
+CMT00152,WO00353,T03,2025-02-11,Noisy blower; recommended a motor check next visit.
+CMT00153,WO00357,T10,2025-02-11,Unit is near the end of its life; mentioned replacement options.
+CMT00154,WO00357,T10,2025-02-11,Needed a part that was not on the truck; second visit booked.
+CMT00155,WO00364,T04,2025-02-13,Condensate line was blocked; cleared it and tested the drain.
+CMT00156,WO00373,T01,2025-02-14,Customer asked for a quote on a new unit.
+CMT00157,WO00376,T10,2025-02-14,Everything checked out; next tune-up due in the fall.
+CMT00158,WO00376,T10,2025-02-14,Noisy blower; recommended a motor check next visit.
+CMT00159,WO00380,T10,2025-02-15,Thermostat battery low; replaced it at no charge.
+CMT00160,WO00383,T05,2025-02-16,Unit is near the end of its life; mentioned replacement options.
+CMT00161,WO00384,T01,2025-02-16,Noisy blower; recommended a motor check next visit.
+CMT00162,WO00385,T02,2025-02-16,Thermostat battery low; replaced it at no charge.
+CMT00163,WO00388,T03,2025-02-17,Everything checked out; next tune-up due in the fall.
+CMT00164,WO00388,T03,2025-02-17,Unit is near the end of its life; mentioned replacement options.
+CMT00165,WO00393,T10,2025-02-17,Condensate line was blocked; cleared it and tested the drain.
+CMT00166,WO00397,T08,2025-02-18,Customer asked for a quote on a new unit.
+CMT00167,WO00400,T06,2025-02-19,Customer was not home; neighbour let us in with their permission.
+CMT00168,WO00401,T02,2025-02-19,Condensate line was blocked; cleared it and tested the drain.
+CMT00169,WO00402,T04,2025-02-20,Noisy blower; recommended a motor check next visit.
+CMT00170,WO00402,T04,2025-02-20,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00171,WO00405,T06,2025-02-20,Thermostat battery low; replaced it at no charge.
+CMT00172,WO00405,T06,2025-02-20,Everything checked out; next tune-up due in the fall.
+CMT00173,WO00406,T02,2025-02-20,Customer was not home; neighbour let us in with their permission.
+CMT00174,WO00409,T09,2025-02-21,Customer wants an evening slot next time.
+CMT00175,WO00410,T08,2025-02-21,Gate code needed; customer will leave it in the notes.
+CMT00176,WO00414,T10,2025-02-21,Filter was very dirty; showed the customer how to change it.
+CMT00177,WO00417,T08,2025-02-22,Everything checked out; next tune-up due in the fall.
+CMT00178,WO00417,T08,2025-02-22,Customer wants an evening slot next time.
+CMT00179,WO00420,T10,2025-02-22,Unit is near the end of its life; mentioned replacement options.
+CMT00180,WO00421,T02,2025-02-22,Customer was not home; neighbour let us in with their permission.
+CMT00181,WO00421,T02,2025-02-22,Thermostat battery low; replaced it at no charge.
+CMT00182,WO00433,T08,2025-02-24,Condensate line was blocked; cleared it and tested the drain.
+CMT00183,WO00433,T08,2025-02-24,Noisy blower; recommended a motor check next visit.
+CMT00184,WO00438,T05,2025-02-25,Customer was not home; neighbour let us in with their permission.
+CMT00185,WO00442,T03,2025-02-26,Everything checked out; next tune-up due in the fall.
+CMT00186,WO00446,T08,2025-02-26,Noisy blower; recommended a motor check next visit.
+CMT00187,WO00446,T08,2025-02-26,Gate code needed; customer will leave it in the notes.
+CMT00188,WO00447,T03,2025-02-26,Customer asked for a quote on a new unit.
+CMT00189,WO00450,T04,2025-02-26,Everything checked out; next tune-up due in the fall.
+CMT00190,WO00450,T04,2025-02-26,Filter was very dirty; showed the customer how to change it.
+CMT00191,WO00454,T07,2025-02-27,Everything checked out; next tune-up due in the fall.
+CMT00192,WO00456,T08,2025-02-27,Customer asked for a quote on a new unit.
+CMT00193,WO00456,T08,2025-02-27,Filter was very dirty; showed the customer how to change it.
+CMT00194,WO00461,T08,2025-02-28,Filter was very dirty; showed the customer how to change it.
+CMT00195,WO00462,T09,2025-02-28,Customer asked for a quote on a new unit.
+CMT00196,WO00463,T09,2025-02-28,Thermostat battery low; replaced it at no charge.
+CMT00197,WO00468,T07,2025-02-28,Needed a part that was not on the truck; second visit booked.
+CMT00198,WO00468,T07,2025-02-28,Noisy blower; recommended a motor check next visit.
+CMT00199,WO00469,T02,2025-02-28,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00200,WO00469,T02,2025-02-28,Thermostat battery low; replaced it at no charge.
+CMT00201,WO00472,T10,2025-03-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00202,WO00474,T07,2025-03-01,Filter was very dirty; showed the customer how to change it.
+CMT00203,WO00474,T07,2025-03-01,Customer wants an evening slot next time.
+CMT00204,WO00475,T02,2025-03-01,Thermostat battery low; replaced it at no charge.
+CMT00205,WO00476,T05,2025-03-01,Thermostat battery low; replaced it at no charge.
+CMT00206,WO00477,T06,2025-03-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00207,WO00478,T08,2025-03-01,Everything checked out; next tune-up due in the fall.
+CMT00208,WO00478,T08,2025-03-01,Customer asked for a quote on a new unit.
+CMT00209,WO00479,T09,2025-03-02,Needed a part that was not on the truck; second visit booked.
+CMT00210,WO00480,T05,2025-03-02,Unit is near the end of its life; mentioned replacement options.
+CMT00211,WO00480,T05,2025-03-02,Gate code needed; customer will leave it in the notes.
+CMT00212,WO00483,T06,2025-03-02,Unit is near the end of its life; mentioned replacement options.
+CMT00213,WO00487,T10,2025-03-03,Customer wants an evening slot next time.
+CMT00214,WO00487,T10,2025-03-03,Needed a part that was not on the truck; second visit booked.
+CMT00215,WO00488,T02,2025-03-03,Filter was very dirty; showed the customer how to change it.
+CMT00216,WO00488,T02,2025-03-03,Customer wants an evening slot next time.
+CMT00217,WO00489,T06,2025-03-03,Filter was very dirty; showed the customer how to change it.
+CMT00218,WO00489,T06,2025-03-03,Customer asked for a quote on a new unit.
+CMT00219,WO00490,T04,2025-03-03,Thermostat battery low; replaced it at no charge.
+CMT00220,WO00491,T01,2025-03-03,Gate code needed; customer will leave it in the notes.
+CMT00221,WO00495,T11,2025-03-04,Gate code needed; customer will leave it in the notes.
+CMT00222,WO00496,T02,2025-03-04,Customer asked for a quote on a new unit.
+CMT00223,WO00496,T02,2025-03-04,Filter was very dirty; showed the customer how to change it.
+CMT00224,WO00500,T01,2025-03-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00225,WO00500,T01,2025-03-05,Customer asked for a quote on a new unit.
+CMT00226,WO00502,T01,2025-03-06,Customer wants an evening slot next time.
+CMT00227,WO00503,T09,2025-03-06,Everything checked out; next tune-up due in the fall.
+CMT00228,WO00503,T09,2025-03-06,Needed a part that was not on the truck; second visit booked.
+CMT00229,WO00505,T10,2025-03-06,Needed a part that was not on the truck; second visit booked.
+CMT00230,WO00510,T08,2025-03-07,Gate code needed; customer will leave it in the notes.
+CMT00231,WO00512,T08,2025-03-07,Everything checked out; next tune-up due in the fall.
+CMT00232,WO00512,T08,2025-03-07,Gate code needed; customer will leave it in the notes.
+CMT00233,WO00518,T01,2025-03-08,Customer asked for a quote on a new unit.
+CMT00234,WO00521,T11,2025-03-09,Condensate line was blocked; cleared it and tested the drain.
+CMT00235,WO00521,T11,2025-03-09,Noisy blower; recommended a motor check next visit.
+CMT00236,WO00524,T10,2025-03-10,Needed a part that was not on the truck; second visit booked.
+CMT00237,WO00524,T10,2025-03-10,Thermostat battery low; replaced it at no charge.
+CMT00238,WO00532,T03,2025-03-11,Everything checked out; next tune-up due in the fall.
+CMT00239,WO00539,T07,2025-03-12,Everything checked out; next tune-up due in the fall.
+CMT00240,WO00539,T07,2025-03-12,Noisy blower; recommended a motor check next visit.
+CMT00241,WO00547,T07,2025-03-13,Noisy blower; recommended a motor check next visit.
+CMT00242,WO00547,T07,2025-03-13,Noisy blower; recommended a motor check next visit.
+CMT00243,WO00548,T07,2025-03-13,Needed a part that was not on the truck; second visit booked.
+CMT00244,WO00548,T07,2025-03-13,Gate code needed; customer will leave it in the notes.
+CMT00245,WO00550,T04,2025-03-14,Filter was very dirty; showed the customer how to change it.
+CMT00246,WO00550,T04,2025-03-14,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00247,WO00552,T05,2025-03-14,Customer asked for a quote on a new unit.
+CMT00248,WO00552,T05,2025-03-14,Gate code needed; customer will leave it in the notes.
+CMT00249,WO00559,T08,2025-03-15,Customer was not home; neighbour let us in with their permission.
+CMT00250,WO00567,T10,2025-03-16,Condensate line was blocked; cleared it and tested the drain.
+CMT00251,WO00571,T02,2025-03-16,Filter was very dirty; showed the customer how to change it.
+CMT00252,WO00573,T11,2025-03-17,Unit is near the end of its life; mentioned replacement options.
+CMT00253,WO00574,T11,2025-03-17,Customer wants an evening slot next time.
+CMT00254,WO00581,T08,2025-03-18,Customer wants an evening slot next time.
+CMT00255,WO00584,T10,2025-03-19,Unit is near the end of its life; mentioned replacement options.
+CMT00256,WO00585,T01,2025-03-19,Thermostat battery low; replaced it at no charge.
+CMT00257,WO00585,T01,2025-03-19,Needed a part that was not on the truck; second visit booked.
+CMT00258,WO00586,T06,2025-03-19,Thermostat battery low; replaced it at no charge.
+CMT00259,WO00594,T03,2025-03-20,Unit is near the end of its life; mentioned replacement options.
+CMT00260,WO00595,T10,2025-03-20,Gate code needed; customer will leave it in the notes.
+CMT00261,WO00595,T10,2025-03-20,Everything checked out; next tune-up due in the fall.
+CMT00262,WO00598,T02,2025-03-21,Customer asked for a quote on a new unit.
+CMT00263,WO00599,T04,2025-03-21,Noisy blower; recommended a motor check next visit.
+CMT00264,WO00599,T04,2025-03-21,Noisy blower; recommended a motor check next visit.
+CMT00265,WO00600,T06,2025-03-21,Thermostat battery low; replaced it at no charge.
+CMT00266,WO00600,T06,2025-03-21,Everything checked out; next tune-up due in the fall.
+CMT00267,WO00601,T03,2025-03-21,Customer was not home; neighbour let us in with their permission.
+CMT00268,WO00601,T03,2025-03-21,Thermostat battery low; replaced it at no charge.
+CMT00269,WO00603,T05,2025-03-21,Needed a part that was not on the truck; second visit booked.
+CMT00270,WO00604,T05,2025-03-21,Thermostat battery low; replaced it at no charge.
+CMT00271,WO00604,T05,2025-03-21,Everything checked out; next tune-up due in the fall.
+CMT00272,WO00609,T07,2025-03-22,Customer asked for a quote on a new unit.
+CMT00273,WO00610,T09,2025-03-22,Customer was not home; neighbour let us in with their permission.
+CMT00274,WO00610,T09,2025-03-22,Noisy blower; recommended a motor check next visit.
+CMT00275,WO00611,T06,2025-03-22,Filter was very dirty; showed the customer how to change it.
+CMT00276,WO00613,T07,2025-03-22,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00277,WO00615,T03,2025-03-23,Gate code needed; customer will leave it in the notes.
+CMT00278,WO00617,T10,2025-03-23,Customer wants an evening slot next time.
+CMT00279,WO00620,T08,2025-03-23,Noisy blower; recommended a motor check next visit.
+CMT00280,WO00626,T10,2025-03-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00281,WO00628,T03,2025-03-25,Unit is near the end of its life; mentioned replacement options.
+CMT00282,WO00628,T03,2025-03-25,Customer wants an evening slot next time.
+CMT00283,WO00630,T02,2025-03-26,Customer was not home; neighbour let us in with their permission.
+CMT00284,WO00637,T06,2025-03-28,Filter was very dirty; showed the customer how to change it.
+CMT00285,WO00638,T07,2025-03-28,Customer wants an evening slot next time.
+CMT00286,WO00641,T08,2025-03-28,Customer asked for a quote on a new unit.
+CMT00287,WO00641,T08,2025-03-28,Filter was very dirty; showed the customer how to change it.
+CMT00288,WO00644,T09,2025-03-28,Everything checked out; next tune-up due in the fall.
+CMT00289,WO00646,T04,2025-03-28,Customer wants an evening slot next time.
+CMT00290,WO00648,T04,2025-03-29,Condensate line was blocked; cleared it and tested the drain.
+CMT00291,WO00648,T04,2025-03-29,Noisy blower; recommended a motor check next visit.
+CMT00292,WO00653,T10,2025-03-29,Unit is near the end of its life; mentioned replacement options.
+CMT00293,WO00654,T09,2025-03-30,Unit is near the end of its life; mentioned replacement options.
+CMT00294,WO00657,T02,2025-03-30,Noisy blower; recommended a motor check next visit.
+CMT00295,WO00659,T05,2025-03-30,Customer was not home; neighbour let us in with their permission.
+CMT00296,WO00661,T05,2025-03-30,Needed a part that was not on the truck; second visit booked.
+CMT00297,WO00664,T07,2025-03-30,Condensate line was blocked; cleared it and tested the drain.
+CMT00298,WO00665,T10,2025-03-31,Condensate line was blocked; cleared it and tested the drain.
+CMT00299,WO00668,T04,2025-03-31,Customer wants an evening slot next time.
+CMT00300,WO00669,T02,2025-03-31,Customer asked for a quote on a new unit.
+CMT00301,WO00670,T05,2025-04-01,Noisy blower; recommended a motor check next visit.
+CMT00302,WO00670,T05,2025-04-01,Thermostat battery low; replaced it at no charge.
+CMT00303,WO00671,T11,2025-04-01,Noisy blower; recommended a motor check next visit.
+CMT00304,WO00671,T11,2025-04-01,Customer asked for a quote on a new unit.
+CMT00305,WO00672,T10,2025-04-01,Customer wants an evening slot next time.
+CMT00306,WO00673,T11,2025-04-01,Needed a part that was not on the truck; second visit booked.
+CMT00307,WO00673,T11,2025-04-01,Gate code needed; customer will leave it in the notes.
+CMT00308,WO00677,T08,2025-04-03,Needed a part that was not on the truck; second visit booked.
+CMT00309,WO00684,T10,2025-04-03,Gate code needed; customer will leave it in the notes.
+CMT00310,WO00685,T09,2025-04-04,Filter was very dirty; showed the customer how to change it.
+CMT00311,WO00685,T09,2025-04-04,Customer was not home; neighbour let us in with their permission.
+CMT00312,WO00688,T06,2025-04-04,Condensate line was blocked; cleared it and tested the drain.
+CMT00313,WO00691,T09,2025-04-05,Customer was not home; neighbour let us in with their permission.
+CMT00314,WO00695,T06,2025-04-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00315,WO00701,T03,2025-04-06,Filter was very dirty; showed the customer how to change it.
+CMT00316,WO00702,T11,2025-04-06,Thermostat battery low; replaced it at no charge.
+CMT00317,WO00706,T03,2025-04-06,Noisy blower; recommended a motor check next visit.
+CMT00318,WO00707,T09,2025-04-07,Noisy blower; recommended a motor check next visit.
+CMT00319,WO00708,T04,2025-04-07,Unit is near the end of its life; mentioned replacement options.
+CMT00320,WO00709,T01,2025-04-07,Customer asked for a quote on a new unit.
+CMT00321,WO00710,T04,2025-04-07,Customer was not home; neighbour let us in with their permission.
+CMT00322,WO00710,T04,2025-04-07,Unit is near the end of its life; mentioned replacement options.
+CMT00323,WO00720,T08,2025-04-08,Gate code needed; customer will leave it in the notes.
+CMT00324,WO00720,T08,2025-04-08,Noisy blower; recommended a motor check next visit.
+CMT00325,WO00721,T09,2025-04-08,Everything checked out; next tune-up due in the fall.
+CMT00326,WO00723,T07,2025-04-08,Customer asked for a quote on a new unit.
+CMT00327,WO00725,T03,2025-04-09,Customer wants an evening slot next time.
+CMT00328,WO00728,T06,2025-04-09,Gate code needed; customer will leave it in the notes.
+CMT00329,WO00728,T06,2025-04-09,Gate code needed; customer will leave it in the notes.
+CMT00330,WO00731,T10,2025-04-10,Noisy blower; recommended a motor check next visit.
+CMT00331,WO00733,T05,2025-04-10,Gate code needed; customer will leave it in the notes.
+CMT00332,WO00734,T07,2025-04-10,Condensate line was blocked; cleared it and tested the drain.
+CMT00333,WO00739,T10,2025-04-11,Customer was not home; neighbour let us in with their permission.
+CMT00334,WO00739,T10,2025-04-11,Customer wants an evening slot next time.
+CMT00335,WO00741,T02,2025-04-12,Noisy blower; recommended a motor check next visit.
+CMT00336,WO00746,T02,2025-04-12,Gate code needed; customer will leave it in the notes.
+CMT00337,WO00746,T02,2025-04-12,Filter was very dirty; showed the customer how to change it.
+CMT00338,WO00748,T03,2025-04-12,Noisy blower; recommended a motor check next visit.
+CMT00339,WO00750,T06,2025-04-13,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00340,WO00752,T10,2025-04-13,Condensate line was blocked; cleared it and tested the drain.
+CMT00341,WO00754,T08,2025-04-14,Everything checked out; next tune-up due in the fall.
+CMT00342,WO00754,T08,2025-04-14,Customer was not home; neighbour let us in with their permission.
+CMT00343,WO00755,T03,2025-04-14,Noisy blower; recommended a motor check next visit.
+CMT00344,WO00758,T04,2025-04-14,Needed a part that was not on the truck; second visit booked.
+CMT00345,WO00764,T02,2025-04-15,Needed a part that was not on the truck; second visit booked.
+CMT00346,WO00765,T08,2025-04-16,Thermostat battery low; replaced it at no charge.
+CMT00347,WO00765,T08,2025-04-16,Thermostat battery low; replaced it at no charge.
+CMT00348,WO00766,T01,2025-04-16,Filter was very dirty; showed the customer how to change it.
+CMT00349,WO00770,T06,2025-04-16,Customer wants an evening slot next time.
+CMT00350,WO00776,T10,2025-04-17,Gate code needed; customer will leave it in the notes.
+CMT00351,WO00778,T11,2025-04-17,Customer asked for a quote on a new unit.
+CMT00352,WO00779,T03,2025-04-17,Unit is near the end of its life; mentioned replacement options.
+CMT00353,WO00779,T03,2025-04-17,Customer wants an evening slot next time.
+CMT00354,WO00782,T03,2025-04-18,Noisy blower; recommended a motor check next visit.
+CMT00355,WO00785,T03,2025-04-18,Thermostat battery low; replaced it at no charge.
+CMT00356,WO00785,T03,2025-04-18,Unit is near the end of its life; mentioned replacement options.
+CMT00357,WO00788,T06,2025-04-19,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00358,WO00805,T04,2025-04-21,Unit is near the end of its life; mentioned replacement options.
+CMT00359,WO00806,T03,2025-04-21,Unit is near the end of its life; mentioned replacement options.
+CMT00360,WO00806,T03,2025-04-21,Customer was not home; neighbour let us in with their permission.
+CMT00361,WO00814,T08,2025-04-22,Needed a part that was not on the truck; second visit booked.
+CMT00362,WO00817,T03,2025-04-23,Needed a part that was not on the truck; second visit booked.
+CMT00363,WO00820,T08,2025-04-24,Thermostat battery low; replaced it at no charge.
+CMT00364,WO00824,T09,2025-04-24,Gate code needed; customer will leave it in the notes.
+CMT00365,WO00825,T07,2025-04-24,Unit is near the end of its life; mentioned replacement options.
+CMT00366,WO00825,T07,2025-04-24,Thermostat battery low; replaced it at no charge.
+CMT00367,WO00829,T06,2025-04-25,Customer was not home; neighbour let us in with their permission.
+CMT00368,WO00832,T11,2025-04-26,Condensate line was blocked; cleared it and tested the drain.
+CMT00369,WO00839,T05,2025-04-26,Customer wants an evening slot next time.
+CMT00370,WO00842,T05,2025-04-27,Customer was not home; neighbour let us in with their permission.
+CMT00371,WO00845,T08,2025-04-28,Condensate line was blocked; cleared it and tested the drain.
+CMT00372,WO00846,T08,2025-04-28,Condensate line was blocked; cleared it and tested the drain.
+CMT00373,WO00847,T11,2025-04-28,Everything checked out; next tune-up due in the fall.
+CMT00374,WO00847,T11,2025-04-28,Unit is near the end of its life; mentioned replacement options.
+CMT00375,WO00852,T05,2025-04-30,Customer asked for a quote on a new unit.
+CMT00376,WO00856,T05,2025-04-30,Customer asked for a quote on a new unit.
+CMT00377,WO00856,T05,2025-04-30,Customer asked for a quote on a new unit.
+CMT00378,WO00857,T10,2025-04-30,Noisy blower; recommended a motor check next visit.
+CMT00379,WO00860,T06,2025-05-01,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00380,WO00863,T10,2025-05-01,Gate code needed; customer will leave it in the notes.
+CMT00381,WO00864,T05,2025-05-01,Filter was very dirty; showed the customer how to change it.
+CMT00382,WO00865,T08,2025-05-01,Needed a part that was not on the truck; second visit booked.
+CMT00383,WO00865,T08,2025-05-01,Filter was very dirty; showed the customer how to change it.
+CMT00384,WO00867,T09,2025-05-02,Noisy blower; recommended a motor check next visit.
+CMT00385,WO00867,T09,2025-05-02,Everything checked out; next tune-up due in the fall.
+CMT00386,WO00868,T09,2025-05-02,Customer wants an evening slot next time.
+CMT00387,WO00868,T09,2025-05-02,Gate code needed; customer will leave it in the notes.
+CMT00388,WO00870,T10,2025-05-02,Condensate line was blocked; cleared it and tested the drain.
+CMT00389,WO00871,T01,2025-05-02,Thermostat battery low; replaced it at no charge.
+CMT00390,WO00873,T06,2025-05-03,Customer was not home; neighbour let us in with their permission.
+CMT00391,WO00873,T06,2025-05-03,Thermostat battery low; replaced it at no charge.
+CMT00392,WO00875,T03,2025-05-03,Customer wants an evening slot next time.
+CMT00393,WO00875,T03,2025-05-03,Customer asked for a quote on a new unit.
+CMT00394,WO00876,T01,2025-05-03,Gate code needed; customer will leave it in the notes.
+CMT00395,WO00888,T03,2025-05-04,Noisy blower; recommended a motor check next visit.
+CMT00396,WO00889,T03,2025-05-05,Filter was very dirty; showed the customer how to change it.
+CMT00397,WO00889,T03,2025-05-05,Thermostat battery low; replaced it at no charge.
+CMT00398,WO00902,T05,2025-05-07,Thermostat battery low; replaced it at no charge.
+CMT00399,WO00903,T07,2025-05-07,Customer was not home; neighbour let us in with their permission.
+CMT00400,WO00908,T06,2025-05-08,Unit is near the end of its life; mentioned replacement options.
+CMT00401,WO00917,T06,2025-05-09,Thermostat battery low; replaced it at no charge.
+CMT00402,WO00921,T09,2025-05-09,Customer wants an evening slot next time.
+CMT00403,WO00922,T05,2025-05-09,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00404,WO00922,T05,2025-05-09,Customer asked for a quote on a new unit.
+CMT00405,WO00925,T07,2025-05-10,Needed a part that was not on the truck; second visit booked.
+CMT00406,WO00925,T07,2025-05-10,Condensate line was blocked; cleared it and tested the drain.
+CMT00407,WO00932,T06,2025-05-11,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00408,WO00932,T06,2025-05-11,Thermostat battery low; replaced it at no charge.
+CMT00409,WO00934,T01,2025-05-11,Thermostat battery low; replaced it at no charge.
+CMT00410,WO00936,T07,2025-05-12,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00411,WO00936,T07,2025-05-12,Everything checked out; next tune-up due in the fall.
+CMT00412,WO00942,T01,2025-05-13,Thermostat battery low; replaced it at no charge.
+CMT00413,WO00945,T08,2025-05-13,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00414,WO00948,T01,2025-05-14,Condensate line was blocked; cleared it and tested the drain.
+CMT00415,WO00951,T10,2025-05-15,Noisy blower; recommended a motor check next visit.
+CMT00416,WO00951,T10,2025-05-15,Noisy blower; recommended a motor check next visit.
+CMT00417,WO00952,T05,2025-05-15,Filter was very dirty; showed the customer how to change it.
+CMT00418,WO00955,T03,2025-05-15,Gate code needed; customer will leave it in the notes.
+CMT00419,WO00956,T05,2025-05-15,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00420,WO00957,T05,2025-05-15,Needed a part that was not on the truck; second visit booked.
+CMT00421,WO00957,T05,2025-05-15,Thermostat battery low; replaced it at no charge.
+CMT00422,WO00961,T07,2025-05-16,Customer wants an evening slot next time.
+CMT00423,WO00968,T06,2025-05-18,Thermostat battery low; replaced it at no charge.
+CMT00424,WO00968,T06,2025-05-18,Thermostat battery low; replaced it at no charge.
+CMT00425,WO00972,T05,2025-05-18,Unit is near the end of its life; mentioned replacement options.
+CMT00426,WO00972,T05,2025-05-18,Noisy blower; recommended a motor check next visit.
+CMT00427,WO00974,T01,2025-05-19,Noisy blower; recommended a motor check next visit.
+CMT00428,WO00977,T08,2025-05-19,Everything checked out; next tune-up due in the fall.
+CMT00429,WO00987,T06,2025-05-21,Unit is near the end of its life; mentioned replacement options.
+CMT00430,WO00989,T02,2025-05-21,Thermostat battery low; replaced it at no charge.
+CMT00431,WO00991,T01,2025-05-22,Needed a part that was not on the truck; second visit booked.
+CMT00432,WO00992,T02,2025-05-22,Everything checked out; next tune-up due in the fall.
+CMT00433,WO00995,T06,2025-05-23,Thermostat battery low; replaced it at no charge.
+CMT00434,WO00995,T06,2025-05-23,Unit is near the end of its life; mentioned replacement options.
+CMT00435,WO00996,T07,2025-05-23,Everything checked out; next tune-up due in the fall.
+CMT00436,WO00996,T07,2025-05-23,Customer asked for a quote on a new unit.
+CMT00437,WO00998,T02,2025-05-23,Customer asked for a quote on a new unit.
+CMT00438,WO01004,T04,2025-05-24,Everything checked out; next tune-up due in the fall.
+CMT00439,WO01004,T04,2025-05-24,Thermostat battery low; replaced it at no charge.
+CMT00440,WO01006,T03,2025-05-24,Customer asked for a quote on a new unit.
+CMT00441,WO01006,T03,2025-05-24,Thermostat battery low; replaced it at no charge.
+CMT00442,WO01012,T09,2025-05-25,Everything checked out; next tune-up due in the fall.
+CMT00443,WO01012,T09,2025-05-25,Filter was very dirty; showed the customer how to change it.
+CMT00444,WO01017,T09,2025-05-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00445,WO01018,T01,2025-05-25,Everything checked out; next tune-up due in the fall.
+CMT00446,WO01018,T01,2025-05-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00447,WO01024,T05,2025-05-26,Customer was not home; neighbour let us in with their permission.
+CMT00448,WO01025,T03,2025-05-26,Condensate line was blocked; cleared it and tested the drain.
+CMT00449,WO01025,T03,2025-05-26,Unit is near the end of its life; mentioned replacement options.
+CMT00450,WO01026,T09,2025-05-26,Filter was very dirty; showed the customer how to change it.
+CMT00451,WO01031,T07,2025-05-27,Condensate line was blocked; cleared it and tested the drain.
+CMT00452,WO01032,T11,2025-05-27,Filter was very dirty; showed the customer how to change it.
+CMT00453,WO01032,T11,2025-05-27,Thermostat battery low; replaced it at no charge.
+CMT00454,WO01037,T10,2025-05-28,Customer wants an evening slot next time.
+CMT00455,WO01039,T01,2025-05-28,Gate code needed; customer will leave it in the notes.
+CMT00456,WO01040,T09,2025-05-28,Thermostat battery low; replaced it at no charge.
+CMT00457,WO01041,T01,2025-05-28,Gate code needed; customer will leave it in the notes.
+CMT00458,WO01043,T06,2025-05-29,Customer wants an evening slot next time.
+CMT00459,WO01044,T08,2025-05-29,Thermostat battery low; replaced it at no charge.
+CMT00460,WO01047,T09,2025-05-30,Needed a part that was not on the truck; second visit booked.
+CMT00461,WO01050,T05,2025-05-31,Condensate line was blocked; cleared it and tested the drain.
+CMT00462,WO01055,T02,2025-06-01,Noisy blower; recommended a motor check next visit.
+CMT00463,WO01055,T02,2025-06-01,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00464,WO01056,T07,2025-06-01,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00465,WO01056,T07,2025-06-01,Filter was very dirty; showed the customer how to change it.
+CMT00466,WO01057,T08,2025-06-01,Customer wants an evening slot next time.
+CMT00467,WO01059,T02,2025-06-02,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00468,WO01059,T02,2025-06-02,Everything checked out; next tune-up due in the fall.
+CMT00469,WO01064,T07,2025-06-02,Gate code needed; customer will leave it in the notes.
+CMT00470,WO01065,T07,2025-06-02,Customer asked for a quote on a new unit.
+CMT00471,WO01066,T09,2025-06-02,Gate code needed; customer will leave it in the notes.
+CMT00472,WO01066,T09,2025-06-02,Customer asked for a quote on a new unit.
+CMT00473,WO01070,T01,2025-06-03,Customer asked for a quote on a new unit.
+CMT00474,WO01071,T07,2025-06-03,Customer was not home; neighbour let us in with their permission.
+CMT00475,WO01078,T05,2025-06-04,Customer asked for a quote on a new unit.
+CMT00476,WO01079,T02,2025-06-04,Unit is near the end of its life; mentioned replacement options.
+CMT00477,WO01081,T06,2025-06-05,Noisy blower; recommended a motor check next visit.
+CMT00478,WO01086,T11,2025-06-05,Customer was not home; neighbour let us in with their permission.
+CMT00479,WO01088,T07,2025-06-06,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00480,WO01089,T01,2025-06-06,Everything checked out; next tune-up due in the fall.
+CMT00481,WO01089,T01,2025-06-06,Gate code needed; customer will leave it in the notes.
+CMT00482,WO01090,T04,2025-06-06,Noisy blower; recommended a motor check next visit.
+CMT00483,WO01098,T01,2025-06-07,Everything checked out; next tune-up due in the fall.
+CMT00484,WO01100,T06,2025-06-07,Customer wants an evening slot next time.
+CMT00485,WO01107,T07,2025-06-08,Filter was very dirty; showed the customer how to change it.
+CMT00486,WO01110,T05,2025-06-08,Unit is near the end of its life; mentioned replacement options.
+CMT00487,WO01112,T02,2025-06-09,Customer asked for a quote on a new unit.
+CMT00488,WO01115,T11,2025-06-09,Condensate line was blocked; cleared it and tested the drain.
+CMT00489,WO01120,T07,2025-06-10,Noisy blower; recommended a motor check next visit.
+CMT00490,WO01120,T07,2025-06-10,Customer was not home; neighbour let us in with their permission.
+CMT00491,WO01121,T10,2025-06-10,Noisy blower; recommended a motor check next visit.
+CMT00492,WO01121,T10,2025-06-10,Customer was not home; neighbour let us in with their permission.
+CMT00493,WO01123,T01,2025-06-11,Noisy blower; recommended a motor check next visit.
+CMT00494,WO01125,T10,2025-06-11,Customer wants an evening slot next time.
+CMT00495,WO01126,T11,2025-06-11,Filter was very dirty; showed the customer how to change it.
+CMT00496,WO01131,T10,2025-06-12,Gate code needed; customer will leave it in the notes.
+CMT00497,WO01141,T03,2025-06-13,Filter was very dirty; showed the customer how to change it.
+CMT00498,WO01141,T03,2025-06-13,Everything checked out; next tune-up due in the fall.
+CMT00499,WO01144,T06,2025-06-14,Noisy blower; recommended a motor check next visit.
+CMT00500,WO01146,T01,2025-06-14,Everything checked out; next tune-up due in the fall.
+CMT00501,WO01149,T02,2025-06-14,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00502,WO01151,T04,2025-06-14,Everything checked out; next tune-up due in the fall.
+CMT00503,WO01152,T04,2025-06-15,Filter was very dirty; showed the customer how to change it.
+CMT00504,WO01153,T01,2025-06-15,Gate code needed; customer will leave it in the notes.
+CMT00505,WO01155,T10,2025-06-15,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00506,WO01157,T03,2025-06-15,Customer was not home; neighbour let us in with their permission.
+CMT00507,WO01157,T03,2025-06-15,Everything checked out; next tune-up due in the fall.
+CMT00508,WO01158,T09,2025-06-16,Customer wants an evening slot next time.
+CMT00509,WO01159,T09,2025-06-16,Customer wants an evening slot next time.
+CMT00510,WO01161,T01,2025-06-16,Customer asked for a quote on a new unit.
+CMT00511,WO01162,T02,2025-06-16,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00512,WO01162,T02,2025-06-16,Customer was not home; neighbour let us in with their permission.
+CMT00513,WO01165,T10,2025-06-16,Thermostat battery low; replaced it at no charge.
+CMT00514,WO01175,T01,2025-06-18,Customer was not home; neighbour let us in with their permission.
+CMT00515,WO01175,T01,2025-06-18,Everything checked out; next tune-up due in the fall.
+CMT00516,WO01177,T05,2025-06-19,Customer was not home; neighbour let us in with their permission.
+CMT00517,WO01178,T07,2025-06-19,Needed a part that was not on the truck; second visit booked.
+CMT00518,WO01180,T08,2025-06-20,Filter was very dirty; showed the customer how to change it.
+CMT00519,WO01181,T04,2025-06-20,Customer was not home; neighbour let us in with their permission.
+CMT00520,WO01183,T10,2025-06-20,Thermostat battery low; replaced it at no charge.
+CMT00521,WO01185,T07,2025-06-20,Customer asked for a quote on a new unit.
+CMT00522,WO01186,T08,2025-06-20,Customer wants an evening slot next time.
+CMT00523,WO01186,T08,2025-06-20,Customer wants an evening slot next time.
+CMT00524,WO01189,T04,2025-06-21,Customer was not home; neighbour let us in with their permission.
+CMT00525,WO01190,T10,2025-06-21,Customer wants an evening slot next time.
+CMT00526,WO01196,T06,2025-06-22,Filter was very dirty; showed the customer how to change it.
+CMT00527,WO01196,T06,2025-06-22,Unit is near the end of its life; mentioned replacement options.
+CMT00528,WO01197,T03,2025-06-22,Everything checked out; next tune-up due in the fall.
+CMT00529,WO01199,T06,2025-06-23,Everything checked out; next tune-up due in the fall.
+CMT00530,WO01200,T08,2025-06-23,Gate code needed; customer will leave it in the notes.
+CMT00531,WO01200,T08,2025-06-23,Thermostat battery low; replaced it at no charge.
+CMT00532,WO01203,T05,2025-06-24,Filter was very dirty; showed the customer how to change it.
+CMT00533,WO01204,T07,2025-06-24,Gate code needed; customer will leave it in the notes.
+CMT00534,WO01204,T07,2025-06-24,Customer asked for a quote on a new unit.
+CMT00535,WO01206,T12,2025-06-24,Customer asked for a quote on a new unit.
+CMT00536,WO01212,T11,2025-06-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00537,WO01217,T07,2025-06-25,Customer was not home; neighbour let us in with their permission.
+CMT00538,WO01219,T06,2025-06-26,Unit is near the end of its life; mentioned replacement options.
+CMT00539,WO01220,T10,2025-06-26,Noisy blower; recommended a motor check next visit.
+CMT00540,WO01230,T02,2025-06-27,Unit is near the end of its life; mentioned replacement options.
+CMT00541,WO01234,T04,2025-06-28,Everything checked out; next tune-up due in the fall.
+CMT00542,WO01238,T09,2025-06-28,Condensate line was blocked; cleared it and tested the drain.
+CMT00543,WO01238,T09,2025-06-28,Gate code needed; customer will leave it in the notes.
+CMT00544,WO01241,T11,2025-06-28,Needed a part that was not on the truck; second visit booked.
+CMT00545,WO01241,T11,2025-06-28,Customer asked for a quote on a new unit.
+CMT00546,WO01244,T06,2025-06-29,Customer asked for a quote on a new unit.
+CMT00547,WO01245,T06,2025-06-29,Noisy blower; recommended a motor check next visit.
+CMT00548,WO01252,T01,2025-06-30,Needed a part that was not on the truck; second visit booked.
+CMT00549,WO01253,T05,2025-06-30,Filter was very dirty; showed the customer how to change it.
+CMT00550,WO01258,T07,2025-06-30,Customer wants an evening slot next time.
+CMT00551,WO01261,T12,2025-07-01,Filter was very dirty; showed the customer how to change it.
+CMT00552,WO01263,T07,2025-07-01,Unit is near the end of its life; mentioned replacement options.
+CMT00553,WO01272,T08,2025-07-02,Customer asked for a quote on a new unit.
+CMT00554,WO01273,T04,2025-07-02,Unit is near the end of its life; mentioned replacement options.
+CMT00555,WO01273,T04,2025-07-02,Filter was very dirty; showed the customer how to change it.
+CMT00556,WO01274,T02,2025-07-02,Everything checked out; next tune-up due in the fall.
+CMT00557,WO01275,T08,2025-07-02,Customer wants an evening slot next time.
+CMT00558,WO01278,T11,2025-07-03,Gate code needed; customer will leave it in the notes.
+CMT00559,WO01284,T12,2025-07-04,Needed a part that was not on the truck; second visit booked.
+CMT00560,WO01286,T04,2025-07-04,Gate code needed; customer will leave it in the notes.
+CMT00561,WO01286,T04,2025-07-04,Thermostat battery low; replaced it at no charge.
+CMT00562,WO01294,T03,2025-07-06,Filter was very dirty; showed the customer how to change it.
+CMT00563,WO01299,T11,2025-07-07,Customer wants an evening slot next time.
+CMT00564,WO01299,T11,2025-07-07,Noisy blower; recommended a motor check next visit.
+CMT00565,WO01300,T07,2025-07-07,Customer asked for a quote on a new unit.
+CMT00566,WO01300,T07,2025-07-07,Noisy blower; recommended a motor check next visit.
+CMT00567,WO01304,T06,2025-07-07,Condensate line was blocked; cleared it and tested the drain.
+CMT00568,WO01308,T08,2025-07-08,Noisy blower; recommended a motor check next visit.
+CMT00569,WO01309,T01,2025-07-08,Thermostat battery low; replaced it at no charge.
+CMT00570,WO01309,T01,2025-07-08,Everything checked out; next tune-up due in the fall.
+CMT00571,WO01312,T03,2025-07-08,Customer wants an evening slot next time.
+CMT00572,WO01315,T05,2025-07-09,Thermostat battery low; replaced it at no charge.
+CMT00573,WO01315,T05,2025-07-09,Unit is near the end of its life; mentioned replacement options.
+CMT00574,WO01318,T04,2025-07-09,Needed a part that was not on the truck; second visit booked.
+CMT00575,WO01319,T10,2025-07-09,Gate code needed; customer will leave it in the notes.
+CMT00576,WO01321,T01,2025-07-10,Customer wants an evening slot next time.
+CMT00577,WO01321,T01,2025-07-10,Unit is near the end of its life; mentioned replacement options.
+CMT00578,WO01323,T09,2025-07-10,Customer asked for a quote on a new unit.
+CMT00579,WO01324,T10,2025-07-10,Customer asked for a quote on a new unit.
+CMT00580,WO01324,T10,2025-07-10,Noisy blower; recommended a motor check next visit.
+CMT00581,WO01326,T12,2025-07-11,Condensate line was blocked; cleared it and tested the drain.
+CMT00582,WO01330,T02,2025-07-11,Customer wants an evening slot next time.
+CMT00583,WO01334,T11,2025-07-12,Customer was not home; neighbour let us in with their permission.
+CMT00584,WO01335,T05,2025-07-12,Unit is near the end of its life; mentioned replacement options.
+CMT00585,WO01339,T03,2025-07-13,Filter was very dirty; showed the customer how to change it.
+CMT00586,WO01340,T05,2025-07-13,Needed a part that was not on the truck; second visit booked.
+CMT00587,WO01340,T05,2025-07-13,Everything checked out; next tune-up due in the fall.
+CMT00588,WO01341,T06,2025-07-13,Filter was very dirty; showed the customer how to change it.
+CMT00589,WO01341,T06,2025-07-13,Noisy blower; recommended a motor check next visit.
+CMT00590,WO01342,T11,2025-07-13,Customer asked for a quote on a new unit.
+CMT00591,WO01346,T06,2025-07-13,Filter was very dirty; showed the customer how to change it.
+CMT00592,WO01346,T06,2025-07-13,Everything checked out; next tune-up due in the fall.
+CMT00593,WO01348,T05,2025-07-14,Gate code needed; customer will leave it in the notes.
+CMT00594,WO01352,T07,2025-07-14,Customer asked for a quote on a new unit.
+CMT00595,WO01353,T09,2025-07-14,Condensate line was blocked; cleared it and tested the drain.
+CMT00596,WO01353,T09,2025-07-14,Condensate line was blocked; cleared it and tested the drain.
+CMT00597,WO01354,T09,2025-07-14,Everything checked out; next tune-up due in the fall.
+CMT00598,WO01354,T09,2025-07-14,Noisy blower; recommended a motor check next visit.
+CMT00599,WO01357,T04,2025-07-14,Customer asked for a quote on a new unit.
+CMT00600,WO01360,T03,2025-07-15,Customer asked for a quote on a new unit.
+CMT00601,WO01365,T08,2025-07-15,Customer wants an evening slot next time.
+CMT00602,WO01365,T08,2025-07-15,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00603,WO01366,T09,2025-07-15,Gate code needed; customer will leave it in the notes.
+CMT00604,WO01377,T09,2025-07-18,Everything checked out; next tune-up due in the fall.
+CMT00605,WO01378,T05,2025-07-18,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00606,WO01378,T05,2025-07-18,Gate code needed; customer will leave it in the notes.
+CMT00607,WO01380,T01,2025-07-18,Thermostat battery low; replaced it at no charge.
+CMT00608,WO01380,T01,2025-07-18,Gate code needed; customer will leave it in the notes.
+CMT00609,WO01392,T07,2025-07-20,Thermostat battery low; replaced it at no charge.
+CMT00610,WO01394,T01,2025-07-20,Gate code needed; customer will leave it in the notes.
+CMT00611,WO01394,T01,2025-07-20,Noisy blower; recommended a motor check next visit.
+CMT00612,WO01395,T02,2025-07-20,Gate code needed; customer will leave it in the notes.
+CMT00613,WO01397,T10,2025-07-20,Customer asked for a quote on a new unit.
+CMT00614,WO01397,T10,2025-07-20,Thermostat battery low; replaced it at no charge.
+CMT00615,WO01399,T11,2025-07-20,Thermostat battery low; replaced it at no charge.
+CMT00616,WO01400,T05,2025-07-20,Customer wants an evening slot next time.
+CMT00617,WO01400,T05,2025-07-20,Filter was very dirty; showed the customer how to change it.
+CMT00618,WO01401,T09,2025-07-20,Customer asked for a quote on a new unit.
+CMT00619,WO01401,T09,2025-07-20,Needed a part that was not on the truck; second visit booked.
+CMT00620,WO01402,T08,2025-07-21,Unit is near the end of its life; mentioned replacement options.
+CMT00621,WO01402,T08,2025-07-21,Unit is near the end of its life; mentioned replacement options.
+CMT00622,WO01404,T05,2025-07-21,Customer was not home; neighbour let us in with their permission.
+CMT00623,WO01404,T05,2025-07-21,Filter was very dirty; showed the customer how to change it.
+CMT00624,WO01409,T12,2025-07-22,Thermostat battery low; replaced it at no charge.
+CMT00625,WO01412,T12,2025-07-22,Noisy blower; recommended a motor check next visit.
+CMT00626,WO01419,T06,2025-07-23,Customer asked for a quote on a new unit.
+CMT00627,WO01419,T06,2025-07-23,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00628,WO01420,T07,2025-07-23,Gate code needed; customer will leave it in the notes.
+CMT00629,WO01422,T12,2025-07-23,Needed a part that was not on the truck; second visit booked.
+CMT00630,WO01422,T12,2025-07-23,Customer was not home; neighbour let us in with their permission.
+CMT00631,WO01425,T07,2025-07-24,Needed a part that was not on the truck; second visit booked.
+CMT00632,WO01425,T07,2025-07-24,Needed a part that was not on the truck; second visit booked.
+CMT00633,WO01433,T12,2025-07-25,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00634,WO01434,T03,2025-07-25,Customer was not home; neighbour let us in with their permission.
+CMT00635,WO01435,T08,2025-07-26,Gate code needed; customer will leave it in the notes.
+CMT00636,WO01436,T08,2025-07-26,Customer wants an evening slot next time.
+CMT00637,WO01437,T06,2025-07-27,Unit is near the end of its life; mentioned replacement options.
+CMT00638,WO01443,T03,2025-07-28,Filter was very dirty; showed the customer how to change it.
+CMT00639,WO01450,T03,2025-07-30,Gate code needed; customer will leave it in the notes.
+CMT00640,WO01454,T01,2025-07-30,Everything checked out; next tune-up due in the fall.
+CMT00641,WO01458,T06,2025-07-31,Thermostat battery low; replaced it at no charge.
+CMT00642,WO01458,T06,2025-07-31,Customer asked for a quote on a new unit.
+CMT00643,WO01461,T11,2025-07-31,Thermostat battery low; replaced it at no charge.
+CMT00644,WO01461,T11,2025-07-31,Gate code needed; customer will leave it in the notes.
+CMT00645,WO01462,T03,2025-07-31,Needed a part that was not on the truck; second visit booked.
+CMT00646,WO01462,T03,2025-07-31,Thermostat battery low; replaced it at no charge.
+CMT00647,WO01475,T12,2025-08-02,Customer asked for a quote on a new unit.
+CMT00648,WO01477,T11,2025-08-03,Noisy blower; recommended a motor check next visit.
+CMT00649,WO01479,T01,2025-08-03,Filter was very dirty; showed the customer how to change it.
+CMT00650,WO01480,T09,2025-08-03,Noisy blower; recommended a motor check next visit.
+CMT00651,WO01482,T05,2025-08-03,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00652,WO01487,T05,2025-08-04,Customer asked for a quote on a new unit.
+CMT00653,WO01487,T05,2025-08-04,Needed a part that was not on the truck; second visit booked.
+CMT00654,WO01489,T10,2025-08-04,Noisy blower; recommended a motor check next visit.
+CMT00655,WO01490,T06,2025-08-04,Customer was not home; neighbour let us in with their permission.
+CMT00656,WO01491,T06,2025-08-04,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00657,WO01491,T06,2025-08-04,Unit is near the end of its life; mentioned replacement options.
+CMT00658,WO01495,T04,2025-08-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00659,WO01495,T04,2025-08-05,Thermostat battery low; replaced it at no charge.
+CMT00660,WO01506,T12,2025-08-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00661,WO01506,T12,2025-08-06,Thermostat battery low; replaced it at no charge.
+CMT00662,WO01509,T06,2025-08-07,Needed a part that was not on the truck; second visit booked.
+CMT00663,WO01509,T06,2025-08-07,Customer wants an evening slot next time.
+CMT00664,WO01510,T12,2025-08-07,Customer was not home; neighbour let us in with their permission.
+CMT00665,WO01512,T03,2025-08-07,Noisy blower; recommended a motor check next visit.
+CMT00666,WO01516,T07,2025-08-08,Filter was very dirty; showed the customer how to change it.
+CMT00667,WO01516,T07,2025-08-08,Thermostat battery low; replaced it at no charge.
+CMT00668,WO01519,T01,2025-08-08,Gate code needed; customer will leave it in the notes.
+CMT00669,WO01519,T01,2025-08-08,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00670,WO01520,T09,2025-08-08,Needed a part that was not on the truck; second visit booked.
+CMT00671,WO01527,T08,2025-08-09,Thermostat battery low; replaced it at no charge.
+CMT00672,WO01529,T11,2025-08-09,Unit is near the end of its life; mentioned replacement options.
+CMT00673,WO01529,T11,2025-08-09,Customer was not home; neighbour let us in with their permission.
+CMT00674,WO01530,T11,2025-08-09,Condensate line was blocked; cleared it and tested the drain.
+CMT00675,WO01530,T11,2025-08-09,Everything checked out; next tune-up due in the fall.
+CMT00676,WO01534,T09,2025-08-10,Needed a part that was not on the truck; second visit booked.
+CMT00677,WO01544,T01,2025-08-11,Filter was very dirty; showed the customer how to change it.
+CMT00678,WO01544,T01,2025-08-11,Condensate line was blocked; cleared it and tested the drain.
+CMT00679,WO01549,T07,2025-08-12,Customer asked for a quote on a new unit.
+CMT00680,WO01555,T12,2025-08-13,Noisy blower; recommended a motor check next visit.
+CMT00681,WO01555,T12,2025-08-13,Gate code needed; customer will leave it in the notes.
+CMT00682,WO01557,T05,2025-08-13,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00683,WO01557,T05,2025-08-13,Filter was very dirty; showed the customer how to change it.
+CMT00684,WO01558,T01,2025-08-13,Customer asked for a quote on a new unit.
+CMT00685,WO01561,T05,2025-08-14,Condensate line was blocked; cleared it and tested the drain.
+CMT00686,WO01561,T05,2025-08-14,Noisy blower; recommended a motor check next visit.
+CMT00687,WO01563,T09,2025-08-14,Needed a part that was not on the truck; second visit booked.
+CMT00688,WO01568,T06,2025-08-14,Customer wants an evening slot next time.
+CMT00689,WO01570,T11,2025-08-15,Customer wants an evening slot next time.
+CMT00690,WO01570,T11,2025-08-15,Customer wants an evening slot next time.
+CMT00691,WO01572,T09,2025-08-15,Unit is near the end of its life; mentioned replacement options.
+CMT00692,WO01574,T03,2025-08-15,Filter was very dirty; showed the customer how to change it.
+CMT00693,WO01577,T07,2025-08-16,Unit is near the end of its life; mentioned replacement options.
+CMT00694,WO01583,T12,2025-08-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00695,WO01587,T04,2025-08-17,Customer was not home; neighbour let us in with their permission.
+CMT00696,WO01591,T07,2025-08-18,Filter was very dirty; showed the customer how to change it.
+CMT00697,WO01591,T07,2025-08-18,Filter was very dirty; showed the customer how to change it.
+CMT00698,WO01593,T04,2025-08-18,Filter was very dirty; showed the customer how to change it.
+CMT00699,WO01601,T07,2025-08-19,Gate code needed; customer will leave it in the notes.
+CMT00700,WO01604,T06,2025-08-19,Thermostat battery low; replaced it at no charge.
+CMT00701,WO01608,T02,2025-08-20,Unit is near the end of its life; mentioned replacement options.
+CMT00702,WO01617,T04,2025-08-21,Unit is near the end of its life; mentioned replacement options.
+CMT00703,WO01618,T11,2025-08-21,Noisy blower; recommended a motor check next visit.
+CMT00704,WO01620,T01,2025-08-21,Customer wants an evening slot next time.
+CMT00705,WO01621,T03,2025-08-21,Thermostat battery low; replaced it at no charge.
+CMT00706,WO01622,T02,2025-08-21,Customer was not home; neighbour let us in with their permission.
+CMT00707,WO01623,T03,2025-08-21,Filter was very dirty; showed the customer how to change it.
+CMT00708,WO01623,T03,2025-08-21,Noisy blower; recommended a motor check next visit.
+CMT00709,WO01625,T07,2025-08-22,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00710,WO01625,T07,2025-08-22,Everything checked out; next tune-up due in the fall.
+CMT00711,WO01627,T06,2025-08-22,Condensate line was blocked; cleared it and tested the drain.
+CMT00712,WO01630,T09,2025-08-22,Noisy blower; recommended a motor check next visit.
+CMT00713,WO01635,T05,2025-08-23,Needed a part that was not on the truck; second visit booked.
+CMT00714,WO01636,T08,2025-08-23,Customer wants an evening slot next time.
+CMT00715,WO01640,T03,2025-08-24,Needed a part that was not on the truck; second visit booked.
+CMT00716,WO01642,T02,2025-08-24,Unit is near the end of its life; mentioned replacement options.
+CMT00717,WO01642,T02,2025-08-24,Everything checked out; next tune-up due in the fall.
+CMT00718,WO01654,T05,2025-08-27,Customer asked for a quote on a new unit.
+CMT00719,WO01654,T05,2025-08-27,Customer asked for a quote on a new unit.
+CMT00720,WO01655,T09,2025-08-27,Everything checked out; next tune-up due in the fall.
+CMT00721,WO01657,T06,2025-08-27,Filter was very dirty; showed the customer how to change it.
+CMT00722,WO01659,T10,2025-08-28,Noisy blower; recommended a motor check next visit.
+CMT00723,WO01660,T01,2025-08-28,Customer asked for a quote on a new unit.
+CMT00724,WO01664,T04,2025-08-29,Needed a part that was not on the truck; second visit booked.
+CMT00725,WO01668,T10,2025-08-30,Customer asked for a quote on a new unit.
+CMT00726,WO01669,T09,2025-08-31,Condensate line was blocked; cleared it and tested the drain.
+CMT00727,WO01675,T06,2025-09-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00728,WO01675,T06,2025-09-01,Everything checked out; next tune-up due in the fall.
+CMT00729,WO01676,T08,2025-09-01,Customer wants an evening slot next time.
+CMT00730,WO01676,T08,2025-09-01,Noisy blower; recommended a motor check next visit.
+CMT00731,WO01678,T01,2025-09-01,Thermostat battery low; replaced it at no charge.
+CMT00732,WO01679,T12,2025-09-02,Customer asked for a quote on a new unit.
+CMT00733,WO01682,T01,2025-09-02,Needed a part that was not on the truck; second visit booked.
+CMT00734,WO01682,T01,2025-09-02,Condensate line was blocked; cleared it and tested the drain.
+CMT00735,WO01685,T07,2025-09-02,Condensate line was blocked; cleared it and tested the drain.
+CMT00736,WO01685,T07,2025-09-02,Customer asked for a quote on a new unit.
+CMT00737,WO01688,T10,2025-09-04,Needed a part that was not on the truck; second visit booked.
+CMT00738,WO01688,T10,2025-09-04,Filter was very dirty; showed the customer how to change it.
+CMT00739,WO01689,T01,2025-09-04,Noisy blower; recommended a motor check next visit.
+CMT00740,WO01692,T07,2025-09-04,Gate code needed; customer will leave it in the notes.
+CMT00741,WO01692,T07,2025-09-04,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00742,WO01695,T01,2025-09-05,Condensate line was blocked; cleared it and tested the drain.
+CMT00743,WO01696,T07,2025-09-05,Noisy blower; recommended a motor check next visit.
+CMT00744,WO01704,T02,2025-09-06,Needed a part that was not on the truck; second visit booked.
+CMT00745,WO01704,T02,2025-09-06,Customer was not home; neighbour let us in with their permission.
+CMT00746,WO01705,T07,2025-09-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00747,WO01705,T07,2025-09-06,Thermostat battery low; replaced it at no charge.
+CMT00748,WO01708,T08,2025-09-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00749,WO01708,T08,2025-09-06,Gate code needed; customer will leave it in the notes.
+CMT00750,WO01709,T12,2025-09-06,Condensate line was blocked; cleared it and tested the drain.
+CMT00751,WO01712,T10,2025-09-07,Everything checked out; next tune-up due in the fall.
+CMT00752,WO01717,T05,2025-09-08,Customer was not home; neighbour let us in with their permission.
+CMT00753,WO01717,T05,2025-09-08,Thermostat battery low; replaced it at no charge.
+CMT00754,WO01722,T12,2025-09-09,Customer was not home; neighbour let us in with their permission.
+CMT00755,WO01723,T11,2025-09-09,Unit is near the end of its life; mentioned replacement options.
+CMT00756,WO01723,T11,2025-09-09,Customer wants an evening slot next time.
+CMT00757,WO01724,T01,2025-09-09,Customer was not home; neighbour let us in with their permission.
+CMT00758,WO01728,T08,2025-09-09,Gate code needed; customer will leave it in the notes.
+CMT00759,WO01730,T08,2025-09-10,Filter was very dirty; showed the customer how to change it.
+CMT00760,WO01730,T08,2025-09-10,Customer was not home; neighbour let us in with their permission.
+CMT00761,WO01731,T03,2025-09-10,Thermostat battery low; replaced it at no charge.
+CMT00762,WO01732,T01,2025-09-10,Customer was not home; neighbour let us in with their permission.
+CMT00763,WO01738,T01,2025-09-11,Unit is near the end of its life; mentioned replacement options.
+CMT00764,WO01739,T12,2025-09-11,Customer asked for a quote on a new unit.
+CMT00765,WO01743,T05,2025-09-11,Filter was very dirty; showed the customer how to change it.
+CMT00766,WO01748,T05,2025-09-12,Customer wants an evening slot next time.
+CMT00767,WO01748,T05,2025-09-12,Customer wants an evening slot next time.
+CMT00768,WO01749,T09,2025-09-12,Customer wants an evening slot next time.
+CMT00769,WO01751,T12,2025-09-12,Noisy blower; recommended a motor check next visit.
+CMT00770,WO01752,T03,2025-09-13,Everything checked out; next tune-up due in the fall.
+CMT00771,WO01756,T09,2025-09-13,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00772,WO01756,T09,2025-09-13,Gate code needed; customer will leave it in the notes.
+CMT00773,WO01758,T11,2025-09-13,Everything checked out; next tune-up due in the fall.
+CMT00774,WO01758,T11,2025-09-13,Condensate line was blocked; cleared it and tested the drain.
+CMT00775,WO01760,T06,2025-09-14,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00776,WO01760,T06,2025-09-14,Needed a part that was not on the truck; second visit booked.
+CMT00777,WO01761,T07,2025-09-14,Customer asked for a quote on a new unit.
+CMT00778,WO01763,T06,2025-09-14,Needed a part that was not on the truck; second visit booked.
+CMT00779,WO01765,T01,2025-09-15,Needed a part that was not on the truck; second visit booked.
+CMT00780,WO01767,T11,2025-09-15,Customer was not home; neighbour let us in with their permission.
+CMT00781,WO01767,T11,2025-09-15,Noisy blower; recommended a motor check next visit.
+CMT00782,WO01770,T12,2025-09-15,Needed a part that was not on the truck; second visit booked.
+CMT00783,WO01770,T12,2025-09-15,Condensate line was blocked; cleared it and tested the drain.
+CMT00784,WO01771,T12,2025-09-15,Noisy blower; recommended a motor check next visit.
+CMT00785,WO01772,T07,2025-09-15,Needed a part that was not on the truck; second visit booked.
+CMT00786,WO01772,T07,2025-09-15,Everything checked out; next tune-up due in the fall.
+CMT00787,WO01774,T02,2025-09-16,Everything checked out; next tune-up due in the fall.
+CMT00788,WO01776,T09,2025-09-16,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00789,WO01776,T09,2025-09-16,Condensate line was blocked; cleared it and tested the drain.
+CMT00790,WO01777,T01,2025-09-16,Customer wants an evening slot next time.
+CMT00791,WO01778,T03,2025-09-17,Needed a part that was not on the truck; second visit booked.
+CMT00792,WO01778,T03,2025-09-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00793,WO01782,T02,2025-09-18,Needed a part that was not on the truck; second visit booked.
+CMT00794,WO01782,T02,2025-09-18,Unit is near the end of its life; mentioned replacement options.
+CMT00795,WO01783,T01,2025-09-18,Filter was very dirty; showed the customer how to change it.
+CMT00796,WO01784,T10,2025-09-18,Thermostat battery low; replaced it at no charge.
+CMT00797,WO01784,T10,2025-09-18,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00798,WO01789,T01,2025-09-19,Filter was very dirty; showed the customer how to change it.
+CMT00799,WO01790,T11,2025-09-19,Customer asked for a quote on a new unit.
+CMT00800,WO01792,T09,2025-09-19,Everything checked out; next tune-up due in the fall.
+CMT00801,WO01799,T02,2025-09-21,Customer wants an evening slot next time.
+CMT00802,WO01800,T04,2025-09-21,Noisy blower; recommended a motor check next visit.
+CMT00803,WO01801,T02,2025-09-21,Everything checked out; next tune-up due in the fall.
+CMT00804,WO01801,T02,2025-09-21,Customer asked for a quote on a new unit.
+CMT00805,WO01804,T02,2025-09-22,Everything checked out; next tune-up due in the fall.
+CMT00806,WO01809,T08,2025-09-23,Needed a part that was not on the truck; second visit booked.
+CMT00807,WO01810,T04,2025-09-23,Unit is near the end of its life; mentioned replacement options.
+CMT00808,WO01815,T04,2025-09-24,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00809,WO01820,T08,2025-09-25,Unit is near the end of its life; mentioned replacement options.
+CMT00810,WO01823,T09,2025-09-25,Unit is near the end of its life; mentioned replacement options.
+CMT00811,WO01824,T03,2025-09-25,Customer wants an evening slot next time.
+CMT00812,WO01824,T03,2025-09-25,Customer wants an evening slot next time.
+CMT00813,WO01826,T07,2025-09-26,Noisy blower; recommended a motor check next visit.
+CMT00814,WO01826,T07,2025-09-26,Customer was not home; neighbour let us in with their permission.
+CMT00815,WO01828,T03,2025-09-26,Customer asked for a quote on a new unit.
+CMT00816,WO01828,T03,2025-09-26,Gate code needed; customer will leave it in the notes.
+CMT00817,WO01830,T07,2025-09-26,Needed a part that was not on the truck; second visit booked.
+CMT00818,WO01831,T01,2025-09-27,Needed a part that was not on the truck; second visit booked.
+CMT00819,WO01831,T01,2025-09-27,Customer wants an evening slot next time.
+CMT00820,WO01835,T03,2025-09-28,Needed a part that was not on the truck; second visit booked.
+CMT00821,WO01839,T02,2025-09-28,Filter was very dirty; showed the customer how to change it.
+CMT00822,WO01842,T01,2025-09-28,Noisy blower; recommended a motor check next visit.
+CMT00823,WO01842,T01,2025-09-28,Everything checked out; next tune-up due in the fall.
+CMT00824,WO01843,T07,2025-09-28,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00825,WO01845,T07,2025-09-29,Noisy blower; recommended a motor check next visit.
+CMT00826,WO01846,T02,2025-09-29,Customer was not home; neighbour let us in with their permission.
+CMT00827,WO01846,T02,2025-09-29,Unit is near the end of its life; mentioned replacement options.
+CMT00828,WO01848,T07,2025-09-29,Customer asked for a quote on a new unit.
+CMT00829,WO01852,T12,2025-09-30,Everything checked out; next tune-up due in the fall.
+CMT00830,WO01856,T09,2025-09-30,Customer was not home; neighbour let us in with their permission.
+CMT00831,WO01856,T09,2025-09-30,Customer asked for a quote on a new unit.
+CMT00832,WO01858,T08,2025-09-30,Needed a part that was not on the truck; second visit booked.
+CMT00833,WO01860,T10,2025-10-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00834,WO01861,T04,2025-10-01,Unit is near the end of its life; mentioned replacement options.
+CMT00835,WO01861,T04,2025-10-01,Everything checked out; next tune-up due in the fall.
+CMT00836,WO01864,T04,2025-10-01,Customer wants an evening slot next time.
+CMT00837,WO01864,T04,2025-10-01,Unit is near the end of its life; mentioned replacement options.
+CMT00838,WO01868,T04,2025-10-02,Gate code needed; customer will leave it in the notes.
+CMT00839,WO01879,T05,2025-10-04,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00840,WO01884,T12,2025-10-05,Filter was very dirty; showed the customer how to change it.
+CMT00841,WO01885,T07,2025-10-05,Customer asked for a quote on a new unit.
+CMT00842,WO01888,T04,2025-10-05,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00843,WO01888,T04,2025-10-05,Condensate line was blocked; cleared it and tested the drain.
+CMT00844,WO01889,T04,2025-10-05,Everything checked out; next tune-up due in the fall.
+CMT00845,WO01892,T04,2025-10-06,Thermostat battery low; replaced it at no charge.
+CMT00846,WO01892,T04,2025-10-06,Everything checked out; next tune-up due in the fall.
+CMT00847,WO01894,T02,2025-10-06,Thermostat battery low; replaced it at no charge.
+CMT00848,WO01895,T11,2025-10-06,Thermostat battery low; replaced it at no charge.
+CMT00849,WO01901,T01,2025-10-06,Customer was not home; neighbour let us in with their permission.
+CMT00850,WO01901,T01,2025-10-06,Unit is near the end of its life; mentioned replacement options.
+CMT00851,WO01902,T07,2025-10-06,Customer asked for a quote on a new unit.
+CMT00852,WO01903,T05,2025-10-07,Customer wants an evening slot next time.
+CMT00853,WO01904,T04,2025-10-07,Everything checked out; next tune-up due in the fall.
+CMT00854,WO01904,T04,2025-10-07,Customer asked for a quote on a new unit.
+CMT00855,WO01905,T06,2025-10-07,Needed a part that was not on the truck; second visit booked.
+CMT00856,WO01908,T02,2025-10-08,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00857,WO01909,T12,2025-10-08,Customer wants an evening slot next time.
+CMT00858,WO01911,T03,2025-10-08,Customer asked for a quote on a new unit.
+CMT00859,WO01913,T03,2025-10-08,Gate code needed; customer will leave it in the notes.
+CMT00860,WO01913,T03,2025-10-08,Thermostat battery low; replaced it at no charge.
+CMT00861,WO01915,T01,2025-10-08,Customer was not home; neighbour let us in with their permission.
+CMT00862,WO01917,T03,2025-10-09,Customer asked for a quote on a new unit.
+CMT00863,WO01921,T03,2025-10-09,Thermostat battery low; replaced it at no charge.
+CMT00864,WO01923,T06,2025-10-09,Everything checked out; next tune-up due in the fall.
+CMT00865,WO01923,T06,2025-10-09,Filter was very dirty; showed the customer how to change it.
+CMT00866,WO01928,T05,2025-10-09,Needed a part that was not on the truck; second visit booked.
+CMT00867,WO01928,T05,2025-10-09,Customer asked for a quote on a new unit.
+CMT00868,WO01930,T09,2025-10-10,Noisy blower; recommended a motor check next visit.
+CMT00869,WO01930,T09,2025-10-10,Customer wants an evening slot next time.
+CMT00870,WO01932,T05,2025-10-10,Customer was not home; neighbour let us in with their permission.
+CMT00871,WO01935,T06,2025-10-10,Customer was not home; neighbour let us in with their permission.
+CMT00872,WO01937,T01,2025-10-10,Noisy blower; recommended a motor check next visit.
+CMT00873,WO01939,T06,2025-10-10,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00874,WO01939,T06,2025-10-10,Noisy blower; recommended a motor check next visit.
+CMT00875,WO01945,T11,2025-10-11,Thermostat battery low; replaced it at no charge.
+CMT00876,WO01950,T07,2025-10-11,Everything checked out; next tune-up due in the fall.
+CMT00877,WO01950,T07,2025-10-11,Noisy blower; recommended a motor check next visit.
+CMT00878,WO01951,T11,2025-10-11,Condensate line was blocked; cleared it and tested the drain.
+CMT00879,WO01955,T07,2025-10-12,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00880,WO01958,T12,2025-10-12,Condensate line was blocked; cleared it and tested the drain.
+CMT00881,WO01958,T12,2025-10-12,Unit is near the end of its life; mentioned replacement options.
+CMT00882,WO01961,T03,2025-10-13,Condensate line was blocked; cleared it and tested the drain.
+CMT00883,WO01961,T03,2025-10-13,Thermostat battery low; replaced it at no charge.
+CMT00884,WO01964,T02,2025-10-13,Condensate line was blocked; cleared it and tested the drain.
+CMT00885,WO01966,T04,2025-10-14,Unit is near the end of its life; mentioned replacement options.
+CMT00886,WO01975,T03,2025-10-15,Condensate line was blocked; cleared it and tested the drain.
+CMT00887,WO01982,T11,2025-10-16,Everything checked out; next tune-up due in the fall.
+CMT00888,WO01984,T09,2025-10-16,Customer asked for a quote on a new unit.
+CMT00889,WO01984,T09,2025-10-16,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00890,WO01985,T05,2025-10-16,Noisy blower; recommended a motor check next visit.
+CMT00891,WO01995,T02,2025-10-18,Needed a part that was not on the truck; second visit booked.
+CMT00892,WO01997,T01,2025-10-18,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00893,WO01997,T01,2025-10-18,Customer asked for a quote on a new unit.
+CMT00894,WO01998,T07,2025-10-19,Thermostat battery low; replaced it at no charge.
+CMT00895,WO01998,T07,2025-10-19,Customer asked for a quote on a new unit.
+CMT00896,WO02001,T11,2025-10-19,Needed a part that was not on the truck; second visit booked.
+CMT00897,WO02003,T02,2025-10-20,Customer asked for a quote on a new unit.
+CMT00898,WO02008,T11,2025-10-21,Unit is near the end of its life; mentioned replacement options.
+CMT00899,WO02010,T10,2025-10-21,Customer asked for a quote on a new unit.
+CMT00900,WO02010,T10,2025-10-21,Condensate line was blocked; cleared it and tested the drain.
+CMT00901,WO02012,T06,2025-10-21,Needed a part that was not on the truck; second visit booked.
+CMT00902,WO02012,T06,2025-10-21,Customer asked for a quote on a new unit.
+CMT00903,WO02014,T04,2025-10-22,Customer was not home; neighbour let us in with their permission.
+CMT00904,WO02014,T04,2025-10-22,Customer asked for a quote on a new unit.
+CMT00905,WO02015,T08,2025-10-22,Filter was very dirty; showed the customer how to change it.
+CMT00906,WO02017,T12,2025-10-22,Filter was very dirty; showed the customer how to change it.
+CMT00907,WO02019,T11,2025-10-22,Customer wants an evening slot next time.
+CMT00908,WO02020,T06,2025-10-22,Gate code needed; customer will leave it in the notes.
+CMT00909,WO02021,T05,2025-10-23,Needed a part that was not on the truck; second visit booked.
+CMT00910,WO02022,T08,2025-10-23,Customer wants an evening slot next time.
+CMT00911,WO02022,T08,2025-10-23,Needed a part that was not on the truck; second visit booked.
+CMT00912,WO02024,T01,2025-10-23,Filter was very dirty; showed the customer how to change it.
+CMT00913,WO02026,T11,2025-10-23,Unit is near the end of its life; mentioned replacement options.
+CMT00914,WO02030,T10,2025-10-24,Condensate line was blocked; cleared it and tested the drain.
+CMT00915,WO02032,T09,2025-10-24,Customer was not home; neighbour let us in with their permission.
+CMT00916,WO02032,T09,2025-10-24,Gate code needed; customer will leave it in the notes.
+CMT00917,WO02034,T03,2025-10-24,Noisy blower; recommended a motor check next visit.
+CMT00918,WO02036,T05,2025-10-25,Customer wants an evening slot next time.
+CMT00919,WO02036,T05,2025-10-25,Unit is near the end of its life; mentioned replacement options.
+CMT00920,WO02038,T03,2025-10-25,Noisy blower; recommended a motor check next visit.
+CMT00921,WO02040,T12,2025-10-25,Everything checked out; next tune-up due in the fall.
+CMT00922,WO02043,T11,2025-10-26,Customer wants an evening slot next time.
+CMT00923,WO02044,T10,2025-10-26,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00924,WO02044,T10,2025-10-26,Customer wants an evening slot next time.
+CMT00925,WO02047,T04,2025-10-26,Unit is near the end of its life; mentioned replacement options.
+CMT00926,WO02048,T05,2025-10-27,Needed a part that was not on the truck; second visit booked.
+CMT00927,WO02048,T05,2025-10-27,Condensate line was blocked; cleared it and tested the drain.
+CMT00928,WO02055,T05,2025-10-28,Customer asked for a quote on a new unit.
+CMT00929,WO02057,T12,2025-10-29,Thermostat battery low; replaced it at no charge.
+CMT00930,WO02058,T03,2025-10-29,Noisy blower; recommended a motor check next visit.
+CMT00931,WO02068,T05,2025-10-30,Noisy blower; recommended a motor check next visit.
+CMT00932,WO02069,T03,2025-10-31,Gate code needed; customer will leave it in the notes.
+CMT00933,WO02073,T05,2025-10-31,Noisy blower; recommended a motor check next visit.
+CMT00934,WO02074,T04,2025-10-31,Everything checked out; next tune-up due in the fall.
+CMT00935,WO02075,T12,2025-11-01,Customer asked for a quote on a new unit.
+CMT00936,WO02077,T05,2025-11-01,Unit is near the end of its life; mentioned replacement options.
+CMT00937,WO02077,T05,2025-11-01,Condensate line was blocked; cleared it and tested the drain.
+CMT00938,WO02080,T09,2025-11-01,Thermostat battery low; replaced it at no charge.
+CMT00939,WO02084,T06,2025-11-01,Needed a part that was not on the truck; second visit booked.
+CMT00940,WO02093,T04,2025-11-03,Unit is near the end of its life; mentioned replacement options.
+CMT00941,WO02095,T07,2025-11-03,Customer was not home; neighbour let us in with their permission.
+CMT00942,WO02102,T01,2025-11-05,Everything checked out; next tune-up due in the fall.
+CMT00943,WO02105,T01,2025-11-05,Unit is near the end of its life; mentioned replacement options.
+CMT00944,WO02105,T01,2025-11-05,Everything checked out; next tune-up due in the fall.
+CMT00945,WO02107,T12,2025-11-05,Unit is near the end of its life; mentioned replacement options.
+CMT00946,WO02109,T11,2025-11-05,Noisy blower; recommended a motor check next visit.
+CMT00947,WO02113,T12,2025-11-06,Customer asked for a quote on a new unit.
+CMT00948,WO02115,T06,2025-11-06,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00949,WO02117,T05,2025-11-07,Thermostat battery low; replaced it at no charge.
+CMT00950,WO02118,T09,2025-11-07,Customer wants an evening slot next time.
+CMT00951,WO02118,T09,2025-11-07,Filter was very dirty; showed the customer how to change it.
+CMT00952,WO02121,T09,2025-11-07,Thermostat battery low; replaced it at no charge.
+CMT00953,WO02122,T01,2025-11-08,Customer wants an evening slot next time.
+CMT00954,WO02124,T12,2025-11-08,Customer wants an evening slot next time.
+CMT00955,WO02127,T01,2025-11-09,Gate code needed; customer will leave it in the notes.
+CMT00956,WO02128,T01,2025-11-09,Customer was not home; neighbour let us in with their permission.
+CMT00957,WO02131,T02,2025-11-09,Customer wants an evening slot next time.
+CMT00958,WO02131,T02,2025-11-09,Condensate line was blocked; cleared it and tested the drain.
+CMT00959,WO02132,T10,2025-11-10,Customer asked for a quote on a new unit.
+CMT00960,WO02133,T04,2025-11-10,Noisy blower; recommended a motor check next visit.
+CMT00961,WO02140,T09,2025-11-12,Everything checked out; next tune-up due in the fall.
+CMT00962,WO02150,T06,2025-11-13,Noisy blower; recommended a motor check next visit.
+CMT00963,WO02157,T11,2025-11-14,Thermostat battery low; replaced it at no charge.
+CMT00964,WO02159,T04,2025-11-16,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00965,WO02160,T02,2025-11-16,Everything checked out; next tune-up due in the fall.
+CMT00966,WO02160,T02,2025-11-16,Unit is near the end of its life; mentioned replacement options.
+CMT00967,WO02164,T08,2025-11-16,Gate code needed; customer will leave it in the notes.
+CMT00968,WO02171,T11,2025-11-17,Customer was not home; neighbour let us in with their permission.
+CMT00969,WO02171,T11,2025-11-17,Needed a part that was not on the truck; second visit booked.
+CMT00970,WO02172,T10,2025-11-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00971,WO02173,T07,2025-11-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00972,WO02173,T07,2025-11-17,Gate code needed; customer will leave it in the notes.
+CMT00973,WO02175,T09,2025-11-17,Gate code needed; customer will leave it in the notes.
+CMT00974,WO02175,T09,2025-11-17,Filter was very dirty; showed the customer how to change it.
+CMT00975,WO02177,T11,2025-11-17,Everything checked out; next tune-up due in the fall.
+CMT00976,WO02177,T11,2025-11-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00977,WO02178,T12,2025-11-17,Everything checked out; next tune-up due in the fall.
+CMT00978,WO02185,T08,2025-11-19,Thermostat battery low; replaced it at no charge.
+CMT00979,WO02185,T08,2025-11-19,Everything checked out; next tune-up due in the fall.
+CMT00980,WO02186,T10,2025-11-19,Needed a part that was not on the truck; second visit booked.
+CMT00981,WO02187,T09,2025-11-20,Gate code needed; customer will leave it in the notes.
+CMT00982,WO02187,T09,2025-11-20,Needed a part that was not on the truck; second visit booked.
+CMT00983,WO02188,T03,2025-11-20,Filter was very dirty; showed the customer how to change it.
+CMT00984,WO02188,T03,2025-11-20,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00985,WO02189,T03,2025-11-20,Found a small refrigerant leak; told the customer the cost to repair.
+CMT00986,WO02189,T03,2025-11-20,Filter was very dirty; showed the customer how to change it.
+CMT00987,WO02191,T08,2025-11-21,Needed a part that was not on the truck; second visit booked.
+CMT00988,WO02191,T08,2025-11-21,Thermostat battery low; replaced it at no charge.
+CMT00989,WO02193,T10,2025-11-21,Everything checked out; next tune-up due in the fall.
+CMT00990,WO02195,T04,2025-11-21,Customer was not home; neighbour let us in with their permission.
+CMT00991,WO02198,T01,2025-11-22,Customer was not home; neighbour let us in with their permission.
+CMT00992,WO02198,T01,2025-11-22,Noisy blower; recommended a motor check next visit.
+CMT00993,WO02199,T12,2025-11-22,Needed a part that was not on the truck; second visit booked.
+CMT00994,WO02209,T07,2025-11-24,Gate code needed; customer will leave it in the notes.
+CMT00995,WO02209,T07,2025-11-24,Condensate line was blocked; cleared it and tested the drain.
+CMT00996,WO02211,T09,2025-11-24,Needed a part that was not on the truck; second visit booked.
+CMT00997,WO02213,T05,2025-11-24,Needed a part that was not on the truck; second visit booked.
+CMT00998,WO02214,T01,2025-11-24,Condensate line was blocked; cleared it and tested the drain.
+CMT00999,WO02220,T07,2025-11-25,Everything checked out; next tune-up due in the fall.
+CMT01000,WO02224,T12,2025-11-26,Needed a part that was not on the truck; second visit booked.
+CMT01001,WO02224,T12,2025-11-26,Gate code needed; customer will leave it in the notes.
+CMT01002,WO02225,T10,2025-11-26,Thermostat battery low; replaced it at no charge.
+CMT01003,WO02227,T08,2025-11-26,Noisy blower; recommended a motor check next visit.
+CMT01004,WO02227,T08,2025-11-26,Customer was not home; neighbour let us in with their permission.
+CMT01005,WO02229,T03,2025-11-27,Needed a part that was not on the truck; second visit booked.
+CMT01006,WO02231,T03,2025-11-27,Unit is near the end of its life; mentioned replacement options.
+CMT01007,WO02235,T02,2025-11-28,Found a small refrigerant leak; told the customer the cost to repair.
+CMT01008,WO02235,T02,2025-11-28,Customer asked for a quote on a new unit.
+CMT01009,WO02237,T09,2025-11-28,Customer asked for a quote on a new unit.
+CMT01010,WO02239,T01,2025-11-28,Noisy blower; recommended a motor check next visit.
+CMT01011,WO02241,T08,2025-11-28,Customer asked for a quote on a new unit.
+CMT01012,WO02248,T09,2025-11-30,Customer wants an evening slot next time.
+CMT01013,WO02248,T09,2025-11-30,Noisy blower; recommended a motor check next visit.
+CMT01014,WO02250,T03,2025-11-30,Noisy blower; recommended a motor check next visit.
+CMT01015,WO02250,T03,2025-11-30,Needed a part that was not on the truck; second visit booked.
+CMT01016,WO02252,T05,2025-11-30,Everything checked out; next tune-up due in the fall.
+CMT01017,WO02254,T11,2025-12-01,Everything checked out; next tune-up due in the fall.
+CMT01018,WO02257,T12,2025-12-01,Thermostat battery low; replaced it at no charge.
+CMT01019,WO02269,T12,2025-12-03,Customer asked for a quote on a new unit.
+CMT01020,WO02273,T10,2025-12-04,Condensate line was blocked; cleared it and tested the drain.
+CMT01021,WO02273,T10,2025-12-04,Customer wants an evening slot next time.
+CMT01022,WO02282,T12,2025-12-05,Gate code needed; customer will leave it in the notes.
+CMT01023,WO02283,T09,2025-12-05,Gate code needed; customer will leave it in the notes.
+CMT01024,WO02283,T09,2025-12-05,Customer was not home; neighbour let us in with their permission.
+CMT01025,WO02284,T01,2025-12-05,Customer wants an evening slot next time.
+CMT01026,WO02285,T04,2025-12-05,Noisy blower; recommended a motor check next visit.
+CMT01027,WO02287,T06,2025-12-05,Filter was very dirty; showed the customer how to change it.
+CMT01028,WO02294,T05,2025-12-06,Noisy blower; recommended a motor check next visit.
+CMT01029,WO02297,T10,2025-12-07,Thermostat battery low; replaced it at no charge.
+CMT01030,WO02298,T10,2025-12-07,Needed a part that was not on the truck; second visit booked.
+CMT01031,WO02299,T03,2025-12-07,Unit is near the end of its life; mentioned replacement options.
+CMT01032,WO02302,T09,2025-12-07,Everything checked out; next tune-up due in the fall.
+CMT01033,WO02303,T11,2025-12-08,Customer was not home; neighbour let us in with their permission.
+CMT01034,WO02305,T02,2025-12-08,Customer was not home; neighbour let us in with their permission.
+CMT01035,WO02306,T05,2025-12-08,Customer was not home; neighbour let us in with their permission.
+CMT01036,WO02306,T05,2025-12-08,Customer asked for a quote on a new unit.
+CMT01037,WO02311,T04,2025-12-09,Customer was not home; neighbour let us in with their permission.
+CMT01038,WO02311,T04,2025-12-09,Condensate line was blocked; cleared it and tested the drain.
+CMT01039,WO02312,T09,2025-12-09,Everything checked out; next tune-up due in the fall.
+CMT01040,WO02317,T10,2025-12-10,Found a small refrigerant leak; told the customer the cost to repair.
+CMT01041,WO02323,T05,2025-12-12,Noisy blower; recommended a motor check next visit.
+CMT01042,WO02323,T05,2025-12-12,Gate code needed; customer will leave it in the notes.
+CMT01043,WO02324,T10,2025-12-12,Thermostat battery low; replaced it at no charge.
+CMT01044,WO02324,T10,2025-12-12,Needed a part that was not on the truck; second visit booked.
+CMT01045,WO02328,T01,2025-12-13,Everything checked out; next tune-up due in the fall.
+CMT01046,WO02329,T10,2025-12-13,Customer asked for a quote on a new unit.
+CMT01047,WO02336,T04,2025-12-13,Needed a part that was not on the truck; second visit booked.
+CMT01048,WO02341,T12,2025-12-14,Condensate line was blocked; cleared it and tested the drain.
+CMT01049,WO02341,T12,2025-12-14,Unit is near the end of its life; mentioned replacement options.
+CMT01050,WO02342,T01,2025-12-15,Thermostat battery low; replaced it at no charge.
+CMT01051,WO02342,T01,2025-12-15,Needed a part that was not on the truck; second visit booked.
+CMT01052,WO02344,T12,2025-12-15,Customer wants an evening slot next time.
+CMT01053,WO02349,T04,2025-12-16,Customer asked for a quote on a new unit.
+CMT01054,WO02349,T04,2025-12-16,Customer wants an evening slot next time.
+CMT01055,WO02350,T08,2025-12-16,Filter was very dirty; showed the customer how to change it.
+CMT01056,WO02353,T02,2025-12-17,Found a small refrigerant leak; told the customer the cost to repair.
+CMT01057,WO02355,T06,2025-12-17,Everything checked out; next tune-up due in the fall.
+CMT01058,WO02356,T09,2025-12-17,Condensate line was blocked; cleared it and tested the drain.
+CMT01059,WO02364,T06,2025-12-18,Everything checked out; next tune-up due in the fall.
+CMT01060,WO02364,T06,2025-12-18,Gate code needed; customer will leave it in the notes.
+CMT01061,WO02366,T10,2025-12-19,Unit is near the end of its life; mentioned replacement options.
+CMT01062,WO02367,T08,2025-12-19,Condensate line was blocked; cleared it and tested the drain.
+CMT01063,WO02367,T08,2025-12-19,Noisy blower; recommended a motor check next visit.
+CMT01064,WO02368,T08,2025-12-19,Customer asked for a quote on a new unit.
+CMT01065,WO02368,T08,2025-12-19,Customer was not home; neighbour let us in with their permission.
+CMT01066,WO02371,T10,2025-12-20,Everything checked out; next tune-up due in the fall.
+CMT01067,WO02373,T08,2025-12-20,Unit is near the end of its life; mentioned replacement options.
+CMT01068,WO02374,T12,2025-12-20,Customer wants an evening slot next time.
+CMT01069,WO02375,T09,2025-12-20,Condensate line was blocked; cleared it and tested the drain.
+CMT01070,WO02378,T11,2025-12-21,Gate code needed; customer will leave it in the notes.
+CMT01071,WO02378,T11,2025-12-21,Unit is near the end of its life; mentioned replacement options.
+CMT01072,WO02379,T11,2025-12-21,Found a small refrigerant leak; told the customer the cost to repair.
+CMT01073,WO02383,T08,2025-12-21,Condensate line was blocked; cleared it and tested the drain.
+CMT01074,WO02389,T12,2025-12-23,Customer was not home; neighbour let us in with their permission.
+CMT01075,WO02390,T11,2025-12-23,Thermostat battery low; replaced it at no charge.
+CMT01076,WO02390,T11,2025-12-23,Everything checked out; next tune-up due in the fall.
+CMT01077,WO02394,T09,2025-12-23,Everything checked out; next tune-up due in the fall.
+CMT01078,WO02395,T07,2025-12-23,Unit is near the end of its life; mentioned replacement options.
+CMT01079,WO02396,T12,2025-12-24,Everything checked out; next tune-up due in the fall.
+CMT01080,WO02401,T06,2025-12-25,Customer asked for a quote on a new unit.
+CMT01081,WO02404,T08,2025-12-25,Customer asked for a quote on a new unit.
+CMT01082,WO02410,T06,2025-12-25,Thermostat battery low; replaced it at no charge.
+CMT01083,WO02410,T06,2025-12-25,Gate code needed; customer will leave it in the notes.
+CMT01084,WO02415,T12,2025-12-26,Filter was very dirty; showed the customer how to change it.
+CMT01085,WO02415,T12,2025-12-26,Needed a part that was not on the truck; second visit booked.
+CMT01086,WO02424,T08,2025-12-28,Found a small refrigerant leak; told the customer the cost to repair.
+CMT01087,WO02424,T08,2025-12-28,Customer wants an evening slot next time.
+CMT01088,WO02426,T12,2025-12-28,Noisy blower; recommended a motor check next visit.
+CMT01089,WO02426,T12,2025-12-28,Noisy blower; recommended a motor check next visit.
+CMT01090,WO02440,T04,2025-12-30,Condensate line was blocked; cleared it and tested the drain.
+CMT01091,WO02440,T04,2025-12-30,Condensate line was blocked; cleared it and tested the drain.

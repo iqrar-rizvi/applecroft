@@ -1,0 +1,141 @@
+Discount,Job,Customer,Reason,List price ($),Discount ($),Percent (%)
+DSC0001,WO00002,Pine Apartments,Goodwill,500.53,25.03,5.0
+DSC0002,WO00021,Granite Dental Office,Goodwill,1078.1,107.81,10.0
+DSC0003,WO00031,Wes Cardinal,Price match,674.62,33.73,5.0
+DSC0004,WO00064,Birch Hardware Store,Goodwill,1296.48,64.82,5.0
+DSC0005,WO00074,Cedar Seniors Residence,Loyalty discount,1187.96,59.4,5.0
+DSC0006,WO00103,Pine Restaurant,Loyalty discount,10288.34,1028.83,10.0
+DSC0007,WO00115,Orchard Restaurant,Loyalty discount,403.76,60.56,15.0
+DSC0008,WO00133,Orchard Daycare,Price match,941.23,47.06,5.0
+DSC0009,WO00138,Birch Apartments,Seasonal promotion,876.48,131.47,15.0
+DSC0010,WO00148,Ridge Warehouse,Loyalty discount,952.55,142.88,15.0
+DSC0011,WO00174,Quarry Warehouse,Goodwill,1466.96,220.04,15.0
+DSC0012,WO00212,Birch School Annex,Price match,1075.09,161.26,15.0
+DSC0013,WO00219,Pine Seniors Residence,Price match,1066.41,159.96,15.0
+DSC0014,WO00224,Ridge Warehouse,Price match,1140.34,114.03,10.0
+DSC0015,WO00284,Mill School Annex,Price match,924.26,138.64,15.0
+DSC0016,WO00299,Heron Bakery,Price match,634.2,95.13,15.0
+DSC0017,WO00327,Heron Bakery,Goodwill,11765.36,588.27,5.0
+DSC0018,WO00345,Ridge Warehouse,Price match,770.31,38.52,5.0
+DSC0019,WO00346,Orchard Restaurant,Goodwill,510.14,51.01,10.0
+DSC0020,WO00351,Bayview Church Hall,Goodwill,7652.5,765.25,10.0
+DSC0021,WO00393,Quarry Warehouse,Price match,13516.03,675.8,5.0
+DSC0022,WO00403,Mill Church Hall,Loyalty discount,1032.87,103.29,10.0
+DSC0023,WO00406,Quarry Warehouse,Price match,517.33,51.73,10.0
+DSC0024,WO00409,Pine Restaurant,Loyalty discount,842.77,84.28,10.0
+DSC0025,WO00418,Mill Church Hall,Goodwill,727.5,72.75,10.0
+DSC0026,WO00425,Granite Hardware Store,Price match,1214.02,60.7,5.0
+DSC0027,WO00434,Mill Hardware Store,Price match,1119.79,167.97,15.0
+DSC0028,WO00443,Mill School Annex,Loyalty discount,1366.41,204.96,15.0
+DSC0029,WO00446,Heron Office Block,Loyalty discount,579.34,57.93,10.0
+DSC0030,WO00456,Pine Warehouse,Seasonal promotion,2005.94,100.3,5.0
+DSC0031,WO00469,Quarry Warehouse,Loyalty discount,4212.24,421.22,10.0
+DSC0032,WO00483,Maple Seniors Residence,Goodwill,560.08,84.01,15.0
+DSC0033,WO00486,Pine Seniors Residence,Goodwill,1506.16,225.92,15.0
+DSC0034,WO00500,Mill Hardware Store,Loyalty discount,8739.46,1310.92,15.0
+DSC0035,WO00501,Granite Hardware Store,Goodwill,1441.46,216.22,15.0
+DSC0036,WO00509,Quarry Seniors Residence,Seasonal promotion,676.79,101.52,15.0
+DSC0037,WO00518,Harbour Hardware Store,Price match,767.96,38.4,5.0
+DSC0038,WO00536,Quarry Warehouse,Seasonal promotion,790.84,79.08,10.0
+DSC0039,WO00543,Birch School Annex,Goodwill,904.98,135.75,15.0
+DSC0040,WO00593,Harbour Hardware Store,Goodwill,1246.18,124.62,10.0
+DSC0041,WO00603,Heron Bakery,Price match,850.08,42.5,5.0
+DSC0042,WO00616,Vera Bishop,Seasonal promotion,5886.94,294.35,5.0
+DSC0043,WO00628,Orchard Hardware Store,Loyalty discount,2318.34,347.75,15.0
+DSC0044,WO00630,Olivia Abbott,Goodwill,1510.72,151.07,10.0
+DSC0045,WO00654,Pine Restaurant,Goodwill,1083.2,54.16,5.0
+DSC0046,WO00684,Ridge Dental Office,Price match,1256.49,62.82,5.0
+DSC0047,WO00689,Pine Daycare,Loyalty discount,720.95,36.05,5.0
+DSC0048,WO00732,Ridge Hardware Store,Seasonal promotion,707.52,35.38,5.0
+DSC0049,WO00742,Cedar Hardware Store,Loyalty discount,691.43,69.14,10.0
+DSC0050,WO00751,Harbour Warehouse,Goodwill,1616.6,161.66,10.0
+DSC0051,WO00766,Birch School Annex,Loyalty discount,1642.91,82.15,5.0
+DSC0052,WO00820,Bayview Seniors Residence,Goodwill,1451.99,145.2,10.0
+DSC0053,WO00850,Quarry Warehouse,Goodwill,2051.14,205.11,10.0
+DSC0054,WO00864,Harbour Warehouse,Price match,543.39,27.17,5.0
+DSC0055,WO00865,Cedar Daycare,Seasonal promotion,540.96,81.14,15.0
+DSC0056,WO00904,Elm Seniors Residence,Seasonal promotion,1138.33,113.83,10.0
+DSC0057,WO00910,Mill Dental Office,Goodwill,843.59,42.18,5.0
+DSC0058,WO00918,Mill School Annex,Price match,938.52,140.78,15.0
+DSC0059,WO00966,Heron Hardware Store,Price match,601.41,30.07,5.0
+DSC0060,WO00973,Ridge Medical Clinic,Loyalty discount,917.96,137.69,15.0
+DSC0061,WO01035,Sam Quigley,Price match,691.22,69.12,10.0
+DSC0062,WO01057,Station School Annex,Goodwill,631.07,63.11,10.0
+DSC0063,WO01058,Birch School Annex,Loyalty discount,512.43,51.24,10.0
+DSC0064,WO01064,Cedar Daycare,Goodwill,600.6,60.06,10.0
+DSC0065,WO01074,Pine Seniors Residence,Loyalty discount,1462.75,73.14,5.0
+DSC0066,WO01104,Fairway Warehouse,Price match,1262.58,126.26,10.0
+DSC0067,WO01123,Bayview Seniors Residence,Price match,558.02,83.7,15.0
+DSC0068,WO01157,Station School Annex,Goodwill,1151.18,115.12,10.0
+DSC0069,WO01165,Maple Seniors Residence,Goodwill,2055.49,308.32,15.0
+DSC0070,WO01167,Orchard Daycare,Seasonal promotion,1173.02,117.3,10.0
+DSC0071,WO01199,Mill School Annex,Goodwill,456.64,45.66,10.0
+DSC0072,WO01211,Ridge Warehouse,Loyalty discount,596.21,89.43,15.0
+DSC0073,WO01212,Pine Seniors Residence,Goodwill,1191.32,59.57,5.0
+DSC0074,WO01217,Heron Hardware Store,Loyalty discount,1006.87,151.03,15.0
+DSC0075,WO01218,Birch Apartments,Goodwill,690.66,103.6,15.0
+DSC0076,WO01221,Fairway Warehouse,Price match,673.99,33.7,5.0
+DSC0077,WO01239,Cedar Seniors Residence,Goodwill,1248.15,187.22,15.0
+DSC0078,WO01242,Fairway Warehouse,Loyalty discount,500.55,25.03,5.0
+DSC0079,WO01274,Elm Seniors Residence,Goodwill,917.1,91.71,10.0
+DSC0080,WO01282,Birch School Annex,Price match,2015.59,302.34,15.0
+DSC0081,WO01295,Pine Daycare,Goodwill,445.81,22.29,5.0
+DSC0082,WO01298,Heron Hardware Store,Loyalty discount,1389.76,208.46,15.0
+DSC0083,WO01310,Elm Apartments,Loyalty discount,986.11,49.31,5.0
+DSC0084,WO01345,Heron Bakery,Goodwill,12426.77,1242.68,10.0
+DSC0085,WO01367,Ridge Dental Office,Price match,604.19,90.63,15.0
+DSC0086,WO01370,Station School Annex,Loyalty discount,707.29,106.09,15.0
+DSC0087,WO01380,Orchard Hardware Store,Seasonal promotion,621.64,93.25,15.0
+DSC0088,WO01391,Fairway Warehouse,Goodwill,253.49,12.67,5.0
+DSC0089,WO01440,Pine School Annex,Loyalty discount,850.32,85.03,10.0
+DSC0090,WO01444,Cedar Daycare,Seasonal promotion,776.93,38.85,5.0
+DSC0091,WO01498,Mill School Annex,Goodwill,1932.35,289.85,15.0
+DSC0092,WO01517,Orchard Hardware Store,Goodwill,642.76,32.14,5.0
+DSC0093,WO01530,Cedar Daycare,Seasonal promotion,1621.32,162.13,10.0
+DSC0094,WO01536,Pine Warehouse,Goodwill,424.9,42.49,10.0
+DSC0095,WO01541,Birch School Annex,Goodwill,516.64,25.83,5.0
+DSC0096,WO01546,Cedar Seniors Residence,Seasonal promotion,916.6,45.83,5.0
+DSC0097,WO01560,Bayview Seniors Residence,Goodwill,1294.81,129.48,10.0
+DSC0098,WO01561,Fairway Warehouse,Seasonal promotion,921.27,92.13,10.0
+DSC0099,WO01573,Elm Apartments,Goodwill,410.18,61.53,15.0
+DSC0100,WO01574,Elm Apartments,Seasonal promotion,547.49,27.37,5.0
+DSC0101,WO01627,Harbour Hardware Store,Seasonal promotion,1223.47,122.35,10.0
+DSC0102,WO01650,Elm Seniors Residence,Goodwill,510.27,76.54,15.0
+DSC0103,WO01658,Station Daycare,Seasonal promotion,1161.53,174.23,15.0
+DSC0104,WO01663,Mill School Annex,Price match,627.63,31.38,5.0
+DSC0105,WO01715,Pine School Annex,Goodwill,672.05,100.81,15.0
+DSC0106,WO01760,Heron Office Block,Goodwill,855.54,85.55,10.0
+DSC0107,WO01778,Orchard Daycare,Price match,839.12,125.87,15.0
+DSC0108,WO01779,Elm Seniors Residence,Price match,853.59,42.68,5.0
+DSC0109,WO01815,Bayview Apartments,Loyalty discount,1204.92,60.25,5.0
+DSC0110,WO01844,Ridge Warehouse,Goodwill,438.34,43.83,10.0
+DSC0111,WO01853,Ridge Hardware Store,Seasonal promotion,475.82,47.58,10.0
+DSC0112,WO01900,Dana Rowe,Goodwill,675.01,33.75,5.0
+DSC0113,WO01917,Birch Apartments,Goodwill,744.4,37.22,5.0
+DSC0114,WO01999,Bayview Seniors Residence,Loyalty discount,1526.36,228.95,15.0
+DSC0115,WO02018,Pine Warehouse,Seasonal promotion,1067.05,53.35,5.0
+DSC0116,WO02019,Pine Warehouse,Loyalty discount,711.42,106.71,15.0
+DSC0117,WO02024,Ridge Office Block,Seasonal promotion,602.05,30.1,5.0
+DSC0118,WO02036,Pine Restaurant,Loyalty discount,11583.88,579.19,5.0
+DSC0119,WO02042,Ridge Office Block,Price match,1961.8,196.18,10.0
+DSC0120,WO02043,Orchard Restaurant,Seasonal promotion,979.19,97.92,10.0
+DSC0121,WO02060,Fairway Warehouse,Price match,510.33,76.55,15.0
+DSC0122,WO02088,Pine Daycare,Loyalty discount,839.81,125.97,15.0
+DSC0123,WO02108,Bayview Church Hall,Price match,567.14,28.36,5.0
+DSC0124,WO02115,Tara Cardinal,Price match,557.36,55.74,10.0
+DSC0125,WO02156,Heron Restaurant,Loyalty discount,497.36,74.6,15.0
+DSC0126,WO02188,Fairway Warehouse,Price match,546.88,27.34,5.0
+DSC0127,WO02191,Pine Restaurant,Goodwill,670.31,67.03,10.0
+DSC0128,WO02228,Bayview Church Hall,Seasonal promotion,947.09,94.71,10.0
+DSC0129,WO02251,Cedar Daycare,Price match,997.89,99.79,10.0
+DSC0130,WO02267,Heron Bakery,Seasonal promotion,687.06,103.06,15.0
+DSC0131,WO02282,Birch School Annex,Goodwill,840.63,42.03,5.0
+DSC0132,WO02289,Station School Annex,Seasonal promotion,325.71,32.57,10.0
+DSC0133,WO02293,Orchard Daycare,Goodwill,778.6,77.86,10.0
+DSC0134,WO02294,Harbour Hardware Store,Loyalty discount,840.43,84.04,10.0
+DSC0135,WO02303,Birch Hardware Store,Goodwill,674.22,67.42,10.0
+DSC0136,WO02318,Bayview Apartments,Loyalty discount,744.38,111.66,15.0
+DSC0137,WO02321,Carlos Tremblay,Loyalty discount,316.24,47.44,15.0
+DSC0138,WO02336,Pine School Annex,Loyalty discount,1659.08,82.95,5.0
+DSC0139,WO02383,Pine School Annex,Price match,1389.46,138.95,10.0
+DSC0140,WO02394,Ridge Medical Clinic,Loyalty discount,17704.4,2655.66,15.0

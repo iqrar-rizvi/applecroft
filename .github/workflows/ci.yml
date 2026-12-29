@@ -28,6 +28,8 @@ jobs:
       - run: pip install openpyxl
       - run: python check.py data/problem/applecroft_problem.sqlite --json output/checks_problem.json || [ $? -eq 1 ]
       - run: python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.json
+      - run: python reports.py data/fixed/applecroft_fixed.sqlite --json output/reports_fixed.json
+      - run: python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || [ $? -eq 1 ]
       - run: python build_site.py
       - run: git diff --exit-code -- site/ output/
       - run: npm ci
