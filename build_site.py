@@ -405,8 +405,8 @@ var $=function(s){return document.querySelector(s)};
 // copy buttons
 [].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;
  function say(m){c.textContent=m;setTimeout(function(){c.textContent='Copy'},1500)}
- function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \\\\u2713':'Copy failed')}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \\\\u2713')},old);else old()}});
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \\u2713':'Copy failed')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \\u2713')},old);else old()}});
 var last;
 function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
 function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}

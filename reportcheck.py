@@ -24,6 +24,9 @@ import sys
 from pathlib import Path
 
 TOLERANCE = 0.005
+# A number: optional sign and dollar sign, then digits (with proper thousands commas, or none) and an optional decimal part.
+# Codes with a leading zero (007) are text, so they are never matched to 7.
+NUMBER = re.compile(r"^[+-]?\$?(?:(?:[1-9]\d{0,2}(?:,\d{3})+|0|[1-9]\d*)(?:\.\d+)?|0?\.\d+)$")
 
 
 class CheckError(Exception):
@@ -43,13 +46,10 @@ def to_number(value):
         return None
     if isinstance(value, (int, float)):
         return float(value)
-    text = str(value).strip().replace(",", "").replace("$", "")
-    if text == "":
+    text = str(value).strip()
+    if not NUMBER.match(text):
         return None
-    try:
-        return float(text)
-    except ValueError:
-        return None
+    return float(text.replace(",", "").replace("$", ""))
 
 
 def read_report(path):
@@ -57,15 +57,15 @@ def read_report(path):
         rows = list(csv.reader(f))
     if not rows:
         raise CheckError(f"{path} is empty")
-    return rows[0], rows[1:]
+    header = rows[0]
+    body = [r + [""] * (len(header) - len(r)) for r in rows[1:] if any(c.strip() for c in r)]  # pad short rows, skip blank lines
+    return header, body
 
 
 def run_query(db, sql_text):
-    sql = sql_text.strip().rstrip(";").strip()
+    sql = re.sub(r"(?s)^(?:\s+|--[^\n]*(?:\n|$)|/\*.*?\*/)+", "", sql_text).strip().rstrip(";").strip()
     if not re.match(r"(?is)^(select|with)\b", sql):
         raise CheckError("only a SELECT (or WITH ... SELECT) query is accepted")
-    if ";" in sql:
-        raise CheckError("only one statement is accepted")
     try:
         con = sqlite3.connect(f"file:{Path(db).as_posix()}?mode=ro", uri=True)
     except sqlite3.Error as e:
@@ -124,7 +124,9 @@ def compare(report_header, report_rows, query_header, query_rows, key):
         seen[k] = (n, row)
     qmap = {}
     for row in query_rows:
-        qmap.setdefault(keyof(row, qcols), row)
+        if keyof(row, qcols) in qmap:
+            raise CheckError(f"the query returns the key {shown(row, qcols)} more than once: choose a --key that is unique")
+        qmap[keyof(row, qcols)] = row
     for k, row in qmap.items():
         if k not in seen:
             findings.append({"kind": "missing", "key": shown(row, qcols), "reason": "in the query result but not in the report"})

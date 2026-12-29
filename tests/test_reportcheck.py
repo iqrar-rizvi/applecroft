@@ -179,3 +179,40 @@ class CommandLine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Review(unittest.TestCase):
+    """Cases found in code review: ragged rows, comments in the query, repeated query keys, codes that look like numbers."""
+    SQL = 'SELECT technician_id AS "Id", name AS "Name" FROM technicians ORDER BY technician_id'
+
+    def rows(self):
+        import sqlite3
+        return [[a, b] for a, b in sqlite3.connect(db()).execute(self.SQL)]
+
+    def test_short_and_blank_rows_do_not_crash_and_are_reported(self):
+        rows = self.rows()
+        rows[3] = [rows[3][0]]
+        p = write_csv("ragged.csv", ("Id", "Name"), rows + [[], ["Total", ""]])
+        with open(p, "a", encoding="utf-8") as f:
+            f.write("\n")
+        r = reportcheck.check(p, sql("q.sql", self.SQL), db())
+        kinds = sorted((f["kind"], f["key"][0]) for f in r["findings"])
+        self.assertEqual(kinds, [("differs", rows[3][0]), ("extra", "Total")])
+
+    def test_a_query_that_starts_with_comments_and_has_a_semicolon_in_a_string_runs(self):
+        text = "-- not yet quoted\n/* one more */\nSELECT 'a;b' AS \"Id\" FROM technicians LIMIT 1;"
+        p = write_csv("c.csv", ("Id",), [["a;b"]])
+        self.assertTrue(reportcheck.check(p, sql("c.sql", text), db())["matches"])
+
+    def test_a_query_that_repeats_a_key_asks_for_a_unique_key(self):
+        p = write_csv("d.csv", ("Type",), [["x"]])
+        with self.assertRaisesRegex(reportcheck.CheckError, "more than once"):
+            reportcheck.check(p, sql("d.sql", 'SELECT customer_type AS "Type" FROM customers'), db())
+
+    def test_codes_with_leading_zeros_and_odd_commas_are_text_not_numbers(self):
+        self.assertFalse(reportcheck.same("007", "7"))
+        self.assertFalse(reportcheck.same("1,5", "15"))
+        self.assertIsNone(reportcheck.to_number("nan"))
+        self.assertIsNone(reportcheck.to_number("inf"))
+        self.assertTrue(reportcheck.same("$1,234.50", 1234.5))
+        self.assertTrue(reportcheck.same("0.5", ".5"))

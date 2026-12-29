@@ -54,7 +54,7 @@ python check.py data/fixed/applecroft_fixed.sqlite --json output/checks_fixed.js
 python reports.py data/fixed/applecroft_fixed.sqlite --json output/reports_fixed.json   # the report library, with tie-outs
 python reports.py data/problem/applecroft_problem.sqlite --json output/reports_problem.json || true   # exits 1: two tie-outs do not balance here
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite   # exits 1: four differences
-python -m unittest discover -s tests                 # 76 tests, about 20 seconds
+python -m unittest discover -s tests                 # 80 tests, about 20 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -127,9 +127,9 @@ serve.py               serves site/ on this computer only
 sops/                  five SOP notes in Markdown, one per fault (the source)
 site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
-tests/test_view_model.py  16 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
+tests/test_view_model.py  17 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
 tests/test_reports.py  9 tests: the workbook and the print report match the model, with a deliberate break for each
-tests/test_reportcheck.py  14 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
+tests/test_reportcheck.py  18 tests: each kind of difference and its reason, the stale example's four known findings, a read-only database, exit codes
 tests/test_library.py  11 tests: each report's row count and tie-outs on both datasets, four deliberate breaks, the command line exit code
 tests/page.test.mjs    39 browser tests (four of them for the Reports page and the page links): cards, SOP link and SOP page look, PDF, Proof panel, colours, Copy, About, widths, missing file, two deliberate breaks
 mockup/                the design history (template.html and build.py); the page lives in site/

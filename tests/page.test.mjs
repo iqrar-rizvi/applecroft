@@ -564,6 +564,7 @@ test("the Reports page shows the report-versus-SQL example: the command copies, 
   assert.match(result, /DIFFERENT: 1 missing, 1 extra, 2 differing values, 0 duplicates\./);
   for (const k of ["REC0010", "REC0036", "REC0076", "REC9999"]) assert.ok(result.includes(k), k);
   await sec.locator(".copy").click();
+  await page.waitForFunction(() => document.querySelector("#report-vs-sql .copy").textContent === "Copied \u2713", null, { timeout: 3000 });
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite");
   await ctx.close();
 });
