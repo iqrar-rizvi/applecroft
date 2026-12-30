@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipment Age and Warranty Map \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/roboto.woff2) format("woff2")}
+:root{--bg:#fff;--card:#fff;--surface-2:#f4f2ee;--line:#d3cfc8;--line-2:#aaa59b;--text:#14161a;--text-2:#2a2f37;--text-3:#444b56;--accent:#A94D2B;--accent-soft:rgba(169,77,43,.07);--accent-tint:rgba(169,77,43,.13);--pass:#14663a;--pass-soft:rgba(20,102,58,.10);--pass-line:rgba(20,102,58,.45);--fail:#a3200f;--fail-soft:rgba(163,32,15,.09);--fail-line:rgba(163,32,15,.45);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#1d4ed8;--info:#1b4fb8;--info-soft:rgba(27,79,184,.10);--info-line:rgba(27,79,184,.45);--overlay:rgba(14,16,19,.45);--hh:56px;--r:12px;--font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0e1013;--card:#15181d;--surface-2:#1b1f26;--line:#232832;--line-2:#4a515e;--text:#eceef2;--text-2:#e1e5ea;--text-3:#cdd2da;--accent:#d97757;--accent-soft:rgba(217,119,87,.08);--accent-tint:rgba(217,119,87,.18);--pass:#4ade80;--pass-soft:rgba(74,222,128,.11);--pass-line:rgba(74,222,128,.4);--fail:#ff8a80;--fail-soft:rgba(255,138,128,.11);--fail-line:rgba(255,138,128,.4);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#9dbcff;--info:#8db8ff;--info-soft:rgba(141,184,255,.12);--info-line:rgba(141,184,255,.45);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body,button,code,pre{font-family:var(--font)}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
+@media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}}
+/* the five runbooks as one row of numbered pills; on a phone the row scrolls sideways */
+.side{margin:12px 0 18px}
+.side ul{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.side li{flex:none}
+.side li a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.side li a:hover{color:var(--text);background:var(--surface-2)}
+.side li a[aria-current=true]{color:var(--accent);font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.side li a[aria-current=true] b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.side ul{scroll-behavior:auto}}
+.step-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:14.5px}
+.step-nav a{color:var(--text-2);text-decoration:none;max-width:48%}.step-nav a:hover{color:var(--accent)}
+.step-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
+/* runbook */
+.sop[hidden]{display:none}
+.sophead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+@media(max-width:560px){.sophead h1{font-size:30px}}
+.sophead p.sum{margin:0;color:var(--text-2);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--text-3);white-space:nowrap}
+.pl.prov{background:var(--surface-2)}
+.pl.delta b{font-weight:600}.pl.delta .r{color:var(--fail)}.pl.delta .g{color:var(--pass)}
+.pl.delta{background:var(--surface-2)}
+.pl.delta .arrow{color:var(--text);font-weight:700;font-size:15px;line-height:1;padding:0 3px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
+.meta div:first-child{border-left:0}
+.meta dt{font-size:12px;color:var(--text-3);margin:0}
+.meta dd{margin:0;font-weight:500;font-size:14.5px;line-height:22px}
+.meta code{font-size:13px;line-height:1.3;display:inline-block;vertical-align:middle}
+@media(max-width:899px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){grid-column:1/-1;border-left:0}.meta div:nth-child(4){grid-column:1/-1;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.meta code{overflow-wrap:anywhere}}
+.sop h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text)}
+.sop section{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:16px}
+.sop section p,.sop section li{color:var(--text-2);font-size:15px;line-height:1.6;margin:0 0 6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>div+div{border-left:1px solid var(--line);padding-left:24px;margin-left:24px}}
+@media(max-width:759px){.split>div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}}
+.split section,.foot section{padding:0;border:0;margin:0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:10px}
+.checklist li::before{content:"";flex:none;width:6px;height:6px;margin:10px 7px 0 5px;border-radius:50%;background:var(--text-3)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.steps li>span{flex:1;min-width:0}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.sop ul.plain{margin:0;padding-left:20px}.sop ul.plain li::marker{color:var(--text-3)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+@media(min-width:760px){.foot{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}.foot>div+div{border-left:1px solid var(--line);padding-left:24px}}
+code.chk{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:.9em;font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.term{border:1px solid #3c3c3c;border-radius:10px;overflow:hidden;background:#1e1e1e;margin:8px 0 10px}
+.termbar{display:flex;align-items:center;gap:6px;background:#252526;border-bottom:1px solid #3c3c3c;padding:6px 8px 6px 12px;color:#9da0a6;font-size:13px}
+.termbar i{width:10px;height:10px;border-radius:50%;flex:none}
+.termbar i:nth-child(1){background:#ff5f57}.termbar i:nth-child(2){background:#febc2e}.termbar i:nth-child(3){background:#28c840}
+.termbar span{margin-left:8px;flex:1;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre.cmd{margin:0;padding:12px 14px;font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:14px;line-height:1.6;color:#d4d4d4;white-space:pre-wrap;overflow-wrap:anywhere;background:#1e1e1e}
+pre.cmd .ex{color:#9da0a6;user-select:none}pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
+.copy{flex:none;border:1px solid #4a4a4a;background:#2d2d2d;color:#d4d4d4;border-radius:6px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:#3a3a3a}
+.foot a{color:var(--accent);text-underline-offset:3px}
+footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
+/* About drawer, same as the dashboard */
+.ov{position:fixed;inset:0;background:var(--overlay);z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);min-height:var(--hh)}
+.dhead h2{margin:0;font-size:18px;font-weight:600}
+.dbody{padding:4px 20px 28px;overflow:auto}
+.dbody p,.dbody li{font-size:15px;color:var(--text-2);margin:12px 0 0}
+.dbody ul{padding-left:20px;margin:0}.dbody b{color:var(--text)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.rhead{margin-top:18px}
+.rhead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.rhead p{margin:0 0 10px;color:var(--text-2);font-size:16px;max-width:70ch}
+.rep{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.rep h2{font-size:22px;margin:0 0 4px}
+.rep .q{margin:0 0 6px;color:var(--text-2)}
+.rep .sum{margin:0 0 14px;font-weight:500}
+.rep h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.wrap:focus-visible{outline:3px solid var(--focus)}
+table.rt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.rt th,table.rt td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+table.rt tr:last-child td{border-bottom:0}
+table.rt td.n,table.rt th.n{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok,#2e7d4f)}.st.bad{color:var(--accent)}
+:root[data-theme=dark] .st.ok{color:#5ccf8a}
+.more{margin:8px 0 0;color:var(--text-3);font-size:14px}
+.more a{color:var(--accent);text-underline-offset:3px}
+
+.eq .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.eq .tile{display:block;text-align:left;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;padding:12px 14px;cursor:pointer}
+.eq .tile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.eq .tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.eq .tile span{color:var(--text-2);font-size:14px}
+.eq .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:12px 0;align-items:end}
+.eq label,.eq .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.eq select{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.eq .only{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.eq .only input{width:20px;height:20px}
+.eq .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.eq .btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.eq .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .eq .btn.primary{color:var(--bg)}
+.eq .btn:disabled{opacity:.5;cursor:not-allowed}
+.eq .btn:hover:not(:disabled){filter:brightness(1.12)}
+.eq .map th,.eq .map td{vertical-align:middle}
+.eq .map td button{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--text);font:inherit;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer;padding:0 10px;border-radius:8px}
+.eq .map td button:hover{background:var(--surface-2)}
+.eq .map td button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.eq .map td.zero button{color:var(--text-3)}
+.eq .summary{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.eq details.rules{margin:8px 0 18px}
+.eq details.rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.eq td.call{min-width:16rem}
+.eq .hint{margin:4px 0 0;color:var(--text-3);font-size:13.5px}
+.eq .err{margin:14px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;font-weight:600}
+.eq .stx{white-space:nowrap;font-weight:600}
+.eq .stx.expired{color:var(--accent)}
+</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="https://iqrar-rizvi.github.io/">Iqrar Rizvi</a>
+<div class="hicons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="mcheck" class="mcheck" aria-describedby="check-why"><label for="mans" id="mq">What is 4 + 3?</label><input id="mans" inputmode="numeric" autocomplete="off" aria-describedby="merr"><button class="mbtn" type="submit">Verify</button><span id="merr" class="merr" role="alert"></span></form>
+<div class="mreveal" id="mreveal" hidden><span class="maddr" id="maddr"></span><button class="mbtn" id="mcopy" type="button">Copy</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="https://iqrar-rizvi.github.io/#about">About Me</a><a class="item" href="https://iqrar-rizvi.github.io/#operations">Operations</a><a class="item" href="https://iqrar-rizvi.github.io/#enablement">Enablement</a><a class="item" aria-current="true" href="https://iqrar-rizvi.github.io/#qa">QA Automation</a><a class="item" href="https://iqrar-rizvi.github.io/#training">Training</a><a class="item" href="https://iqrar-rizvi.github.io/#try">Projects</a><a class="item" href="https://iqrar-rizvi.github.io/#art">Art</a></nav>
+<div class="content" id="main">
+<nav class="crumb" aria-label="Pages in this case study"><a class="pb" href="../index.html">Dashboard</a><a class="pb" href="../sops/">SOPs</a><a class="pb" href="../reports/">Reports</a><a class="pb" href="../crosscheck/">Cross-Check</a><a class="pb" href="../brief/">Morning Brief</a><a class="pb" href="../renewals/">Renewals</a><a class="pb" href="../printform/">Print Preview</a><a class="pb" href="../billing-check/">Billing Check</a><a class="pb" aria-current="page" href="index.html">Equipment Map</a><a class="pb alt" id="gh" href="https://github.com/iqrar-rizvi/applecroft" target="_blank" rel="noopener">Code, data and tests <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a><button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></nav>
+<!-- shell:end -->
+<main class="eq">
+<div class="rhead"><h1>Equipment Age and Warranty Map</h1>
+<p>The installed equipment by age and by warranty end, so the service team knows whom to call before a warranty ends or after it has. Counts are as of <b id="asof">2025-12-31</b>, the date the mock data stops.</p></div>
+<div class="tiles" id="tiles" role="group" aria-label="Warranty status"></div>
+<h2 style="font-size:18px;margin:18px 0 8px">Age by Warranty</h2>
+<div class="wrap"><table class="rt map" id="map"><caption class="sr">Equipment counts by age and warranty status. Each count is a button that filters the list below.</caption><thead id="maphead"></thead><tbody id="mapbody"></tbody></table></div>
+<details class="rules"><summary>How the warranty length is chosen</summary><div class="wrap"><table class="rt" id="rules"><thead><tr><th scope="col">Equipment</th><th scope="col" class="n">Warranty (years)</th></tr></thead><tbody></tbody></table></div><p class="hint">A mock rule: the same length for every make. The warranty runs from the install date. Ends in 90 days means 0 to 90 days left; Ends in 12 months means 91 to 365 days left.</p></details>
+<div class="filters">
+ <div><label for="fstatus">Warranty</label><select id="fstatus"></select></div>
+ <div><label for="fband">Age</label><select id="fband"></select></div>
+ <div><label for="ftype">Equipment</label><select id="ftype"></select></div>
+ <label class="only"><input type="checkbox" id="fcall"> Only equipment to call about</label>
+</div>
+<div class="acts"><button class="btn primary" id="dl" type="button">Download Call List</button><button class="btn" id="reset" type="button">Reset Filters</button></div>
+<p class="summary" id="summary" role="status">Loading the equipment.</p>
+<div id="out"></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+</div>
+</div>
+<footer class="site"><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Equipment Map</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>A service manager wants a call list: who has equipment whose warranty is about to end, who has just lost it, and who has very old equipment.</p>
+  <ul>
+   <li><b>Why call:</b> warranty ends in 90 days (offer a check-up), ended in the last 12 months (offer a service plan), or the equipment is 15 years old or more (offer a replacement quote). The first reason that applies is shown.</li>
+   <li><b>The list:</b> the Download button saves exactly the rows shown, soonest warranty end first.</li>
+   <li><b>Private:</b> the equipment list is a small file on this site; nothing you do here is sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+// copy buttons
+[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;
+ function say(m){c.textContent=m;setTimeout(function(){c.textContent='Copy'},1500)}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \u2713':'Copy failed')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \u2713')},old);else old()}});
+var last;
+function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
+$('#aboutBtn').onclick=openD;$('#dclose').onclick=closeD;$('#ov').onclick=closeD;
+document.addEventListener('keydown',function(e){if($('#drawer').hidden)return;if(e.key==='Escape'){closeD();return}
+ if(e.key==='Tab'){var f=$('#drawer').querySelectorAll('button,a[href]');var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},E=window.EquipmentMap,state={model:null,f:{status:'',band:'',type:'',onlyCall:false},shown:[]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function opts(sel,list,all){sel.innerHTML='<option value="">'+all+'</option>'+list.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')}
+var label={};E.STATUSES.forEach(function(s){label[s.id]=s.label});
+function setF(k,v){state.f[k]=v;sync();draw()}
+function sync(){$('#fstatus').value=state.f.status;$('#fband').value=state.f.band;$('#ftype').value=state.f.type;$('#fcall').checked=state.f.onlyCall}
+function frame(){
+  var a=document.activeElement,keep=null;
+  if(a&&a.closest&&a.closest('#tiles'))keep='.tile[data-status="'+a.dataset.status+'"]';
+  else if(a&&a.closest&&a.closest('#mapbody'))keep='#mapbody button[data-band="'+a.dataset.band+'"][data-status="'+a.dataset.status+'"]';
+  var m=state.model,t='';
+  E.STATUSES.forEach(function(s){t+='<button type="button" class="tile" data-status="'+s.id+'" aria-pressed="'+(state.f.status===s.id&&!state.f.band)+'"><b>'+m.totals[s.id]+'</b><span>'+s.label+'</span></button>'});
+  $('#tiles').innerHTML=t;
+  var h='<tr><th scope="col">Age</th>'+E.STATUSES.map(function(s){return '<th scope="col" class="n">'+s.label+'</th>'}).join('')+'<th scope="col" class="n">All</th></tr>';
+  $('#maphead').innerHTML=h;
+  var b='';
+  E.BANDS.forEach(function(x){
+    var all=0;E.STATUSES.forEach(function(s){all+=m.matrix[x.id][s.id]});
+    b+='<tr><th scope="row">'+x.label+'</th>'+E.STATUSES.map(function(s){var n=m.matrix[x.id][s.id];return '<td class="n'+(n?'':' zero')+'"><button type="button" data-band="'+x.id+'" data-status="'+s.id+'" aria-label="'+x.label+', '+s.label+': '+n+' items. Show these."'+(n?'':' disabled')+' aria-pressed="'+(state.f.band===x.id&&state.f.status===s.id)+'">'+n+'</button></td>'}).join('')+'<td class="n"><button type="button" data-band="'+x.id+'" data-status="" aria-label="'+x.label+', all statuses: '+all+' items. Show these." aria-pressed="'+(state.f.band===x.id&&!state.f.status)+'">'+all+'</button></td></tr>';
+  });
+  $('#mapbody').innerHTML=b;
+  $('#tiles').onclick=function(e){var t=e.target.closest('.tile');if(!t)return;var on=state.f.status===t.dataset.status&&!state.f.band;state.f.band='';state.f.status=on?'':t.dataset.status;sync();draw()};
+  $('#mapbody').onclick=function(e){var t=e.target.closest('button');if(!t||t.disabled)return;var on=state.f.band===t.dataset.band&&state.f.status===t.dataset.status;state.f.band=on?'':t.dataset.band;state.f.status=on?'':t.dataset.status;sync();draw()};
+  if(keep){var k=document.querySelector(keep);if(k)k.focus()}
+}
+function draw(){
+  var m=state.model,rows=E.filter(m.rows,state.f);state.shown=rows;
+  frame();
+  var parts=[];
+  if(state.f.status)parts.push(label[state.f.status].toLowerCase());
+  if(state.f.band)parts.push('aged '+E.BANDS.filter(function(b){return b.id===state.f.band})[0].label);
+  if(state.f.type)parts.push(state.f.type);
+  if(state.f.onlyCall)parts.push('with a reason to call');
+  $('#summary').textContent=rows.length+(rows.length===1?' item':' items')+' shown'+(parts.length?': '+parts.join(', '):' of '+m.rows.length)+'. '+m.toCall+' of '+m.rows.length+' have a reason to call.'+(m.skipped.length?' '+m.skipped.length+' skipped.':'');
+  $('#dl').disabled=!rows.length;
+  if(!rows.length){$('#out').innerHTML='<p class="more">No equipment matches these filters.</p>';return}
+  var shown=rows.slice(0,300);
+  var h='<div class="wrap" tabindex="0" role="region" aria-label="Equipment list"><table class="rt"><thead><tr><th scope="col">Customer</th><th scope="col">City</th><th scope="col">Equipment</th><th scope="col">Installed</th><th scope="col" class="n">Age</th><th scope="col">Warranty ends</th><th scope="col">Warranty</th><th scope="col">Last service</th><th scope="col">Why call</th></tr></thead><tbody>';
+  shown.forEach(function(r){h+='<tr data-status="'+r.status+'"><th scope="row">'+esc(r.customer)+'</th><td>'+esc(r.city)+'</td><td>'+esc(r.type)+' ('+esc(r.make)+' '+esc(r.model)+')</td><td>'+r.install_date+'</td><td class="n">'+r.age+'</td><td>'+r.warranty_end+'</td><td class="stx '+r.status+'">'+label[r.status]+'</td><td>'+(r.last_service||'None on record')+'</td><td class="call">'+esc(r.call)+'</td></tr>'});
+  h+='</tbody></table></div>';
+  if(rows.length>shown.length)h+='<p class="more">Showing the first 300 of '+rows.length+'. The download has every row shown by the filters.</p>';
+  $('#out').innerHTML=h;
+}
+$('#fstatus').onchange=function(){setF('status',this.value)};
+$('#fband').onchange=function(){setF('band',this.value)};
+$('#ftype').onchange=function(){setF('type',this.value)};
+$('#fcall').onchange=function(){setF('onlyCall',this.checked)};
+$('#reset').onclick=function(){state.f={status:'',band:'',type:'',onlyCall:false};sync();draw()};
+$('#dl').onclick=function(){if(!state.shown.length)return;var b=new Blob([E.toCSV(state.shown)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='equipment-call-list.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+fetch('equipment.json').then(function(r){if(!r.ok)throw new Error('missing');return r.json()}).then(function(items){
+  state.model=E.build(items);
+  opts($('#fstatus'),E.STATUSES.map(function(s){return [s.id,s.label]}),'All warranty statuses');
+  opts($('#fband'),E.BANDS.map(function(b){return [b.id,b.label]}),'All ages');
+  var types=Object.keys(E.WARRANTY_YEARS).sort();
+  opts($('#ftype'),types.map(function(t){return [t,t]}),'All equipment');
+  $('#rules tbody').innerHTML=types.map(function(t){return '<tr><th scope="row">'+t+'</th><td class="n">'+E.WARRANTY_YEARS[t]+'</td></tr>'}).join('');
+  draw();
+}).catch(function(){$('#summary').textContent='The equipment list could not be loaded.';$('#summary').className='err';$('#dl').disabled=true});
+});
+</script>
+</body>
+</html>

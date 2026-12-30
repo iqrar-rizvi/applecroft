@@ -1,0 +1,13 @@
+contract_id,customer_id,plan,start_date,end_date,annual_price,visits_included
+SC036,C075,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC039,C072,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC040,C123,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC043,C126,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC045,C039,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC047,C060,Commercial Plus,2025-01-01,2025-12-31,9600.0,16
+SC048,C063,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC049,C006,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC050,C147,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC052,C102,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC053,C135,Commercial Standard,2025-01-01,2025-12-31,3600.0,4
+SC055,C030,Commercial Standard,2025-01-01,2025-12-31,3600.0,4

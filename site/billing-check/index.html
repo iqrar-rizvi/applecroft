@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billing Data Checker \u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/roboto.woff2) format("woff2")}
+:root{--bg:#fff;--card:#fff;--surface-2:#f4f2ee;--line:#d3cfc8;--line-2:#aaa59b;--text:#14161a;--text-2:#2a2f37;--text-3:#444b56;--accent:#A94D2B;--accent-soft:rgba(169,77,43,.07);--accent-tint:rgba(169,77,43,.13);--pass:#14663a;--pass-soft:rgba(20,102,58,.10);--pass-line:rgba(20,102,58,.45);--fail:#a3200f;--fail-soft:rgba(163,32,15,.09);--fail-line:rgba(163,32,15,.45);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#1d4ed8;--info:#1b4fb8;--info-soft:rgba(27,79,184,.10);--info-line:rgba(27,79,184,.45);--overlay:rgba(14,16,19,.45);--hh:56px;--r:12px;--font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0e1013;--card:#15181d;--surface-2:#1b1f26;--line:#232832;--line-2:#4a515e;--text:#eceef2;--text-2:#e1e5ea;--text-3:#cdd2da;--accent:#d97757;--accent-soft:rgba(217,119,87,.08);--accent-tint:rgba(217,119,87,.18);--pass:#4ade80;--pass-soft:rgba(74,222,128,.11);--pass-line:rgba(74,222,128,.4);--fail:#ff8a80;--fail-soft:rgba(255,138,128,.11);--fail-line:rgba(255,138,128,.4);--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;--focus:#9dbcff;--info:#8db8ff;--info-soft:rgba(141,184,255,.12);--info-line:rgba(141,184,255,.45);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body,button,code,pre{font-family:var(--font)}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-size:14px;height:36px;min-width:36px;padding:0 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.tool.sq{padding:0;width:36px}.tool:hover{background:var(--surface-2)}
+@media(max-width:560px){.tool .lbl{display:none}.tool{padding:0;width:36px}}
+/* the five runbooks as one row of numbered pills; on a phone the row scrolls sideways */
+.side{margin:12px 0 18px}
+.side ul{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.side li{flex:none}
+.side li a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.side li a b{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.side li a:hover{color:var(--text);background:var(--surface-2)}
+.side li a[aria-current=true]{color:var(--accent);font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.side li a[aria-current=true] b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.side ul{scroll-behavior:auto}}
+.step-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:14.5px}
+.step-nav a{color:var(--text-2);text-decoration:none;max-width:48%}.step-nav a:hover{color:var(--accent)}
+.step-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:560px){.step-nav{flex-direction:column}.step-nav a{max-width:none}.step-nav .nx{margin-left:0;text-align:left}}
+/* runbook */
+.sop[hidden]{display:none}
+.sophead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+@media(max-width:560px){.sophead h1{font-size:30px}}
+.sophead p.sum{margin:0;color:var(--text-2);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--text-3);white-space:nowrap}
+.pl.prov{background:var(--surface-2)}
+.pl.delta b{font-weight:600}.pl.delta .r{color:var(--fail)}.pl.delta .g{color:var(--pass)}
+.pl.delta{background:var(--surface-2)}
+.pl.delta .arrow{color:var(--text);font-weight:700;font-size:15px;line-height:1;padding:0 3px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.meta div{padding:9px 16px;border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
+.meta div:first-child{border-left:0}
+.meta dt{font-size:12px;color:var(--text-3);margin:0}
+.meta dd{margin:0;font-weight:500;font-size:14.5px;line-height:22px}
+.meta code{font-size:13px;line-height:1.3;display:inline-block;vertical-align:middle}
+@media(max-width:899px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta div:nth-child(3){grid-column:1/-1;border-left:0}.meta div:nth-child(4){grid-column:1/-1;border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.meta code{overflow-wrap:anywhere}}
+.sop h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text)}
+.sop section{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:16px}
+.sop section p,.sop section li{color:var(--text-2);font-size:15px;line-height:1.6;margin:0 0 6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>div+div{border-left:1px solid var(--line);padding-left:24px;margin-left:24px}}
+@media(max-width:759px){.split>div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}}
+.split section,.foot section{padding:0;border:0;margin:0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:10px}
+.checklist li::before{content:"";flex:none;width:6px;height:6px;margin:10px 7px 0 5px;border-radius:50%;background:var(--text-3)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.steps li>span{flex:1;min-width:0}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.sop ul.plain{margin:0;padding-left:20px}.sop ul.plain li::marker{color:var(--text-3)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+@media(min-width:760px){.foot{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}.foot>div+div{border-left:1px solid var(--line);padding-left:24px}}
+code.chk{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:.9em;font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.term{border:1px solid #3c3c3c;border-radius:10px;overflow:hidden;background:#1e1e1e;margin:8px 0 10px}
+.termbar{display:flex;align-items:center;gap:6px;background:#252526;border-bottom:1px solid #3c3c3c;padding:6px 8px 6px 12px;color:#9da0a6;font-size:13px}
+.termbar i{width:10px;height:10px;border-radius:50%;flex:none}
+.termbar i:nth-child(1){background:#ff5f57}.termbar i:nth-child(2){background:#febc2e}.termbar i:nth-child(3){background:#28c840}
+.termbar span{margin-left:8px;flex:1;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre.cmd{margin:0;padding:12px 14px;font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;font-size:14px;line-height:1.6;color:#d4d4d4;white-space:pre-wrap;overflow-wrap:anywhere;background:#1e1e1e}
+pre.cmd .ex{color:#9da0a6;user-select:none}pre.cmd .pr{color:#6a9955;user-select:none}pre.cmd .py{color:#4ec9b0}pre.cmd .fn{color:#dcdcaa}pre.cmd .st{color:#ce9178}
+.copy{flex:none;border:1px solid #4a4a4a;background:#2d2d2d;color:#d4d4d4;border-radius:6px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:#3a3a3a}
+.foot a{color:var(--accent);text-underline-offset:3px}
+footer.note{color:var(--text-3);font-size:13.5px;padding:28px 0 40px}
+/* About drawer, same as the dashboard */
+.ov{position:fixed;inset:0;background:var(--overlay);z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);min-height:var(--hh)}
+.dhead h2{margin:0;font-size:18px;font-weight:600}
+.dbody{padding:4px 20px 28px;overflow:auto}
+.dbody p,.dbody li{font-size:15px;color:var(--text-2);margin:12px 0 0}
+.dbody ul{padding-left:20px;margin:0}.dbody b{color:var(--text)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.rhead{margin-top:18px}
+.rhead h1{font-size:38px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.rhead p{margin:0 0 10px;color:var(--text-2);font-size:16px;max-width:70ch}
+.rep{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.rep h2{font-size:22px;margin:0 0 4px}
+.rep .q{margin:0 0 6px;color:var(--text-2)}
+.rep .sum{margin:0 0 14px;font-weight:500}
+.rep h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.wrap:focus-visible{outline:3px solid var(--focus)}
+table.rt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.rt th,table.rt td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+table.rt tr:last-child td{border-bottom:0}
+table.rt td.n,table.rt th.n{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok,#2e7d4f)}.st.bad{color:var(--accent)}
+:root[data-theme=dark] .st.ok{color:#5ccf8a}
+.more{margin:8px 0 0;color:var(--text-3);font-size:14px}
+.more a{color:var(--accent);text-underline-offset:3px}
+
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:18px 0 8px}
+.cc label,.cc .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.cc input[type=text],.cc select,.cc input[type=number]{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.cc input[type=file]{width:100%;min-height:44px;font:inherit;color:var(--text-2)}
+.cc .hint{margin:4px 0 0;color:var(--text-3);font-size:13.5px}
+.cc .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cc .btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.cc .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .cc .btn.primary{color:var(--bg)}
+.cc .btn:disabled{opacity:.5;cursor:not-allowed}
+.cc .btn:hover:not(:disabled){filter:brightness(1.12)}
+.cc .summary{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.cc .err{margin:14px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;font-weight:600}
+.cc .only{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:500}
+.cc .only input{width:20px;height:20px}
+.cc td.why{min-width:18rem}
+.cc td.pass{color:var(--ok,#2e7d4f);font-weight:600;white-space:nowrap}
+:root[data-theme=dark] .cc td.pass{color:#5ccf8a}
+.cc td.fail{color:var(--accent);font-weight:600;white-space:nowrap}
+
+.bc .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.bc .rule{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;padding:0}
+.bc .rule>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:600}
+.bc .rule>summary::-webkit-details-marker{display:none}
+.bc .rule>summary .cnt{margin-left:auto;color:var(--text-2);font-weight:500;font-size:14px}
+.bc .rule .body{padding:0 16px 14px}
+.bc .rule .body p{margin:0 0 8px;color:var(--text-2);font-size:14.5px}
+.bc .loaded{margin:12px 0;color:var(--text-2);font-size:14.5px}
+.bc td.why{min-width:16rem}
+.bc td.val{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre}
+.bc .st.na{color:var(--text-3)}
+</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="https://iqrar-rizvi.github.io/">Iqrar Rizvi</a>
+<div class="hicons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="mcheck" class="mcheck" aria-describedby="check-why"><label for="mans" id="mq">What is 4 + 3?</label><input id="mans" inputmode="numeric" autocomplete="off" aria-describedby="merr"><button class="mbtn" type="submit">Verify</button><span id="merr" class="merr" role="alert"></span></form>
+<div class="mreveal" id="mreveal" hidden><span class="maddr" id="maddr"></span><button class="mbtn" id="mcopy" type="button">Copy</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="https://iqrar-rizvi.github.io/#about">About Me</a><a class="item" href="https://iqrar-rizvi.github.io/#operations">Operations</a><a class="item" href="https://iqrar-rizvi.github.io/#enablement">Enablement</a><a class="item" aria-current="true" href="https://iqrar-rizvi.github.io/#qa">QA Automation</a><a class="item" href="https://iqrar-rizvi.github.io/#training">Training</a><a class="item" href="https://iqrar-rizvi.github.io/#try">Projects</a><a class="item" href="https://iqrar-rizvi.github.io/#art">Art</a></nav>
+<div class="content" id="main">
+<nav class="crumb" aria-label="Pages in this case study"><a class="pb" href="../index.html">Dashboard</a><a class="pb" href="../sops/">SOPs</a><a class="pb" href="../reports/">Reports</a><a class="pb" href="../crosscheck/">Cross-Check</a><a class="pb" href="../brief/">Morning Brief</a><a class="pb" href="../renewals/">Renewals</a><a class="pb" href="../printform/">Print Preview</a><a class="pb" aria-current="page" href="index.html">Billing Check</a><a class="pb" href="../equipment/">Equipment Map</a><a class="pb alt" id="gh" href="https://github.com/iqrar-rizvi/applecroft" target="_blank" rel="noopener">Code, data and tests <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a><button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></nav>
+<!-- shell:end -->
+<main class="cc bc">
+<div class="rhead"><h1>Billing Data Checker</h1>
+<p>Choose the exports of a service-billing system and check four plain rules: codes with stray characters, negative quantities, work done outside its contract dates, and lines with no parent. Everything runs in this page: the files are never uploaded.</p></div>
+<div class="cc-grid">
+ <div><label for="files">Export files (CSV)</label><input type="file" id="files" accept=".csv,text/csv" multiple><p class="hint">Choose one to four files: job materials, job labour, work orders and service contracts. Each one is recognized from its column names. The first row must be the column names.</p></div>
+</div>
+<div class="acts"><button class="btn primary" id="sample" type="button">Load the Mixed Sample</button><button class="btn" id="clean" type="button">Load the Clean Sample</button><button class="btn" id="dl" type="button" disabled>Download Findings</button></div>
+<div id="out" role="status" aria-live="polite"><p class="more">Load a sample, or choose your own files.</p></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+</div>
+</div>
+<footer class="site"><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Billing Data Checker</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\u2715</span></button></div>
+ <div class="dbody">
+  <p>A data-quality person wants to know, before billing runs, which lines to fix.</p>
+  <ul>
+   <li><b>Four rules:</b> codes hold only letters, digits and hyphens; quantities and hours are zero or more; completed work and labour fall inside the contract dates; every job line has its work order and every work order its contract.</li>
+   <li><b>Samples:</b> the Mixed Sample is a slice of the mock data with nine mistakes added by hand. The Clean Sample is the same slice with none.</li>
+   <li><b>On the full mock data:</b> all four rules pass on both the problem and the fixed version, so the checks do not cry wolf.</li>
+   <li><b>Private:</b> files are read in your browser and never sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+// copy buttons
+[].forEach.call(document.querySelectorAll('.copy'),function(c){c.onclick=function(){var t=c.dataset.cmd;
+ function say(m){c.textContent=m;setTimeout(function(){c.textContent='Copy'},1500)}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'Copied \u2713':'Copy failed')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say('Copied \u2713')},old);else old()}});
+var last;
+function openD(){last=document.activeElement;$('#ov').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeD(){$('#ov').hidden=true;$('#drawer').hidden=true;if(last)last.focus()}
+$('#aboutBtn').onclick=openD;$('#dclose').onclick=closeD;$('#ov').onclick=closeD;
+document.addEventListener('keydown',function(e){if($('#drawer').hidden)return;if(e.key==='Escape'){closeD();return}
+ if(e.key==='Tab'){var f=$('#drawer').querySelectorAll('button,a[href]');var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+})();
+
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},B=window.BillingCheck,state={tables:{},result:null,samples:null};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(visible){return String(visible).replace(/ /g,'\u2423').replace(/\u00a0/g,'\u2423')}
+var WORD={pass:'Pass',fail:'Fail',na:'Not Applicable'},MARK={pass:'\u2713',fail:'\u2717',na:'\u2013'};
+function render(notes){
+  var r=B.run(state.tables);state.result=r;
+  var h='<p class="loaded" id="loaded">'+(r.loaded.length?'Loaded: '+r.loaded.map(function(l){return esc(l.label)+' ('+l.rows.toLocaleString('en-CA')+' lines)'}).join(', ')+'.':'Nothing is loaded yet.')+'</p>';
+  (notes||[]).forEach(function(n){h+='<p class="err">'+esc(n)+'</p>'});
+  h+='<p class="summary" id="summary">'+(r.total?r.total+(r.total===1?' finding':' findings')+' in '+r.rowsChecked.toLocaleString('en-CA')+' lines.':'No findings in '+r.rowsChecked.toLocaleString('en-CA')+' lines.')+'</p>';
+  r.rules.forEach(function(x){
+    h+='<details class="rule" data-rule="'+x.id+'" data-state="'+x.state+'"'+(x.state==='fail'?' open':'')+'><summary><span class="st '+(x.state==='pass'?'ok':x.state==='fail'?'bad':'na')+'"><span aria-hidden="true">'+MARK[x.state]+'</span> '+WORD[x.state]+'</span><span>'+esc(x.label)+'</span><span class="cnt">'+(x.state==='na'?'':x.findings.length+(x.findings.length===1?' finding':' findings'))+'</span></summary><div class="body">';
+    if(x.state==='na')h+='<p>'+esc(x.why)+'</p>';
+    else if(!x.findings.length)h+='<p>Nothing found.</p>';
+    else{
+      h+='<div class="wrap" tabindex="0" role="region" aria-label="'+esc(x.label)+': findings"><table class="rt"><thead><tr><th scope="col">File</th><th scope="col" class="n">Line</th><th scope="col">Column</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead><tbody>';
+      x.findings.slice(0,100).forEach(function(f){h+='<tr><td>'+esc(f.table)+'</td><td class="n">'+f.line+'</td><td>'+esc(f.column)+'</td><td class="val">'+esc(show(f.value))+'</td><td class="why">'+esc(f.reason)+'</td></tr>'});
+      h+='</tbody></table></div>';
+      if(x.findings.length>100)h+='<p class="more">Showing the first 100 of '+x.findings.length+'. The download has every finding.</p>';
+    }
+    h+='</div></details>';
+  });
+  $('#out').innerHTML=h;$('#dl').disabled=r.total===0;
+}
+function readText(f){return new Promise(function(ok){var rd=new FileReader();rd.onload=function(){var buf=rd.result,t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}ok(t)};rd.readAsArrayBuffer(f)})}
+function add(name,text,notes){
+  var rows=B.parseCSV(text);
+  if(!rows.length){notes.push(name+' is empty.');return}
+  var k=B.detect(rows[0]);
+  if(!k){notes.push(name+' was not recognized: its column names match none of the four exports.');return}
+  if(state.tables[k]){notes.push(name+' was ignored: a '+B.TABLES[k].label.toLowerCase()+' file is already loaded.');return}
+  state.tables[k]={header:rows[0],body:rows.slice(1)};
+}
+$('#files').onchange=function(){
+  var list=[].slice.call(this.files);if(!list.length)return;
+  state.tables={};var notes=[];
+  Promise.all(list.map(readText)).then(function(texts){texts.forEach(function(t,i){add(list[i].name,t,notes)});render(notes)});
+};
+var which={sample:'mixed',clean:'clean'};
+function sample(id){
+  fetch('samples.json').then(function(r){return r.json()}).then(function(list){
+    var s=list.filter(function(x){return x.id===id})[0];state.tables={};var notes=[];
+    return Promise.all(s.files.map(function(f){return fetch('samples/'+id+'/'+f).then(function(r){if(!r.ok)throw new Error('missing');return r.text()}).then(function(t){add(f,t,notes)})})).then(function(){render(notes)});
+  }).catch(function(){render(['The sample could not be loaded.'])});
+}
+$('#sample').onclick=function(){sample('mixed')};
+$('#clean').onclick=function(){sample('clean')};
+$('#dl').onclick=function(){var r=state.result;if(!r||!r.total)return;var b=new Blob([r.csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='billing-findings.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+});
+</script>
+</body>
+</html>

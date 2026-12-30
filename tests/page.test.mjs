@@ -528,9 +528,9 @@ test("the Reports page: four reports, tie-outs balance on fixed data and show tw
   }
 });
 
-test("every page links to all the others: Dashboard, SOPs, Reports, Cross-Check, Morning Brief, Renewals and Print Preview", async () => {
-  const all = { Dashboard: "index.html", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/", Renewals: "renewals/", "Print Preview": "printform/" };
-  const dirs = { Dashboard: "", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/", Renewals: "renewals/", "Print Preview": "printform/" };
+test("every page links to all the others: Dashboard, SOPs, Reports, Cross-Check, Morning Brief, Renewals, Print Preview, Billing Check and Equipment Map", async () => {
+  const all = { Dashboard: "index.html", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/", Renewals: "renewals/", "Print Preview": "printform/", "Billing Check": "billing-check/", "Equipment Map": "equipment/" };
+  const dirs = { Dashboard: "", SOPs: "sops/", Reports: "reports/", "Cross-Check": "crosscheck/", "Morning Brief": "brief/", Renewals: "renewals/", "Print Preview": "printform/", "Billing Check": "billing-check/", "Equipment Map": "equipment/" };
   for (const here of Object.keys(all)) {
     const hrefs = Object.fromEntries(Object.entries(all).filter(([n]) => n !== here).map(([n, h]) => [n, here === "Dashboard" ? h : n === "Dashboard" ? "../index.html" : "../" + h]));
     const url = dirs[here];
