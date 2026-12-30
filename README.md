@@ -4,7 +4,7 @@ A mock heating and cooling company with a year of mock data, five built-in probl
 
 Everything here is synthetic. The company, its software (ServiceLedger), the people, the customers and every number are mock. The causes and fixes written next to each problem are **illustrative**: they show how a problem like this could happen, not what happened anywhere real.
 
-**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Print preview →](https://iqrar-rizvi.github.io/applecroft/printform/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
+**[Open the page →](https://iqrar-rizvi.github.io/applecroft/)** · **[Print preview →](https://iqrar-rizvi.github.io/applecroft/printform/)** · **[Billing check →](https://iqrar-rizvi.github.io/applecroft/billing-check/)** · **[Equipment map →](https://iqrar-rizvi.github.io/applecroft/equipment/)** · **[Renewals →](https://iqrar-rizvi.github.io/applecroft/renewals/)** · **[Morning brief →](https://iqrar-rizvi.github.io/applecroft/brief/)** · **[SOP notes →](https://iqrar-rizvi.github.io/applecroft/sops/)** · **[Portfolio →](https://iqrar-rizvi.github.io/#qa)**
 
 The page has five role views over one set of checks, five SOP notes, and Excel and PDF versions of the results.
 
@@ -59,7 +59,7 @@ python brief.py data/problem/applecroft_problem.sqlite --json output/brief_probl
 python renewals.py data/fixed/applecroft_fixed.sqlite --json output/renewals_fixed.json   # the renewal tracker, with tie-outs
 python renewals.py data/problem/applecroft_problem.sqlite --json output/renewals_problem.json || true   # exits 1: four billing dates differ
 python reportcheck.py examples/unquoted_stale.csv examples/unquoted.sql --db data/fixed/applecroft_fixed.sqlite   # exits 1: four differences
-python -m unittest discover -s tests                 # 110 tests, about 45 seconds
+python -m unittest discover -s tests                 # 116 tests, about 30 seconds
 python build_site.py                                 # rebuilds output/view_model.json and copies it to site/
 python serve.py                                      # then open http://localhost:8000
 python build_reports.py                              # Excel workbook, print report and PDF in output/ (Excel needs openpyxl)
@@ -68,7 +68,7 @@ python build_reports.py                              # Excel workbook, print rep
 Page tests (they open the page in a real browser, so they need Playwright: run `npm ci` once, then):
 
 ```
-npm test                            # 96 browser and logic tests (page, crosscheck, brief, renewals and print form)
+npm test                            # 144 browser and logic tests (page, crosscheck, brief, renewals, print form, billing check and equipment map)
 ```
 
 `check.py` prints a summary and writes a JSON file for the later page (name, status, found, expected, detail). It exits with 1 when any check fails.
@@ -133,6 +133,8 @@ tools/make_pdf.mjs     prints the report to PDF with Chromium (Playwright)
 serve.py               serves site/ on this computer only
 sops/                  five SOP notes in Markdown, one per fault (the source)
 site/printform/       the Print-Form Previewer: index.html, logic.js (handwritten, also run by the tests), samples.json
+site/billing-check/   the Billing Data Checker: index.html, logic.js (handwritten, also run by the tests), samples.json and samples/ (the Mixed and Clean Samples)
+site/equipment/       the Equipment Age and Warranty Map: index.html, logic.js (handwritten, also run by the tests), equipment.json (built from the database)
 site/                  index.html, view_model.json, fonts/, sops/index.html (the five runbooks on one page), reports/index.html and four CSV files, crosscheck/ (page, logic.js, samples)
 tests/test_checks.py   25 tests: each check, with a deliberate break for each
 tests/test_view_model.py  17 tests: the model matches the checks, the short cause and fix lines match problems.json, every fault has an SOP, broken checks show up
@@ -142,6 +144,11 @@ tests/test_library.py  11 tests: each report's row count and tie-outs on both da
 tests/printform.logic.test.mjs  20 tests: the nine rules, each built-in sample fails exactly the rules named, cut-off and page edges, the checklist text, the sample data against the database
 tests/printform.test.mjs  8 browser tests: the clean form, all six samples, editing, the template list, the download, 44px buttons and phone width, contrast in both themes
 tests/test_renewals.py  18 tests: one row per contract, the money at risk, the flag rule at its edges, the tie-outs, the four built-in billing dates, the builder run twice, six deliberate breaks
+tests/billing.logic.test.mjs  14 tests: the reader, the four rules at their edges, both full datasets pass, the nine added mistakes, Not Applicable, deliberate breaks on the real data, the findings file
+tests/billing.test.mjs  11 browser tests: the samples, files chosen by hand, two files of one kind, bad files, the download, 44px buttons and phone width, keyboard use, axe and contrast in both themes
+tests/equipment.logic.test.mjs  12 tests: adding years, age, the status and band edges, why-call edges, the exact counts on the mock data, skipped items, the call list, filters, the download, a deliberate break
+tests/test_equipment.py  6 tests: the data file against the database, every kind has a rule, the counts worked out a second way in SQL, no 29 February install, a deliberate break put back
+tests/equipment.test.mjs  11 browser tests: the map, filtering from a cell, the tiles and selects, order, the download, a missing file, 44px targets and phone width, keyboard use, axe in both themes
 tests/renewals.test.mjs  5 browser tests: 55 rows, one unbalanced tie-out on the problem data, the status filter, flagged-only, order, About, phone width
 tests/test_brief.py     12 tests: every check has a line, green only at zero, the two plain rules at their edges, both datasets, four deliberate breaks
 tests/brief.test.mjs   5 browser tests: Green and Red in words, the fixed and problem panels, 44px buttons, About, both themes
@@ -243,6 +250,30 @@ A **data** line says the records cannot be trusted; a **work** line says somethi
 | Every data field is used | the data holds a field the template never uses |
 
 The six samples are built by `build_site.py` from the fixed data (work order WO00001 and its invoice, whose lines add up to the invoice subtotal exactly, and contract SC001). Three are clean (a work order, an invoice and a contract letter, which the template list loads). The invoice carries five mistakes added by hand (no PO number, a customer name too long for its field, a due date written 02/02/2025, a total $5 too high, and a note no field uses). The contract letter carries four (a typo in a placeholder, a date written Dec 31, 2025, a price written in words, and the customer field that nothing uses). The long work order runs to 51 lines and needs two pages. A test fails if any of these stops being found.
+
+## The billing data checker
+
+`site/billing-check/` checks the exports of a service-billing system against four plain rules. Choose one to four CSV files (job materials, job labour, work orders, service contracts); each is recognized from its column names. The files are read in the browser and never uploaded. The rules live in `logic.js`, which the browser and the Node tests both run.
+
+| Rule | Fails when |
+|---|---|
+| Codes hold only letters, digits and hyphens | an id or part number holds a space, a symbol, an underscore, an accented letter or an invisible character; a required code is blank (the optional ones, such as the contract on a work order, may be) |
+| Quantities and hours are zero or more | a quantity or number of hours is negative, blank or not a number |
+| Work is inside the dates of its contract | a completed job, or a labour line on a job under a contract, falls before the contract starts or after it ends (a job opened a few days early but finished inside the contract is fine) |
+| Every line has its parent | a material or labour line names a work order that is not in the work orders file, or a work order names a contract that is not in the contracts file |
+
+A rule with nothing to compare says Not Applicable and why, never Pass. On the full mock data (both versions, 10,735 lines) all four rules pass, so the checks do not raise false alarms; the five jobs opened a few days before their contract started are finished inside it. The page has two samples built by `build_site.py` from a slice of the fixed data (18 jobs, 85 lines): the Clean Sample passes everything, and the Mixed Sample has nine mistakes added by hand (a space and a symbol in part numbers, a non-breaking space in a work order id, a negative quantity, negative hours, a job completed after its contract ended, labour before it started, a material line with no work order, and a work order under a contract that does not exist). A test fails if any of them stops being found, and deliberate breaks on the real data move the count by exactly one.
+
+## The equipment age and warranty map
+
+`site/equipment/` shows the 296 pieces of installed equipment by age and by warranty end, as of 2025-12-31 (where the mock data stops), so the service team knows whom to call. `equipment.json` is built from the database; `logic.js` works out the rest.
+
+- **Warranty length** is a mock rule for each kind of equipment (furnace, boiler and heat pump 10 years; water heater 6; central air, split system, rooftop and make-up air unit 5), counted from the install date.
+- **Status** is Expired (the end has passed), Ends in 90 days (0 to 90 days left), Ends in 12 months (91 to 365) or Covered. On the mock data: 196 expired, 4 ends in 90 days, 10 ends in 12 months, 86 covered.
+- **Why call** is the first reason that applies: the warranty ends in 90 days (offer a check-up), ended in the last 365 days (offer a service plan), or the equipment is 15 years old or more (offer a replacement quote). 99 of the 296 have a reason.
+- The age-by-warranty map is a table of counts; each count is a button that filters the list below. The Download button saves exactly the rows shown, soonest warranty end first, with formula-safe cells.
+
+The edges are tested (exactly 0, 90, 91, 365 and 366 days; a 29 February install; 365 and 366 days since the end; 14 and 15 years old), the counts are worked out a second way in SQL by `tests/test_equipment.py`, and a deliberate break moves exactly one item between statuses and is put back.
 
 ## Excel and PDF
 

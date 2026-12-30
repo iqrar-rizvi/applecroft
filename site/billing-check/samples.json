@@ -1,0 +1,36 @@
+[
+ {
+  "id": "mixed",
+  "label": "Mixed Sample",
+  "files": [
+   "wo_materials.csv",
+   "wo_labour.csv",
+   "work_orders.csv",
+   "service_contracts.csv"
+  ],
+  "expected": {
+   "codes": 3,
+   "quantity": 2,
+   "dates": 2,
+   "orphans": 2
+  },
+  "lines": 85
+ },
+ {
+  "id": "clean",
+  "label": "Clean Sample",
+  "files": [
+   "wo_materials.csv",
+   "wo_labour.csv",
+   "work_orders.csv",
+   "service_contracts.csv"
+  ],
+  "expected": {
+   "codes": 0,
+   "quantity": 0,
+   "dates": 0,
+   "orphans": 0
+  },
+  "lines": 85
+ }
+]

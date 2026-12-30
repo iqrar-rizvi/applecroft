@@ -1,0 +1,19 @@
+wo_id,customer_id,service_item_id,technician_id,contract_id,wo_type,status,opened_date,completed_date,summary
+WO00001,C021,SI0037,T07,,emergency,completed,2024-12-28,2025-01-01,Emergency call: unit down
+WO00002,C024,SI0046,T08,,repair,completed,2024-12-28,2025-01-01,Unit keeps shutting off
+WO00003,C043,SI0086,T04,,emergency,completed,2024-12-30,2025-01-01,Emergency call: unit down
+WO00004,C054,SI0108,T04,,repair,completed,2024-12-31,2025-01-01,No heat
+WO00006,C093,SI0182,T08,,maintenance,completed,2025-01-01,2025-01-01,Filter change and inspection
+WO00007,C093,SI0183,T08,,repair,completed,2024-12-30,2025-01-01,No heat
+WO00532 ,C060,SI0122,T03,SC047,maintenance,completed,2025-03-09,2025-03-11,Seasonal tune-up
+WO00672,C135,SI0270,T10,SC053,maintenance,completed,2025-03-27,2026-01-15,Yearly service visit
+WO00678,C030,SI0061,T11,SC999,maintenance,completed,2025-03-29,2025-04-03,Filter change and inspection
+WO00683,C147,SI0291,T09,SC050,maintenance,completed,2025-03-29,2025-04-03,Filter change and inspection
+WO00688,C063,SI0126,T06,SC048,maintenance,completed,2025-03-30,2025-04-04,Filter change and inspection
+WO00698,C126,SI0248,T09,SC043,maintenance,completed,2025-04-04,2025-04-05,Yearly service visit
+WO00699,C006,SI0010,T06,SC049,maintenance,completed,2025-04-01,2025-04-06,Yearly service visit
+WO00701,C123,SI0244,T03,SC040,maintenance,completed,2025-04-03,2025-04-06,Yearly service visit
+WO00716,C075,SI0146,T10,SC036,maintenance,completed,2025-04-08,2025-04-08,Seasonal tune-up
+WO00725,C039,SI0078,T03,SC045,maintenance,completed,2025-04-09,2025-04-09,Seasonal tune-up
+WO00749,C072,SI0141,T06,SC039,maintenance,completed,2025-04-10,2025-04-13,Seasonal tune-up
+WO00752,C102,SI0203,T10,SC052,maintenance,completed,2025-04-11,2025-04-13,Seasonal tune-up

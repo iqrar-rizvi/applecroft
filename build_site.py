@@ -1056,6 +1056,346 @@ def build_crosscheck_page():
     return len(samples)
 
 
+BC_CSS = """
+.bc .acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.bc .rule{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;padding:0}
+.bc .rule>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:600}
+.bc .rule>summary::-webkit-details-marker{display:none}
+.bc .rule>summary .cnt{margin-left:auto;color:var(--text-2);font-weight:500;font-size:14px}
+.bc .rule .body{padding:0 16px 14px}
+.bc .rule .body p{margin:0 0 8px;color:var(--text-2);font-size:14.5px}
+.bc .loaded{margin:12px 0;color:var(--text-2);font-size:14.5px}
+.bc td.why{min-width:16rem}
+.bc td.val{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre}
+.bc .st.na{color:var(--text-3)}
+"""
+
+BC_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billing Data Checker \\u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="cc bc">
+<div class="rhead"><h1>Billing Data Checker</h1>
+<p>Choose the exports of a service-billing system and check four plain rules: codes with stray characters, negative quantities, work done outside its contract dates, and lines with no parent. Everything runs in this page: the files are never uploaded.</p></div>
+<div class="cc-grid">
+ <div><label for="files">Export files (CSV)</label><input type="file" id="files" accept=".csv,text/csv" multiple><p class="hint">Choose one to four files: job materials, job labour, work orders and service contracts. Each one is recognized from its column names. The first row must be the column names.</p></div>
+</div>
+<div class="acts"><button class="btn primary" id="sample" type="button">Load the Mixed Sample</button><button class="btn" id="clean" type="button">Load the Clean Sample</button><button class="btn" id="dl" type="button" disabled>Download Findings</button></div>
+<div id="out" role="status" aria-live="polite"><p class="more">Load a sample, or choose your own files.</p></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Billing Data Checker</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\\u2715</span></button></div>
+ <div class="dbody">
+  <p>A data-quality person wants to know, before billing runs, which lines to fix.</p>
+  <ul>
+   <li><b>Four rules:</b> codes hold only letters, digits and hyphens; quantities and hours are zero or more; completed work and labour fall inside the contract dates; every job line has its work order and every work order its contract.</li>
+   <li><b>Samples:</b> the Mixed Sample is a slice of the mock data with nine mistakes added by hand. The Clean Sample is the same slice with none.</li>
+   <li><b>On the full mock data:</b> all four rules pass on both the problem and the fixed version, so the checks do not cry wolf.</li>
+   <li><b>Private:</b> files are read in your browser and never sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+BC_SCRIPT = REPORTS_SCRIPT + """
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},B=window.BillingCheck,state={tables:{},result:null,samples:null};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(visible){return String(visible).replace(/ /g,'\\u2423').replace(/\\u00a0/g,'\\u2423')}
+var WORD={pass:'Pass',fail:'Fail',na:'Not Applicable'},MARK={pass:'\\u2713',fail:'\\u2717',na:'\\u2013'};
+function render(notes){
+  var r=B.run(state.tables);state.result=r;
+  var h='<p class="loaded" id="loaded">'+(r.loaded.length?'Loaded: '+r.loaded.map(function(l){return esc(l.label)+' ('+l.rows.toLocaleString('en-CA')+' lines)'}).join(', ')+'.':'Nothing is loaded yet.')+'</p>';
+  (notes||[]).forEach(function(n){h+='<p class="err">'+esc(n)+'</p>'});
+  h+='<p class="summary" id="summary">'+(r.total?r.total+(r.total===1?' finding':' findings')+' in '+r.rowsChecked.toLocaleString('en-CA')+' lines.':'No findings in '+r.rowsChecked.toLocaleString('en-CA')+' lines.')+'</p>';
+  r.rules.forEach(function(x){
+    h+='<details class="rule" data-rule="'+x.id+'" data-state="'+x.state+'"'+(x.state==='fail'?' open':'')+'><summary><span class="st '+(x.state==='pass'?'ok':x.state==='fail'?'bad':'na')+'"><span aria-hidden="true">'+MARK[x.state]+'</span> '+WORD[x.state]+'</span><span>'+esc(x.label)+'</span><span class="cnt">'+(x.state==='na'?'':x.findings.length+(x.findings.length===1?' finding':' findings'))+'</span></summary><div class="body">';
+    if(x.state==='na')h+='<p>'+esc(x.why)+'</p>';
+    else if(!x.findings.length)h+='<p>Nothing found.</p>';
+    else{
+      h+='<div class="wrap" tabindex="0" role="region" aria-label="'+esc(x.label)+': findings"><table class="rt"><thead><tr><th scope="col">File</th><th scope="col" class="n">Line</th><th scope="col">Column</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead><tbody>';
+      x.findings.slice(0,100).forEach(function(f){h+='<tr><td>'+esc(f.table)+'</td><td class="n">'+f.line+'</td><td>'+esc(f.column)+'</td><td class="val">'+esc(show(f.value))+'</td><td class="why">'+esc(f.reason)+'</td></tr>'});
+      h+='</tbody></table></div>';
+      if(x.findings.length>100)h+='<p class="more">Showing the first 100 of '+x.findings.length+'. The download has every finding.</p>';
+    }
+    h+='</div></details>';
+  });
+  $('#out').innerHTML=h;$('#dl').disabled=r.total===0;
+}
+function readText(f){return new Promise(function(ok){var rd=new FileReader();rd.onload=function(){var buf=rd.result,t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}ok(t)};rd.readAsArrayBuffer(f)})}
+function add(name,text,notes){
+  var rows=B.parseCSV(text);
+  if(!rows.length){notes.push(name+' is empty.');return}
+  var k=B.detect(rows[0]);
+  if(!k){notes.push(name+' was not recognized: its column names match none of the four exports.');return}
+  if(state.tables[k]){notes.push(name+' was ignored: a '+B.TABLES[k].label.toLowerCase()+' file is already loaded.');return}
+  state.tables[k]={header:rows[0],body:rows.slice(1)};
+}
+$('#files').onchange=function(){
+  var list=[].slice.call(this.files);if(!list.length)return;
+  state.tables={};var notes=[];
+  Promise.all(list.map(readText)).then(function(texts){texts.forEach(function(t,i){add(list[i].name,t,notes)});render(notes)});
+};
+var which={sample:'mixed',clean:'clean'};
+function sample(id){
+  fetch('samples.json').then(function(r){return r.json()}).then(function(list){
+    var s=list.filter(function(x){return x.id===id})[0];state.tables={};var notes=[];
+    return Promise.all(s.files.map(function(f){return fetch('samples/'+id+'/'+f).then(function(r){if(!r.ok)throw new Error('missing');return r.text()}).then(function(t){add(f,t,notes)})})).then(function(){render(notes)});
+  }).catch(function(){render(['The sample could not be loaded.'])});
+}
+$('#sample').onclick=function(){sample('mixed')};
+$('#clean').onclick=function(){sample('clean')};
+$('#dl').onclick=function(){var r=state.result;if(!r||!r.total)return;var b=new Blob([r.csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='billing-findings.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+});
+"""
+
+
+def build_billing_page():
+    import csv
+    import sqlite3
+    target = site / "billing-check"
+    for kind in ("mixed", "clean"):
+        (target / "samples" / kind).mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(root / "data" / "fixed" / "applecroft_fixed.sqlite")
+    con.row_factory = sqlite3.Row
+    # A slice of the fixed data: 12 jobs under contracts and 6 without, the lines on them, and the contracts they use.
+    # Under-contract jobs are taken from the middle of the year so every date sits well inside its contract.
+    with_c = [r["wo_id"] for r in con.execute("SELECT wo_id FROM work_orders WHERE status = 'completed' AND contract_id <> '' AND completed_date BETWEEN '2025-03-01' AND '2025-10-31' ORDER BY wo_id LIMIT 12")]
+    without = [r["wo_id"] for r in con.execute("SELECT wo_id FROM work_orders WHERE status = 'completed' AND (contract_id IS NULL OR contract_id = '') ORDER BY wo_id LIMIT 6")]
+    ids = sorted(with_c + without)
+    marks = ",".join("?" * len(ids))
+
+    def table(sql, args):
+        cur = con.execute(sql, args)
+        return [d[0] for d in cur.description], [list(r) for r in cur.fetchall()]
+    wo_h, wo_b = table(f"SELECT wo_id, customer_id, service_item_id, technician_id, contract_id, wo_type, status, opened_date, completed_date, summary FROM work_orders WHERE wo_id IN ({marks}) ORDER BY wo_id", ids)
+    cids = sorted({r[wo_h.index("contract_id")] for r in wo_b if r[wo_h.index("contract_id")]})
+    mt_h, mt_b = table(f"SELECT * FROM wo_materials WHERE wo_id IN ({marks}) ORDER BY material_id", ids)
+    lb_h, lb_b = table(f"SELECT * FROM wo_labour WHERE wo_id IN ({marks}) ORDER BY labour_id", ids)
+    ct_h, ct_b = table(f"SELECT * FROM service_contracts WHERE contract_id IN ({','.join('?' * len(cids))}) ORDER BY contract_id", cids)
+    con.close()
+
+    def write(kind, name, header, rows):
+        with open(target / "samples" / kind / name, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(header)
+            w.writerows(rows)
+    files = [("wo_materials.csv", mt_h, mt_b), ("wo_labour.csv", lb_h, lb_b), ("work_orders.csv", wo_h, wo_b), ("service_contracts.csv", ct_h, ct_b)]
+    for name, h, b in files:
+        write("clean", name, h, b)
+    # nine mistakes added by hand: three odd codes, two negative numbers, two dates outside a contract, two lines with no parent
+    mt = [list(r) for r in mt_b]
+    lb = [list(r) for r in lb_b]
+    wo = [list(r) for r in wo_b]
+    ct = [list(r) for r in ct_b]
+    mi, li, wi = {c: i for i, c in enumerate(mt_h)}, {c: i for i, c in enumerate(lb_h)}, {c: i for i, c in enumerate(wo_h)}
+    under = [r for r in wo if r[wi["contract_id"]]]
+    spare = {r[wi["wo_id"]] for r in under[3:]}                             # jobs left alone, so their labour lines can carry the date and hours mistakes
+    lb_spare = [r for r in lb if r[li["wo_id"]] in spare]
+    assert len(lb_spare) >= 2, "the sample needs two labour lines on untouched contract jobs"
+    mt[2][mi["part_no"]] = mt[2][mi["part_no"]] + " "                      # a space at the end of a part number
+    mt[5][mi["part_no"]] = mt[5][mi["part_no"]].replace("-", "#")           # a symbol in a part number
+    under[0][wi["wo_id"]] = under[0][wi["wo_id"]] + "\u00a0"               # a non-breaking space after a work order id
+    mt[8][mi["quantity"]] = "-1.0"                                          # a negative quantity
+    lb_spare[0][li["hours"]] = "-2.5"                                       # negative hours
+    under[1][wi["completed_date"]] = "2026-01-15"                           # completed after the contract ended
+    lb_spare[1][li["work_date"]] = "2024-11-20"                             # labour before the contract started
+    mt[11][mi["wo_id"]] = "WO99999"                                         # a material line with no work order
+    under[2][wi["contract_id"]] = "SC999"                                   # a work order under a contract that is not there
+    for name, h, b in [("wo_materials.csv", mt_h, mt), ("wo_labour.csv", lb_h, lb), ("work_orders.csv", wo_h, wo), ("service_contracts.csv", ct_h, ct)]:
+        write("mixed", name, h, b)
+    expected = {"codes": 3, "quantity": 2, "dates": 2, "orphans": 2}
+    samples = [{"id": "mixed", "label": "Mixed Sample", "files": [n for n, _, _ in files], "expected": expected, "lines": len(mt) + len(lb) + len(wo) + len(ct)},
+               {"id": "clean", "label": "Clean Sample", "files": [n for n, _, _ in files], "expected": {"codes": 0, "quantity": 0, "dates": 0, "orphans": 0}, "lines": len(mt) + len(lb) + len(wo) + len(ct)}]
+    (target / "samples.json").write_text(json.dumps(samples, indent=1) + "\n", encoding="utf-8")
+    page = BC_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + CROSS_CSS + BC_CSS, script=BC_SCRIPT, shell=shell.open_shell("billing"), close=shell.CLOSE_SHELL)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(samples)
+
+
+EQ_CSS = """
+.eq .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.eq .tile{display:block;text-align:left;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;padding:12px 14px;cursor:pointer}
+.eq .tile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.eq .tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.eq .tile span{color:var(--text-2);font-size:14px}
+.eq .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:12px 0;align-items:end}
+.eq label,.eq .lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.eq select{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;padding:0 12px}
+.eq .only{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.eq .only input{width:20px;height:20px}
+.eq .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.eq .btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.eq .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .eq .btn.primary{color:var(--bg)}
+.eq .btn:disabled{opacity:.5;cursor:not-allowed}
+.eq .btn:hover:not(:disabled){filter:brightness(1.12)}
+.eq .map th,.eq .map td{vertical-align:middle}
+.eq .map td button{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--text);font:inherit;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer;padding:0 10px;border-radius:8px}
+.eq .map td button:hover{background:var(--surface-2)}
+.eq .map td button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.eq .map td.zero button{color:var(--text-3)}
+.eq .summary{margin:14px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.eq details.rules{margin:8px 0 18px}
+.eq details.rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.eq td.call{min-width:16rem}
+.eq .hint{margin:4px 0 0;color:var(--text-3);font-size:13.5px}
+.eq .err{margin:14px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;font-weight:600}
+.eq .stx{white-space:nowrap;font-weight:600}
+.eq .stx.expired{color:var(--accent)}
+"""
+
+EQ_PAGE = """<!DOCTYPE html>
+<html lang="en-CA" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipment Age and Warranty Map \\u00b7 Applecroft | Iqrar Rizvi</title>
+<meta name="color-scheme" content="dark light">
+<style>{css}</style>
+<link rel="stylesheet" href="../shell.css">
+<script src="../shell.js"></script>
+<script src="logic.js" defer></script>
+</head>
+<body>
+<!-- shell:start -->
+{shell}
+<!-- shell:end -->
+<main class="eq">
+<div class="rhead"><h1>Equipment Age and Warranty Map</h1>
+<p>The installed equipment by age and by warranty end, so the service team knows whom to call before a warranty ends or after it has. Counts are as of <b id="asof">{as_of}</b>, the date the mock data stops.</p></div>
+<div class="tiles" id="tiles" role="group" aria-label="Warranty status"></div>
+<h2 style="font-size:18px;margin:18px 0 8px">Age by Warranty</h2>
+<div class="wrap"><table class="rt map" id="map"><caption class="sr">Equipment counts by age and warranty status. Each count is a button that filters the list below.</caption><thead id="maphead"></thead><tbody id="mapbody"></tbody></table></div>
+<details class="rules"><summary>How the warranty length is chosen</summary><div class="wrap"><table class="rt" id="rules"><thead><tr><th scope="col">Equipment</th><th scope="col" class="n">Warranty (years)</th></tr></thead><tbody></tbody></table></div><p class="hint">A mock rule: the same length for every make. The warranty runs from the install date. Ends in 90 days means 0 to 90 days left; Ends in 12 months means 91 to 365 days left.</p></details>
+<div class="filters">
+ <div><label for="fstatus">Warranty</label><select id="fstatus"></select></div>
+ <div><label for="fband">Age</label><select id="fband"></select></div>
+ <div><label for="ftype">Equipment</label><select id="ftype"></select></div>
+ <label class="only"><input type="checkbox" id="fcall"> Only equipment to call about</label>
+</div>
+<div class="acts"><button class="btn primary" id="dl" type="button">Download Call List</button><button class="btn" id="reset" type="button">Reset Filters</button></div>
+<p class="summary" id="summary" role="status">Loading the equipment.</p>
+<div id="out"></div>
+<footer class="note">Sample company with generated records, made for a portfolio. Built with Claude and reviewed by me. Nothing here comes from a real system.</footer>
+</main>
+{close}
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+ <div class="dhead"><h2 id="dtitle">About the Equipment Map</h2><button class="tool" id="dclose" aria-label="Close About"><span class="lbl">Close</span><span aria-hidden="true">\\u2715</span></button></div>
+ <div class="dbody">
+  <p>A service manager wants a call list: who has equipment whose warranty is about to end, who has just lost it, and who has very old equipment.</p>
+  <ul>
+   <li><b>Why call:</b> warranty ends in 90 days (offer a check-up), ended in the last 12 months (offer a service plan), or the equipment is 15 years old or more (offer a replacement quote). The first reason that applies is shown.</li>
+   <li><b>The list:</b> the Download button saves exactly the rows shown, soonest warranty end first.</li>
+   <li><b>Private:</b> the equipment list is a small file on this site; nothing you do here is sent anywhere.</li>
+  </ul>
+ </div>
+</aside>
+<script>{script}</script>
+</body>
+</html>
+"""
+
+EQ_SCRIPT = REPORTS_SCRIPT + """
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(s){return document.querySelector(s)},E=window.EquipmentMap,state={model:null,f:{status:'',band:'',type:'',onlyCall:false},shown:[]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function opts(sel,list,all){sel.innerHTML='<option value="">'+all+'</option>'+list.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')}
+var label={};E.STATUSES.forEach(function(s){label[s.id]=s.label});
+function setF(k,v){state.f[k]=v;sync();draw()}
+function sync(){$('#fstatus').value=state.f.status;$('#fband').value=state.f.band;$('#ftype').value=state.f.type;$('#fcall').checked=state.f.onlyCall}
+function frame(){
+  var a=document.activeElement,keep=null;
+  if(a&&a.closest&&a.closest('#tiles'))keep='.tile[data-status="'+a.dataset.status+'"]';
+  else if(a&&a.closest&&a.closest('#mapbody'))keep='#mapbody button[data-band="'+a.dataset.band+'"][data-status="'+a.dataset.status+'"]';
+  var m=state.model,t='';
+  E.STATUSES.forEach(function(s){t+='<button type="button" class="tile" data-status="'+s.id+'" aria-pressed="'+(state.f.status===s.id&&!state.f.band)+'"><b>'+m.totals[s.id]+'</b><span>'+s.label+'</span></button>'});
+  $('#tiles').innerHTML=t;
+  var h='<tr><th scope="col">Age</th>'+E.STATUSES.map(function(s){return '<th scope="col" class="n">'+s.label+'</th>'}).join('')+'<th scope="col" class="n">All</th></tr>';
+  $('#maphead').innerHTML=h;
+  var b='';
+  E.BANDS.forEach(function(x){
+    var all=0;E.STATUSES.forEach(function(s){all+=m.matrix[x.id][s.id]});
+    b+='<tr><th scope="row">'+x.label+'</th>'+E.STATUSES.map(function(s){var n=m.matrix[x.id][s.id];return '<td class="n'+(n?'':' zero')+'"><button type="button" data-band="'+x.id+'" data-status="'+s.id+'" aria-label="'+x.label+', '+s.label+': '+n+' items. Show these."'+(n?'':' disabled')+' aria-pressed="'+(state.f.band===x.id&&state.f.status===s.id)+'">'+n+'</button></td>'}).join('')+'<td class="n"><button type="button" data-band="'+x.id+'" data-status="" aria-label="'+x.label+', all statuses: '+all+' items. Show these." aria-pressed="'+(state.f.band===x.id&&!state.f.status)+'">'+all+'</button></td></tr>';
+  });
+  $('#mapbody').innerHTML=b;
+  $('#tiles').onclick=function(e){var t=e.target.closest('.tile');if(!t)return;var on=state.f.status===t.dataset.status&&!state.f.band;state.f.band='';state.f.status=on?'':t.dataset.status;sync();draw()};
+  $('#mapbody').onclick=function(e){var t=e.target.closest('button');if(!t||t.disabled)return;var on=state.f.band===t.dataset.band&&state.f.status===t.dataset.status;state.f.band=on?'':t.dataset.band;state.f.status=on?'':t.dataset.status;sync();draw()};
+  if(keep){var k=document.querySelector(keep);if(k)k.focus()}
+}
+function draw(){
+  var m=state.model,rows=E.filter(m.rows,state.f);state.shown=rows;
+  frame();
+  var parts=[];
+  if(state.f.status)parts.push(label[state.f.status].toLowerCase());
+  if(state.f.band)parts.push('aged '+E.BANDS.filter(function(b){return b.id===state.f.band})[0].label);
+  if(state.f.type)parts.push(state.f.type);
+  if(state.f.onlyCall)parts.push('with a reason to call');
+  $('#summary').textContent=rows.length+(rows.length===1?' item':' items')+' shown'+(parts.length?': '+parts.join(', '):' of '+m.rows.length)+'. '+m.toCall+' of '+m.rows.length+' have a reason to call.'+(m.skipped.length?' '+m.skipped.length+' skipped.':'');
+  $('#dl').disabled=!rows.length;
+  if(!rows.length){$('#out').innerHTML='<p class="more">No equipment matches these filters.</p>';return}
+  var shown=rows.slice(0,300);
+  var h='<div class="wrap" tabindex="0" role="region" aria-label="Equipment list"><table class="rt"><thead><tr><th scope="col">Customer</th><th scope="col">City</th><th scope="col">Equipment</th><th scope="col">Installed</th><th scope="col" class="n">Age</th><th scope="col">Warranty ends</th><th scope="col">Warranty</th><th scope="col">Last service</th><th scope="col">Why call</th></tr></thead><tbody>';
+  shown.forEach(function(r){h+='<tr data-status="'+r.status+'"><th scope="row">'+esc(r.customer)+'</th><td>'+esc(r.city)+'</td><td>'+esc(r.type)+' ('+esc(r.make)+' '+esc(r.model)+')</td><td>'+r.install_date+'</td><td class="n">'+r.age+'</td><td>'+r.warranty_end+'</td><td class="stx '+r.status+'">'+label[r.status]+'</td><td>'+(r.last_service||'None on record')+'</td><td class="call">'+esc(r.call)+'</td></tr>'});
+  h+='</tbody></table></div>';
+  if(rows.length>shown.length)h+='<p class="more">Showing the first 300 of '+rows.length+'. The download has every row shown by the filters.</p>';
+  $('#out').innerHTML=h;
+}
+$('#fstatus').onchange=function(){setF('status',this.value)};
+$('#fband').onchange=function(){setF('band',this.value)};
+$('#ftype').onchange=function(){setF('type',this.value)};
+$('#fcall').onchange=function(){setF('onlyCall',this.checked)};
+$('#reset').onclick=function(){state.f={status:'',band:'',type:'',onlyCall:false};sync();draw()};
+$('#dl').onclick=function(){if(!state.shown.length)return;var b=new Blob([E.toCSV(state.shown)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='equipment-call-list.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+fetch('equipment.json').then(function(r){if(!r.ok)throw new Error('missing');return r.json()}).then(function(items){
+  state.model=E.build(items);
+  opts($('#fstatus'),E.STATUSES.map(function(s){return [s.id,s.label]}),'All warranty statuses');
+  opts($('#fband'),E.BANDS.map(function(b){return [b.id,b.label]}),'All ages');
+  var types=Object.keys(E.WARRANTY_YEARS).sort();
+  opts($('#ftype'),types.map(function(t){return [t,t]}),'All equipment');
+  $('#rules tbody').innerHTML=types.map(function(t){return '<tr><th scope="row">'+t+'</th><td class="n">'+E.WARRANTY_YEARS[t]+'</td></tr>'}).join('');
+  draw();
+}).catch(function(){$('#summary').textContent='The equipment list could not be loaded.';$('#summary').className='err';$('#dl').disabled=true});
+});
+"""
+
+
+def build_equipment_page():
+    import sqlite3
+    target = site / "equipment"
+    target.mkdir(exist_ok=True)
+    con = sqlite3.connect(root / "data" / "fixed" / "applecroft_fixed.sqlite")
+    rows = con.execute("""SELECT i.service_item_id, cu.name, cu.city, i.item_type, i.make, i.model, i.install_date,
+        (SELECT MAX(w.completed_date) FROM work_orders w WHERE w.service_item_id = i.service_item_id AND w.status = 'completed')
+        FROM service_items i JOIN customers cu ON cu.customer_id = i.customer_id ORDER BY i.service_item_id""").fetchall()
+    con.close()
+    keys = ["id", "customer", "city", "type", "make", "model", "install_date", "last_service"]
+    items = [dict(zip(keys, [("" if v is None else v) for v in r])) for r in rows]
+    (target / "equipment.json").write_text(json.dumps(items, indent=1) + "\n", encoding="utf-8")
+    page = EQ_PAGE.format(css=CSS.replace("__TOKENS__", tokens()) + REPORTS_CSS + EQ_CSS, script=EQ_SCRIPT, shell=shell.open_shell("equipment"), close=shell.CLOSE_SHELL, as_of=re.search(r'var AS_OF = "([\d-]+)"', (target / "logic.js").read_text(encoding="utf-8")).group(1))
+    (target / "index.html").write_text(page, encoding="utf-8")
+    return len(items)
+
+
 def write_shell():
     """The shared header, left list, button row, style and theme script. The dashboard keeps a copy of the markup between its shell markers."""
     (site / "shell.css").write_text(shell.CSS, encoding="utf-8")
@@ -1074,6 +1414,8 @@ write_shell()
 print("wrote", build_sops(), "SOP runbooks in", site / "sops" / "index.html")
 print("wrote", build_reports_page(), "reports in", site / "reports" / "index.html")
 print("wrote", build_crosscheck_page(), "cross-checker samples in", site / "crosscheck")
+print("wrote", build_billing_page(), "billing-check samples in", site / "billing-check")
+print("wrote", build_equipment_page(), "pieces of equipment in", site / "equipment")
 print("wrote", build_printform_page(), "print-form samples in", site / "printform")
 print("wrote", build_renewals_page(), "renewal tracker panels in", site / "renewals" / "index.html")
 print("wrote", build_brief_page(), "morning brief panels in", site / "brief" / "index.html")

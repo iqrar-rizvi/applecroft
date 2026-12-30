@@ -57,18 +57,18 @@ def rail():
 
 
 def crumb(page):
-    """Dashboard, SOPs, Reports, Cross-Check, Morning Brief, Renewals and Print Preview are pages of one case study, so they sit side by side as buttons. page is dashboard, sops, reports, cross, brief, renewals or printform."""
-    pages = [("dashboard", "Dashboard", "index.html"), ("sops", "SOPs", "sops/"), ("reports", "Reports", "reports/"), ("cross", "Cross-Check", "crosscheck/"), ("brief", "Morning Brief", "brief/"), ("renewals", "Renewals", "renewals/"), ("printform", "Print Preview", "printform/")]
+    """Dashboard, SOPs, Reports, Cross-Check, Morning Brief, Renewals, Print Preview, Billing Check and Equipment Map are pages of one case study, so they sit side by side as buttons. page is dashboard, sops, reports, cross, brief, renewals, printform, billing or equipment."""
+    pages = [("dashboard", "Dashboard", "index.html"), ("sops", "SOPs", "sops/"), ("reports", "Reports", "reports/"), ("cross", "Cross-Check", "crosscheck/"), ("brief", "Morning Brief", "brief/"), ("renewals", "Renewals", "renewals/"), ("printform", "Print Preview", "printform/"), ("billing", "Billing Check", "billing-check/"), ("equipment", "Equipment Map", "equipment/")]
 
     def btn(key, text, href):
         cur = ' aria-current="page"' if key == page else ""
         if page != "dashboard":
             href = "../index.html" if key == "dashboard" else ("index.html" if key == page else "../" + href)
         return f'<a class="pb"{cur} href="{href}">{text}</a>'
-    return ('<p class="crumb">' + "".join(btn(*p) for p in pages)
+    return ('<nav class="crumb" aria-label="Pages in this case study">' + "".join(btn(*p) for p in pages)
             + f'<a class="pb alt" id="gh" href="{REPO}" target="_blank" rel="noopener">Code, data and tests <span aria-hidden="true">\u2197</span>'
               '<span class="sr"> (opens in a new tab)</span></a>'
-            + '<button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></p>')
+            + '<button class="pb alt" id="aboutBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">About this page</button></nav>')
 
 
 def open_shell(page):
